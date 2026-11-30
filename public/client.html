@@ -431,9 +431,10 @@ footer { padding:32px 0 60px; font-size:13px; color:var(--mute); }
     stripe: ['Stripe', 'Takes your members\' payments and pays you out. Stripe checks your business.'],
     resend: ['Resend', 'Sends booking confirmations and reminders from your own address.'],
     domain: ['Your web address', 'Pointing your domain at your new app and site.'],
+    ico: ['ICO data protection fee', 'The yearly fee every business keeping members\' details pays the regulator. £52 for most studios.'],
   };
   function accountsCard() {
-    const c = C, order = ['apple', 'google', 'cloudflare', 'stripe', 'resend', 'domain'].filter(a => c.needs.includes(a));
+    const c = C, order = ['apple', 'google', 'cloudflare', 'stripe', 'resend', 'domain', 'ico'].filter(a => c.needs.includes(a));
     const done = order.filter(a => c.accounts[a]).length;
     return `<section class="card ${c.signed ? '' : 'locked'}" id="accounts"><h2>Your accounts <span class="chip ${done === order.length ? '' : 'off'}">${done} of ${order.length}</span></h2>
       <p class="lede">${c.signed ? 'Everything runs in accounts in your name, so you own it all. Each guide takes you through it step by step and shows you how to give us access. Tick each one when it\'s done.' : 'After signing, you\'ll set these up with our step by step guides.'}</p>

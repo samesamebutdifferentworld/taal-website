@@ -16,6 +16,8 @@
     // Studios who've been offered an agreement: their record, uploads and signed copy (kept for good).
     { "binding": "CLIENTS", "id": "655e2f0848c4410b934d99297ab6b6d9" }
   ],
+  // Visit counts: daily totals per page, source, country and device. No cookies, IPs or identifiers (src/visits.js).
+  "d1_databases": [{ "binding": "VISITS", "database_name": "taal-visits", "database_id": "7fa94d07-af18-49ba-b713-c865dc3ecc77" }],
   // The booking app builds the demos. This connection can't be reached from the internet.
   "services": [{ "binding": "BOOKING", "service": "booking", "entrypoint": "DemoBuilder" }],
   // Hourly at :17: call summaries and their follow-ups; at 08:17 UTC the demo follow-up, at 09:17 the

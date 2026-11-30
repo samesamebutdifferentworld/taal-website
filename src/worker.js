@@ -18,10 +18,14 @@
 import { demos, followUps, cleanRef } from './demos.js';
 import { clients, clientJobs, agreementPage } from './clients.js';
 import { unsubscribe } from './mail.js';
+import { count, pruneVisits, visitsApi } from './visits.js';
 
 export default {
-  async fetch(request, env) {
-    return noTracking(await handle(request, env));
+  async fetch(request, env, ctx) {
+    const res = noTracking(await handle(request, env));
+    // Counted on our side as the page goes out: no cookies or scripts in the visitor's browser.
+    if (ctx && env.VISITS) ctx.waitUntil(count(env, request, res));
+    return res;
   },
 
   // Every hour: call summaries and follow-ups (src/clients.js). At 08:17 UTC, the nudge to studios who
@@ -30,6 +34,7 @@ export default {
     const hour = new Date(event.scheduledTime || Date.now()).getUTCHours();
     if (hour === 8) ctx.waitUntil(followUps(env));
     ctx.waitUntil(clientJobs(env, event.scheduledTime || Date.now()));
+    if (hour === 3) ctx.waitUntil(pruneVisits(env));
   },
 };
 
@@ -65,6 +70,7 @@ async function handle(request, env) {
       return Response.redirect(url.origin + '/' + (ref ? '?ref=' + ref : ''), 302);
     }
     if (url.pathname === '/api/licence') return licence(request, env);
+    if (url.pathname === '/api/admin/visits' && request.method === 'GET') return visitsApi(request, env, url);
     if (url.pathname === '/unsubscribe' && (request.method === 'GET' || request.method === 'POST')) return unsubscribe(request, env, url);
     // A studio's private portal and its agreement: taal.solutions/client/<token>, /agreement/<token>.
     const portal = url.pathname.match(/^\/(client|agreement)\/([a-f0-9]{32})\/?$/);

@@ -45,7 +45,7 @@ const MAX_FILES = 80;
 export const STAGES = ['offered', 'signed', 'building', 'review', 'approved', 'live'];
 export const STAGE_LABEL = { offered: 'Agreement sent', signed: 'Signed', building: 'Building', review: 'In review', approved: 'Approved', live: 'Live' };
 const SECTIONS = ['logo', 'photos', 'team', 'fonts', 'members', 'other'];
-const ACCOUNTS = ['cloudflare', 'stripe', 'resend', 'domain', 'apple', 'google'];
+const ACCOUNTS = ['cloudflare', 'stripe', 'resend', 'domain', 'apple', 'google', 'ico'];
 
 export async function clients(request, env, url) {
   const path = url.pathname;
@@ -346,7 +346,7 @@ async function tickAccount(request, env, c) {
   return json({ ok: true, accounts: c.accounts });
 }
 
-export const ACCOUNT_NAMES = { cloudflare: 'Cloudflare', stripe: 'Stripe', resend: 'Resend', domain: 'their domain', apple: 'Apple Developer', google: 'Google Play' };
+export const ACCOUNT_NAMES = { cloudflare: 'Cloudflare', stripe: 'Stripe', resend: 'Resend', domain: 'their domain', apple: 'Apple Developer', google: 'Google Play', ico: 'the ICO fee' };
 
 async function approve(env, c) {
   if (!c.review_sent) fail(400, "There's nothing to approve yet.");

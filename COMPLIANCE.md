@@ -1,0 +1,28 @@
+# Compliance checklist
+
+Every change to this project is checked against this list before it ships. The full reasoning, app store answers, DPIA template and Online Safety Act check are in the taal compliance pack (claude.ai/artifact/K88tbmgRPLJ37GY4zmeoBq).
+
+- Nothing loads from another company's servers in a visitor's browser: no fonts, scripts, images, embeds or maps. If it must (like the Cal.com calendar), it waits for a click that says what's shared.
+- No analytics, pixels, session recording or chat widgets. Counting stays on our own server.
+- No IP address stored or passed on; rate limits use the one-way fingerprint.
+- Every new email shows the postal address. Marketing, booking or message emails have the unsubscribe link and headers; legal notices can't be switched off.
+- Any new paid plan or recurring charge shows how it renews, how to cancel and the cooling-off right before payment, and gets the reminder and cooling-off handling.
+- Prices include VAT and every compulsory fee; nothing is added at checkout.
+- Any new personal data is in the privacy notice, the app store answers and the data export and deletion.
+- Health or other sensitive data needs its own consent tick, a way to delete it, and limited staff access.
+- Under 18s: new features default to the most private setting; no marketing.
+- Uploads ask the person to confirm they own the content or have permission.
+- Anything that lets members see each other's content triggers an Online Safety Act review first.
+- Automated accessibility audit passes (contrast, labels, names) on any new screen, at phone and desktop sizes.
+- Copy follows house style: UK spelling, no long dashes, no comma before "and".
+
+## Where each rule lives
+
+- Visit counts with no cookies or scripts: `src/visits.js` (D1 `taal-visits`), admin Visits tab
+- No injected analytics: `noTracking` in `src/worker.js`
+- Email address, unsubscribe and headers on follow-ups: `src/mail.js` (`marketing: true`), route `/unsubscribe`
+- Renewal terms in Stripe checkout and the portal: `renewalTerms` in `src/clients.js`
+- Cal.com only after a click: `public/index.html` (call dialog)
+- IP fingerprint for rate limits: `limit` in `src/demos.js`
+- Upload rights and the copyright clause: `public/client.html`, `public/demo.html`, `src/agreement.js`
+- Business name and address: `COMPANY_NAME` and `BUSINESS_ADDRESS` in `wrangler.jsonc`

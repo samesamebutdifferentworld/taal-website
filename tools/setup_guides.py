@@ -13,6 +13,14 @@ CHECKED = 'November 2026'
 US = 'hello@taal.solutions'
 
 GUIDES = [
+  ('ico', 'ICO data protection fee', 'Registering with the data protection regulator',
+   'Every business that keeps personal details, like your members\' names, bookings and health answers, must pay the Information Commissioner\'s Office a yearly fee. For most studios it\'s £52 a year, or £47 by Direct Debit. Not paying can mean a £400 fine.',
+   [
+     ('Check your tier', 'Tier 1 is for businesses with a turnover up to £632,000 or no more than 10 staff: that\'s most studios, at £52 a year. Bigger studios are tier 2, at £78. You can check with the short quiz at ico.org.uk/fee.'),
+     ('Register', 'Go to ico.org.uk/for-organisations/data-protection-fee/register and choose to register. Use your business\'s exact name and address (for a limited company, as at Companies House) and the name of the person responsible for data protection, usually you.'),
+     ('Pay', 'Pay by Direct Debit to save £5 and renew automatically each year, or by card. The ICO emails your registration number.'),
+     ('Send us your registration number', 'Reply to any of our emails with the number (it starts with Z or ZB). We add it to your privacy notice in the app.'),
+   ]),
   ('apple', 'Apple Developer', 'Your app on the App Store, in your name',
    'Apple checks your business before it lets you publish, and that can take a couple of weeks, so start this one first. It costs $99 a year (about £79), paid to Apple.',
    [
@@ -67,7 +75,7 @@ GUIDES = [
    ]),
 ]
 
-ORDER = ['apple', 'google', 'cloudflare', 'stripe', 'resend', 'domain']
+ORDER = ['apple', 'google', 'cloudflare', 'stripe', 'resend', 'domain', 'ico']
 LOGO = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="3" height="16" rx="1.5" fill="#A8382B"/><rect x="8.5" y="7" width="3" height="10" rx="1.5" fill="#0F5C57"/><circle cx="15.5" cy="12" r="2.1" fill="none" stroke="#13201E" stroke-width="1.6"/><rect x="19.5" y="7" width="3" height="10" rx="1.5" fill="#0F5C57"/></svg>'
 
 CSS = """
