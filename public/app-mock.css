@@ -1,0 +1,44 @@
+/* The sample app on taal's pages, drawn in taal's Rhythm design (the same system as the real app):
+   the studio photo framed under the header, big type, the week as beats, one solid block and quiet lines. */
+.app.rhythm-mock { background:#F2EBE6; position:relative; }
+.rhythm-mock .app-top { position:absolute; left:0; right:0; top:0; z-index:3; background:transparent; color:#fff; padding:16px 18px 10px; }
+.rhythm-mock .app-name { color:#fff; }
+.rhythm-mock .app-logo { filter:brightness(0) invert(1); }
+.rhythm-mock .app-mono { border-color:#fff; color:#fff; }
+.rhythm-mock .app-chat { border:0; background:rgb(255 255 255 / .2); color:#fff; }
+.rhythm-mock .app-photo { position:relative; isolation:isolate; display:flex; flex-direction:column; justify-content:flex-end; margin:5px 5px 0; min-height:236px; padding:60px 16px 16px; border-radius:34px; overflow:hidden; color:#fff; background:var(--brand); }
+.rhythm-mock .app-photo::before { content:''; position:absolute; inset:0; z-index:-2; background:url('img/app/hero.svg') center/cover; mix-blend-mode:luminosity; opacity:.9; }
+.rhythm-mock .app-photo::after { content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg, rgb(0 0 0 / .32), rgb(0 0 0 / 0) 34%, rgb(0 0 0 / .5)); }
+.rhythm-mock .app-photo small { font-size:11px; font-weight:500; opacity:.94; }
+.rhythm-mock .app-photo strong { display:block; font-size:44px; font-weight:800; line-height:.95; letter-spacing:-.035em; margin-top:4px; }
+.rhythm-mock .app-photo strong.long { font-size:30px; line-height:1; }
+.rhythm-mock .app-photo > span { font-size:19px; font-weight:300; letter-spacing:-.02em; margin-top:3px; opacity:.96; }
+.rhythm-mock .app-week { display:flex; align-items:flex-end; justify-content:space-between; gap:8px; margin:12px 14px 0; }
+.rhythm-mock .app-week > div { display:grid; grid-template-columns:repeat(7, 12px); gap:7px; }
+.rhythm-mock .app-week span { display:flex; flex-direction:column; align-items:center; gap:4px; font-size:8.5px; font-weight:500; color:#605a54; }
+.rhythm-mock .app-week span.today { color:#2F2B26; font-weight:700; }
+.rhythm-mock .app-week i { width:10px; height:10px; border-radius:50%; background:rgb(47 43 38 / .15); }
+.rhythm-mock .app-week i.done { background:var(--brand); }
+.rhythm-mock .app-week i.ring { background:transparent; box-shadow:inset 0 0 0 2px var(--brand); }
+.rhythm-mock .app-week p { margin:0; font-size:9.5px; line-height:1.35; color:#605a54; text-align:right; }
+.rhythm-mock .app-path { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:12px 10px 0; padding:13px 10px 13px 16px; border-radius:22px; background:var(--brand); color:var(--on-brand, #fff); }
+.rhythm-mock .app-path b { display:block; font-size:19px; font-weight:700; letter-spacing:-.02em; }
+.rhythm-mock .app-path small { display:flex; align-items:center; flex-wrap:wrap; gap:3px; margin-top:5px; font-size:10px; font-weight:500; }
+.rhythm-mock .app-path small span { opacity:.9; margin-right:3px; }
+.rhythm-mock .app-path small i { width:5px; height:5px; border-radius:50%; background:var(--on-brand, #fff); opacity:.75; }
+.rhythm-mock .app-path em { flex:none; width:36px; height:36px; border-radius:50%; background:var(--on-brand, #fff); color:var(--brand); display:grid; place-items:center; }
+.rhythm-mock .app-path svg, .rhythm-mock .app-line svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+.rhythm-mock .app-line { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 14px; padding:11px 0; border-top:1px solid #E2D9D1; }
+.rhythm-mock .app-path + .app-line { border-top:0; margin-top:4px; }
+.rhythm-mock .app-line b { display:block; font-size:16.5px; font-weight:600; letter-spacing:-.02em; color:#2F2B26; }
+.rhythm-mock .app-line small { display:block; margin-top:2px; font-size:10px; color:#605a54; }
+.rhythm-mock .app-line svg { width:18px; height:18px; color:#2F2B26; }
+.rhythm-mock .app-nav { left:8px; right:8px; bottom:8px; border-radius:26px; background:#FCFAF8; color:#605a54; padding:7px 4px 6px; box-shadow:0 10px 24px -10px rgb(0 0 0 / .35), 0 0 0 1px rgb(0 0 0 / .04); }
+.rhythm-mock .app-nav > * { display:flex; flex-direction:column; align-items:center; gap:3px; }
+.rhythm-mock .app-nav > *::after { content:''; width:4px; height:4px; border-radius:50%; background:transparent; }
+.rhythm-mock .app-nav .on { color:var(--brand); font-weight:600; }
+.rhythm-mock .app-nav .on::after { background:var(--brand); }
+.rhythm-mock .app-nav .on svg { background:none; padding:0; margin:0; }
+.rhythm-mock .app-nav .qr::after { display:none; }
+.rhythm-mock .app-nav .qr i { width:32px; height:32px; margin-top:-2px; border:0; box-shadow:none; background:var(--brand); color:var(--on-brand, #fff); }
+.rhythm-mock .app-head, .rhythm-mock .app-card { display:none; }

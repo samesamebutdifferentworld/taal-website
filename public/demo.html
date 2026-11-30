@@ -129,10 +129,10 @@ input[type=file] { font:inherit; font-size:15px; max-width:100%; }
 .preview { grid-column:2; grid-row:1 / span 5; position:sticky; top:90px; display:grid; justify-items:center; gap:14px; }
 .preview p { font-size:14px; color:var(--mute); text-align:center; max-width:280px; }
 .app-logo-img { height:28px; max-width:64px; object-fit:contain; flex-shrink:0; }
-.app[data-font=elegant] :is(.app-name, .app-hero b, .app-next strong, .app-card h4) { font-family:Georgia, 'Times New Roman', serif; font-weight:600; letter-spacing:0; }
-.app[data-font=bold] :is(.app-name, .app-hero b, .app-next strong) { font-family:'Arial Narrow', 'Roboto Condensed', system-ui, sans-serif; font-stretch:condensed; font-weight:800; text-transform:uppercase; letter-spacing:.01em; }
-.app-tiles, .app-card, .app-next > div { transition:opacity .18s; }
-.app.swap .app-tiles, .app.swap .app-card, .app.swap .app-next > div { opacity:0; }
+.app[data-font=elegant] :is(.app-name, .app-photo strong, .app-path b, .app-line b) { font-family:Georgia, 'Times New Roman', serif; font-weight:600; letter-spacing:0; }
+.app[data-font=bold] :is(.app-name, .app-photo strong, .app-path b, .app-line b) { font-family:'Arial Narrow', 'Roboto Condensed', system-ui, sans-serif; font-stretch:condensed; font-weight:800; text-transform:uppercase; letter-spacing:.01em; }
+#appTiles, .app-photo > * { transition:opacity .18s; }
+.app.swap #appTiles, .app.swap .app-photo > * { opacity:0; }
 
 /* building */
 .building { display:flex; align-items:center; gap:12px; font-weight:600; color:var(--green); }
@@ -281,6 +281,7 @@ footer a { color:var(--mute); }
 .btn:active { transform:scale(.96); box-shadow:none; }
 @media (hover: hover) { .btn:hover { transform:translateY(-2px); box-shadow:0 10px 22px -12px rgb(19 32 30 / .45); } .btn:active { transform:scale(.96); } }
 </style>
+<link rel="stylesheet" href="/app-mock.css">
 <!--seo-->
 <link rel="canonical" href="https://taal.solutions/demo">
 <meta property="og:url" content="https://taal.solutions/demo">
@@ -388,25 +389,14 @@ footer a { color:var(--mute); }
 
     <div class="preview" aria-label="Preview of your app">
       <div class="phone" aria-hidden="true">
-      <div class="app" id="app">
+      <div class="app rhythm-mock" id="app">
         <div class="app-top">
           <div class="app-id"><img class="app-logo" id="appLogo" src="img/app/taal-mark.svg" alt=""><img class="app-logo-img" id="appLogoImg" alt="" hidden><span class="app-mono" id="appMono" aria-hidden="true" hidden></span><span class="app-words"><span class="app-name" id="appName">taal</span><span class="app-sub" id="appSub">Fitness</span></span></div>
           <span class="app-chat" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg></span>
         </div>
-        <div class="app-hero">
-          <small id="greet">Good afternoon</small>
-          <b>Alex</b>
-          <div class="app-next">
-            <div><small id="nextWhen">Next up, Mon 16 Nov 07:00</small><strong id="nextName">Strength</strong><span id="nextWith">with Elena</span></div>
-            <span class="app-qr">Entry QR</span>
-          </div>
-        </div>
-        <div class="app-tiles" id="appTiles">
-          <div class="app-tile" style="--img:url('img/app/strength.svg')"><span>Classes</span></div>
-          <div class="app-tile" style="--img:url('img/app/opengym.svg')"><span>Gym floor</span></div>
-          <div class="app-tile" style="--img:url('img/app/pt.svg')"><span>PT</span></div>
-          <div class="app-tile" style="--img:url('img/app/deeptissue.svg')"><span>Massage</span></div>
-        </div>
+        <div class="app-photo"><small id="nextWhen">Tomorrow at 07:00</small><strong id="nextName">Strength</strong><span id="nextWith">with Elena</span></div>
+        <div class="app-week"><div><span class="today"><i></i>M</span><span><i class="ring"></i>T</span><span><i></i>W</span><span><i class="ring"></i>T</span><span><i></i>F</span><span><i></i>S</span><span><i></i>S</span></div><p>Your week<br>2 booked</p></div>
+        <div id="appTiles"></div>
         <div class="app-head"><b>Your credits</b><a>Buy more</a></div>
         <div class="app-card" id="appCard">
           <h4>Included in your membership <span>Renews 3 Dec</span></h4>
@@ -521,7 +511,6 @@ footer a { color:var(--mute); }
   const app = $('app'), form = $('build'), msg = $('msg');
   const state = { kind: 'fitness', books: 'both', colour: '#155E5A', accent: '#D8BF8C', logoUrl: '' };
   const h = new Date().getHours();
-  $('greet').textContent = h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
 
   /* ---------- the preview ---------- */
   function lum(hex) {
@@ -555,7 +544,13 @@ footer a { color:var(--mute); }
     const paint = () => {
       $('appSub').textContent = k.sub;
       [$('nextWhen').textContent, $('nextName').textContent, $('nextWith').textContent] = k.next[state.books === 'appointments' ? 'p' : 'c'];
-      $('appTiles').innerHTML = k.tiles.filter(t => fit(t[2])).slice(0, 4).map(([label, img]) => `<div class="app-tile" style="--img:url('img/app/${img}.svg')"><span>${esc(label)}</span></div>`).join('');
+      $('nextWhen').textContent = $('nextWhen').textContent.replace(/^Next up, /, '').replace(/ (\d\d:\d\d)$/, ' at $1');
+      $('nextName').classList.toggle('long', $('nextName').textContent.length > 11);
+      const AR = '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+      const bookWord = l => { const w = l.toLowerCase(); return /[^su]s$/.test(w) ? 'Book ' + (/^[aeiou]/.test(w) ? 'an ' : 'a ') + (/(ss|ch|sh|x)es$/.test(w) ? w.slice(0, -2) : w.slice(0, -1)) : 'Book ' + w; };
+      $('appTiles').innerHTML = k.tiles.filter(t => fit(t[2])).slice(0, 4).map(([label], i) => i === 0
+        ? `<div class="app-path"><span><b>${esc(bookWord(label))}</b><small><span>4 with space today</span><i></i><i></i><i></i><i></i></small></span><em>${AR}</em></div>`
+        : `<div class="app-line"><span><b>${esc(label)}</b><small>See what's on</small></span>${AR}</div>`).join('');
       const when = $('opOpen').value + ' to ' + $('opClose').value;
       $('appCard').innerHTML = (op ? `<h4>Off-peak membership <span>${esc(when)}</span></h4>` : '<h4>Included in your membership <span>Renews 3 Dec</span></h4>') +
         k.rows.filter(r => fit(r[4])).slice(0, 3).map(([label, w, val, ok]) => `<div class="app-row"><span>${esc(label)}</span><i style="--w:${w}%"></i><b${ok ? ' class="ok"' : ''}>${esc(val)}</b></div>`).join('');

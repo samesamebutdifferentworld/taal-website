@@ -448,6 +448,78 @@ nav .btn { padding:10px 18px; font-size:15px; }
 .app-nav .qr i { width:42px; height:42px; border-radius:50%; background:var(--accent); color:var(--qr-fg); display:grid; place-items:center; margin-top:-24px; border:3px solid var(--brand); box-shadow:0 0 14px rgb(0 0 0 / .18); }
 .app-nav .qr i svg { width:18px; height:18px; fill:currentColor; stroke:none; }
 
+/* The phone mock in taal's Rhythm design: the studio photo framed under the header, big type, beats, one solid block */
+.app { background:#F2EBE6; font-feature-settings:'tnum'; }
+.app-top { background:transparent; color:var(--ink, #1d2220); transition:color .2s; }
+.app-top .app-name { color:var(--brand); }
+.app.light .app-top .app-name { color:var(--ink); }
+.app-chat { border:0; background:#FCFAF8; color:var(--brand); }
+.app.at-home .app-top { position:absolute; left:0; right:0; top:0; z-index:3; color:#fff; padding:16px 18px 10px; }
+.app.at-home .app-top .app-name { color:#fff; }
+.app.at-home .app-logo { filter:brightness(0) invert(1); }
+.app.at-home .app-mono { border-color:#fff; color:#fff; }
+.app.at-home .app-chat { background:rgb(255 255 255 / .2); color:#fff; }
+.app-photo { position:relative; isolation:isolate; display:flex !important; flex-direction:column; justify-content:flex-end; width:calc(100% - 10px); margin:5px 5px 0; min-height:236px; padding:60px 16px 16px !important; border-radius:34px; overflow:hidden; color:#fff !important; background:var(--brand) !important; text-align:left; }
+.app-photo::before { content:''; position:absolute; inset:0; z-index:-2; background:url('img/app/hero.svg') center/cover; mix-blend-mode:luminosity; opacity:.9; }
+.app-photo::after { content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg, rgb(0 0 0 / .32), rgb(0 0 0 / 0) 34%, rgb(0 0 0 / .5)); }
+.app-photo small { font-size:11px; font-weight:500; opacity:.94; }
+.app-photo strong { font-size:44px; font-weight:800; line-height:.95; letter-spacing:-.035em; margin-top:4px; }
+.app-photo strong.long { font-size:30px; line-height:1; }
+.app-photo > span { font-size:19px; font-weight:300; letter-spacing:-.02em; margin-top:3px; opacity:.96; }
+.app-week { display:flex; align-items:flex-end; justify-content:space-between; gap:8px; margin:12px 14px 0; }
+.app-week > div { display:grid; grid-template-columns:repeat(7, 12px); gap:7px; }
+.app-week span { display:flex; flex-direction:column; align-items:center; gap:4px; font-size:8.5px; font-weight:500; color:#605a54; }
+.app-week span.today { color:#2F2B26; font-weight:700; }
+.app-week i { width:10px; height:10px; border-radius:50%; background:rgb(47 43 38 / .15); }
+.app-week i.done { background:var(--brand); }
+.app-week i.ring { background:transparent; box-shadow:inset 0 0 0 2px var(--brand); }
+.app-week p { margin:0; font-size:9.5px; line-height:1.35; color:#605a54; text-align:right; }
+.app-path { display:flex !important; align-items:center; justify-content:space-between; gap:10px; width:calc(100% - 20px); margin:12px 10px 0; padding:13px 10px 13px 16px !important; border-radius:22px; background:var(--brand) !important; color:var(--on-brand) !important; text-align:left; transition:transform .12s; }
+.app-path b { display:block; font-size:19px; font-weight:700; letter-spacing:-.02em; }
+.app-path small { display:flex; align-items:center; flex-wrap:wrap; gap:3px; margin-top:5px; font-size:10px; font-weight:500; }
+.app-path small span { opacity:.9; margin-right:3px; }
+.app-path small i { width:5px; height:5px; border-radius:50%; background:var(--on-brand); opacity:.75; }
+.app-path em, .app-line svg { flex:none; width:36px; height:36px; border-radius:50%; background:var(--on-brand); color:var(--brand); display:grid; place-items:center; }
+.app-path em svg { width:16px; height:16px; }
+.app-path svg, .app-line svg { fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.app-line { display:flex !important; align-items:center; justify-content:space-between; gap:10px; width:calc(100% - 28px); margin:0 14px; padding:11px 0 !important; border-top:1px solid #E2D9D1 !important; text-align:left; }
+.app-path + .app-line { border-top:0 !important; margin-top:4px; }
+.app-line b { display:block; font-size:16.5px; font-weight:600; letter-spacing:-.02em; color:#2F2B26; }
+.app-line small { display:block; margin-top:2px; font-size:10px; color:#605a54; }
+.app-line svg { width:18px; height:18px; background:none; color:#2F2B26; }
+.app-path:active, .app-line:active { transform:scale(.98); }
+/* Floating tab bar, one beat for where you are */
+.app-nav { left:8px !important; right:8px !important; bottom:8px !important; border-radius:26px; background:#FCFAF8 !important; color:#605a54 !important; padding:7px 4px 6px !important; box-shadow:0 10px 24px -10px rgb(0 0 0 / .35), 0 0 0 1px rgb(0 0 0 / .04); }
+.app-nav button::after { content:''; width:4px; height:4px; border-radius:50%; background:transparent; }
+.app .app-nav .on { color:var(--brand); font-weight:600; }
+.app.light .app-nav .on { color:var(--ink); }
+.app .app-nav .on::after { background:var(--accent, var(--brand)); }
+.app .app-nav .on svg { background:none; padding:0; margin:0; }
+.app-nav .qr::after { display:none; }
+.app .app-nav .qr i { width:32px; height:32px; margin-top:-2px; border:0; box-shadow:none; background:var(--brand); color:var(--on-brand); }
+/* Book: days with beats, times on fine lines */
+.app .days button { background:transparent; box-shadow:none; border-radius:999px; padding:6px 0 6px; }
+.days button em { display:flex; gap:2px; height:4px; margin-top:2px; }
+.days button em i { width:4px; height:4px; border-radius:50%; background:color-mix(in srgb, var(--brand) 70%, #2F2B26); }
+.days button[aria-pressed=true] em i { background:var(--on-brand); }
+.bk-list { gap:0 !important; padding:0 14px !important; }
+.app .bk { grid-template-columns:44px minmax(0,1fr) auto !important; background:transparent; box-shadow:none; border-radius:0; padding:10px 0; border-bottom:1px solid #E2D9D1; }
+.bk .img { display:none; }
+.app .bk time { font-size:15px; letter-spacing:-.02em; }
+.app .bk strong { font-size:13px; }
+.app .pill:not(.in):not(.wait):not(.full) { background:none; padding:0; font-weight:500; color:#605a54; }
+.app .book-tabs button[aria-pressed=true] { background:var(--brand) !important; color:var(--on-brand) !important; }
+.app .scr h3 { font-size:26px; letter-spacing:-.03em; }
+/* You're booked */
+.booked-ring { position:relative; width:100px; height:100px; margin:4px auto 6px; }
+.booked-ring i { position:absolute; border-radius:50%; background:var(--brand); }
+.booked-ring b { position:absolute; inset:26px; border-radius:50%; background:var(--brand); color:var(--on-brand); display:grid; place-items:center; }
+.booked-ring svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; }
+@media (prefers-reduced-motion: no-preference) { .booked-ring i, .booked-ring b { animation:beatIn .35s cubic-bezier(.2,1.4,.4,1) both; } }
+@keyframes beatIn { from { transform:scale(0); opacity:0; } }
+.app-sheet .booked-h { text-align:center; font-size:24px; letter-spacing:-.03em; }
+.app-sheet .booked-p { text-align:center; margin-bottom:14px; }
+
 /* the hero phone works: screens, a sheet to confirm, a toast and a space-opened alert */
 .app { display:flex; flex-direction:column; border-radius:39px; clip-path:inset(0 round 39px); -webkit-mask-image:-webkit-radial-gradient(white, black); isolation:isolate; }
 /* Safari lets a scrolling area escape a rounded parent, so the screen clips itself to the phone's inner curve. */
@@ -602,8 +674,8 @@ nav .btn { padding:10px 18px; font-size:15px; }
 .kinds button { flex:1 1 auto; font:inherit; font-size:14px; font-weight:600; color:var(--mute); background:none; border:0; border-radius:999px; padding:9px 12px; cursor:pointer; transition:background .2s, color .2s; }
 .kinds button:hover { color:var(--ink); }
 .kinds button[aria-checked="true"] { background:var(--ink); color:var(--paper); }
-.app-tiles, .app-card, .app-next > div { transition:opacity .18s; }
-.app.swap .app-tiles, .app.swap .app-card, .app.swap .app-next > div { opacity:0; }
+#appTiles, .app-card, .app-photo > *, .app-week { transition:opacity .18s; }
+.app.swap #appTiles, .app.swap .app-card, .app.swap .app-photo > *, .app.swap .app-week { opacity:0; }
 
 /* rhythm band */
 .rhythm { background:var(--green); color:var(--paper); padding:120px 0 130px; position:relative; overflow:hidden; }
@@ -984,26 +1056,17 @@ footer { padding:64px 0 72px; font-size:14px; color:var(--mute); border-top:1px 
   <div class="try">
     <p class="tap-hint" id="tapHint"><i></i><span>Tap the phone to try a basic version.</span></p>
     <div class="phone" aria-label="A sample members' app in the brand you choose. Tap around to try it.">
-      <div class="app" id="app">
+      <div class="app at-home" id="app">
         <div class="app-top">
           <button type="button" class="app-id" data-go="home"><img class="app-logo" id="appLogo" src="img/app/taal-mark.svg" alt=""><span class="app-mono" id="appMono" aria-hidden="true" hidden></span><span class="app-words"><span class="app-name" id="appName">taal</span><span class="app-sub" id="appSub">Fitness</span></span></button>
           <button type="button" class="app-chat" data-go="chat" aria-label="Messages"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg><i class="dot" id="chatDot"></i></button>
         </div>
-        <div class="scr on" data-s="home">
-        <div class="app-hero">
-          <small id="greet">Good afternoon</small>
-          <b>Alex</b>
-          <div class="app-next">
-            <button type="button" class="app-next-go" data-go="me"><small id="nextWhen">Next up, Mon 16 Nov 07:00</small><strong id="nextName">Strength</strong><span id="nextWith">with Elena</span></button>
-            <button type="button" class="app-qr" data-go="qr">Entry QR</button>
-          </div>
-        </div>
-        <div class="app-tiles" id="appTiles">
-          <button type="button" class="app-tile" data-cat="0" style="--img:url('img/app/strength.svg')"><span>Classes</span></button>
-          <button type="button" class="app-tile" data-cat="1" style="--img:url('img/app/opengym.svg')"><span>Gym floor</span></button>
-          <button type="button" class="app-tile" data-cat="2" style="--img:url('img/app/pt.svg')"><span>PT</span></button>
-          <button type="button" class="app-tile" data-cat="3" style="--img:url('img/app/deeptissue.svg')"><span>Massage</span></button>
-        </div>
+        <div class="scr scr-home on" data-s="home">
+        <button type="button" class="app-photo app-next-go" data-go="me">
+          <small id="nextWhen">Tomorrow at 07:00</small><strong id="nextName">Strength</strong><span id="nextWith">with Elena</span>
+        </button>
+        <div class="app-week" id="appWeek"></div>
+        <div id="appTiles"></div>
         <div class="app-head"><b>Your credits</b><button type="button" data-go="buy">Buy more</button></div>
         <div class="app-card" id="appCard">
           <h4>Included in your membership <span>Renews 3 Dec</span></h4>
@@ -1273,7 +1336,6 @@ const CONTACT_EMAIL = 'hello@taal.solutions';
   const sw = document.querySelectorAll('.swatches button');
   const own = document.getElementById('ownColour');
   const h = new Date().getHours();
-  document.getElementById('greet').textContent = h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
 
   function setColour(hex) {
     const r = parseInt(hex.slice(1,3),16)/255, g = parseInt(hex.slice(3,5),16)/255, b = parseInt(hex.slice(5,7),16)/255;
@@ -1532,7 +1594,7 @@ const CONTACT_EMAIL = 'hello@taal.solutions';
     S.booked.add(a.pre.join('|'));
     $('chatDot').hidden = false;
     clearTimeout(waitT); clearTimeout(pingT); $('appPing').hidden = true; closeSheet();
-    $('appTiles').innerHTML = k.tiles.map(([label, img], c) => `<button type="button" class="app-tile" data-cat="${c}" style="--img:url('img/app/${img}.svg')"><span>${esc(label)}</span></button>`).join('');
+    renderPaths();
     renderAll(); go('home', true);
   }
   const keyOf = x => x.d + '|' + x.c + '|' + x.i;
@@ -1546,6 +1608,21 @@ const CONTACT_EMAIL = 'hello@taal.solutions';
   };
   const when = x => fmt(day(x.d), { weekday: 'short', day: 'numeric', month: 'short' }) + ', ' + x.time;
   const withWho = x => x.who === 'Open' ? 'Open session' : 'with ' + x.who;
+  const bigWhen = x => (x.d === 0 ? 'Today' : x.d === 1 ? 'Tomorrow' : fmt(day(x.d), { weekday: 'long' })) + ' at ' + x.time;
+  const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const bookWord = l => { const w = l === l.toUpperCase() ? l : l.toLowerCase(); return /[^su]s$/.test(w) ? 'Book ' + (/^[aeiou]/.test(w) ? 'an ' : 'a ') + (/(ss|ch|sh|x)es$/.test(w) ? w.slice(0, -2) : w.slice(0, -1)) : 'Book ' + w; };
+  // The first route is the one solid block (with a beat for each session that has space today); the rest are big lines.
+  function renderPaths() {
+    const k = T[kindNow] || T.fitness;
+    $('appTiles').innerHTML = k.tiles.map(([label], c) => {
+      const list = kd().book[c];
+      if (list === 'buy') return `<button type="button" class="app-line" data-cat="${c}"><span><b>${esc(label)}</b><small>Gift cards and packs</small></span>${ARROW}</button>`;
+      const free = list.filter(x => x[6] > 0).length;
+      return c === 0
+        ? `<button type="button" class="app-path" data-cat="${c}"><span><b>${esc(bookWord(label))}</b><small><span>${free} with space today</span>${'<i></i>'.repeat(free)}</small></span><em>${ARROW}</em></button>`
+        : `<button type="button" class="app-line" data-cat="${c}"><span><b>${esc(label)}</b><small>${free} with space today</small></span>${ARROW}</button>`;
+    }).join('');
+  }
   function renderCard() {
     const k = T[kindNow] || T.fitness;
     $('appCard').innerHTML = `<h4>${esc(k.card[0])} <span>${esc(k.card[1])}</span></h4>` + S.rows.map(r => {
@@ -1556,8 +1633,14 @@ const CONTACT_EMAIL = 'hello@taal.solutions';
   const upcoming = () => [...S.booked].map(key => ses(...parse(key))).sort((x, y) => x.d - y.d || x.time.localeCompare(y.time));
   function renderNext() {
     const n = upcoming()[0], go = document.querySelector('.app-next-go');
-    if (n) { $('nextWhen').textContent = 'Next up, ' + when(n); $('nextName').textContent = n.name; $('nextWith').textContent = withWho(n); go.dataset.go = 'me'; }
-    else { $('nextWhen').textContent = 'Nothing booked yet'; $('nextName').textContent = 'Book something'; $('nextWith').textContent = 'Tap to see the timetable'; go.dataset.go = 'book'; }
+    if (n) { $('nextWhen').textContent = bigWhen(n); $('nextName').textContent = n.name; $('nextWith').textContent = withWho(n); go.dataset.go = 'me'; }
+    else { $('nextWhen').textContent = 'Nothing booked yet'; $('nextName').textContent = 'Your week is open'; $('nextWith').textContent = 'Find a time that suits you'; go.dataset.go = 'book'; }
+    $('nextName').classList.toggle('long', ($('nextName').textContent || '').length > 11);
+    // The week as beats: done earlier in the week, a ring for each booked day.
+    const dow = (D.getDay() + 6) % 7, booked = new Set(upcoming().map(x => (dow + x.d))), done = dow > 1 ? dow - 2 : -1;
+    const marks = [...'MTWTFSS'].map((l, i) => `<span class="${i === dow ? 'today' : ''}"><i class="${i === done ? 'done' : booked.has(i) ? 'ring' : ''}"></i>${l}</span>`).join('');
+    const nb = [...booked].filter(i => i < 7).length;
+    $('appWeek').innerHTML = `<div aria-hidden="true">${marks}</div><p>Your week<br>${[done >= 0 ? '1 done' : '', nb ? nb + ' booked' : ''].filter(Boolean).join(', ') || 'Nothing yet'}</p>`;
   }
   function pill(x) {
     const key = keyOf(x);
@@ -1570,7 +1653,7 @@ const CONTACT_EMAIL = 'hello@taal.solutions';
   function renderBook() {
     const cs = cats(); if (!cs.some(x => x.c === S.cat)) S.cat = cs[0].c;
     const tabs = cs.map(x => `<button type="button" data-tab="${x.c}" aria-pressed="${x.c === S.cat}">${esc(x.label)}</button>`).join('');
-    const days = [...Array(7)].map((_, d) => `<button type="button" data-day="${d}" aria-pressed="${d === S.day}"><span>${d ? fmt(day(d), { weekday: 'short' }) : 'Today'}</span><b>${day(d).getDate()}</b></button>`).join('');
+    const days = [...Array(7)].map((_, d) => { const n = kd().book[S.cat].filter((_, i) => ses(d, S.cat, i).left > 0).length; return `<button type="button" data-day="${d}" aria-pressed="${d === S.day}"><span>${d ? fmt(day(d), { weekday: 'short' }) : 'Today'}</span><b>${day(d).getDate()}</b><em aria-hidden="true">${'<i></i>'.repeat(Math.min(n, 5))}</em></button>`; }).join('');
     const list = kd().book[S.cat].map((_, i) => bkRow(ses(S.day, S.cat, i))).join('');
     $('scrBook').innerHTML = `<h3>Book</h3><div class="book-tabs">${tabs}</div><div class="days">${days}</div><div class="bk-list">${list}</div>`;
   }
@@ -1620,6 +1703,7 @@ const CONTACT_EMAIL = 'hello@taal.solutions';
     if (S && s !== S.cur) { if (s === 'qr' || s === 'chat') S.prev = S.cur === 'qr' || S.cur === 'chat' ? S.prev : S.cur; S.cur = s; }
     if (s === 'chat') { $('chatDot').hidden = true; renderChat(); }
     app.querySelectorAll('.scr').forEach(el => el.classList.toggle('on', el.dataset.s === s));
+    app.classList.toggle('at-home', s === 'home');
     app.querySelectorAll('.app-nav button').forEach(b => { const on = b.dataset.go === s; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     if (s === 'qr') renderQr();
     if (s === 'me') renderMe();
@@ -1642,7 +1726,9 @@ const CONTACT_EMAIL = 'hello@taal.solutions';
     const key = keyOf(x), r = credit(x);
     if (!x.price && r && r.left != null) r.left--;
     S.booked.add(key); S.wait.delete(key); S.taken[key] = (S.taken[key] || 0) + 1;
-    renderAll(); toast(viaWait ? 'Booked from the waitlist.' : x.price ? 'Booked and paid. See you there.' : 'Booked. See you there.');
+    renderAll();
+    const ring = [...Array(12)].map((_, i) => { const a = (i * 30 - 90) * Math.PI / 180, z = i % 3 ? 5 : 8; return `<i style="width:${z}px;height:${z}px;left:${(50 + 38 * Math.cos(a) - z / 2).toFixed(1)}px;top:${(50 + 38 * Math.sin(a) - z / 2).toFixed(1)}px;animation-delay:${i * 35}ms"></i>`; }).join('');
+    sheet(`<div class="booked-ring" aria-hidden="true">${ring}<b>${'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'}</b></div><h4 id="sheetTitle" class="booked-h">You're booked</h4><p class="booked-p">${esc(x.name)}, ${esc(bigWhen(x))}${viaWait ? '. A space opened and it was yours.' : x.price ? '. Paid.' : ''}</p><button type="button" class="go" data-act="close">Done</button>`, () => {});
   }
   function tapSession(key) {
     const x = ses(...parse(key)), r = credit(x);

@@ -1,3 +1,4 @@
+import re
 """Builds the studio pages (gyms, wellness, yoga, Pilates) from the copy the
 studio-type toggle uses in index.html, and keeps the nav and footer of every
 inner page the same.
@@ -99,25 +100,33 @@ def head(title, desc):
 <link rel="icon" href="{FAVICON}">
 <link rel="preload" href="fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="/app-mock.css">
 </head>
 <body>
 '''
 
 
 def phone(k, brand, colour):
-    tiles = ''.join(f'<div class="app-tile" style="--img:url(\'img/app/{img}.svg\')"><span>{e(t)}</span></div>' for t, img in k['tiles'])
+    AR = '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+    def book_word(l):
+        w = l.lower()
+        if re.search(r'[^su]s$', w):
+            one = w[:-2] if re.search(r'(ss|ch|sh|x)es$', w) else w[:-1]
+            return f"Book {'an' if one[0] in 'aeiou' else 'a'} {one}"
+        return f'Book {w}'
+    tiles = ''.join((f'<div class="app-path"><span><b>{e(book_word(t))}</b><small><span>4 with space today</span><i></i><i></i><i></i><i></i></small></span><em>{AR}</em></div>' if i == 0
+                     else f'<div class="app-line"><span><b>{e(t)}</b><small>See what\'s on</small></span>{AR}</div>') for i, (t, img) in enumerate(k['tiles']))
     rows = ''.join(f'<div class="app-row"><span>{e(n)}</span><i style="--w:{w}%"></i><b>{e(v)}</b></div>' for n, w, v, *_ in k['rows'])
     nw, nn, nwith = k['next']
     return f'''<div class="phone" aria-label="Sample {e(k['sub'].lower())} studio app, home screen">
-      <div class="app" style="--brand:{colour}">
+      <div class="app rhythm-mock" style="--brand:{colour}">
         <div class="app-top">
           <div class="app-id"><span class="app-mono" aria-hidden="true">{brand[0]}</span><span class="app-words"><span class="app-name">{brand}</span><span class="app-sub">{e(k['sub'])}</span></span></div>
           <span class="app-chat" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg></span>
         </div>
-        <div class="app-hero"><small>Good morning</small><b>Alex</b>
-          <div class="app-next"><div><small>{e(nw)}</small><strong>{e(nn)}</strong><span>{e(nwith)}</span></div><span class="app-qr">Entry QR</span></div>
-        </div>
-        <div class="app-tiles">{tiles}</div>
+        <div class="app-photo"><small>{e(re.sub(r' (\d\d:\d\d)$', r' at \1', nw.replace('Next up, ', '')))}</small><strong class="{'long' if len(nn) > 11 else ''}">{e(nn)}</strong><span>{e(nwith)}</span></div>
+        <div class="app-week"><div><span class="today"><i></i>M</span><span><i class="ring"></i>T</span><span><i></i>W</span><span><i class="ring"></i>T</span><span><i></i>F</span><span><i></i>S</span><span><i></i>S</span></div><p>Your week<br>2 booked</p></div>
+        <div>{tiles}</div>
         <div class="app-head"><b>Your credits</b><a>Buy more</a></div>
         <div class="app-card"><h4>{e(k['card'][0])} <span>{e(k['card'][1])}</span></h4>{rows}</div>
         <div class="app-nav" aria-hidden="true">
