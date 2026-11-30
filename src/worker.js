@@ -17,9 +17,35 @@
  */
 import { demos, followUps, cleanRef } from './demos.js';
 import { clients, clientJobs, agreementPage } from './clients.js';
+import { unsubscribe } from './mail.js';
 
 export default {
   async fetch(request, env) {
+    return noTracking(await handle(request, env));
+  },
+
+  // Every hour: call summaries and follow-ups (src/clients.js). At 08:17 UTC, the nudge to studios who
+  // built a demo three days ago; at 09:17, reminders about details and reviews.
+  async scheduled(event, env, ctx) {
+    const hour = new Date(event.scheduledTime || Date.now()).getUTCHours();
+    if (hour === 8) ctx.waitUntil(followUps(env));
+    ctx.waitUntil(clientJobs(env, event.scheduledTime || Date.now()));
+  },
+};
+
+/**
+ * Pages go out exactly as written: `no-transform` stops Cloudflare adding anything on the way, such as
+ * its analytics script, so nothing watches what visitors do on the page.
+ */
+export function noTracking(res) {
+  if (!(res.headers.get('content-type') || '').includes('text/html')) return res;
+  const out = new Response(res.body, res);
+  const cc = out.headers.get('cache-control') || '';
+  if (!/no-transform/i.test(cc)) out.headers.set('cache-control', cc ? `${cc}, no-transform` : 'no-transform');
+  return out;
+}
+
+async function handle(request, env) {
     const url = new URL(request.url);
     // www.taal.solutions and the old workers.dev address send people to taal.solutions.
     const home = env.PUBLIC_URL ? new URL(env.PUBLIC_URL) : null;
@@ -39,6 +65,7 @@ export default {
       return Response.redirect(url.origin + '/' + (ref ? '?ref=' + ref : ''), 302);
     }
     if (url.pathname === '/api/licence') return licence(request, env);
+    if (url.pathname === '/unsubscribe' && (request.method === 'GET' || request.method === 'POST')) return unsubscribe(request, env, url);
     // A studio's private portal and its agreement: taal.solutions/client/<token>, /agreement/<token>.
     const portal = url.pathname.match(/^\/(client|agreement)\/([a-f0-9]{32})\/?$/);
     if (portal) {
@@ -69,16 +96,7 @@ export default {
         a.setAttribute('href', to.pathname + to.search + to.hash);
       },
     }).transform(res);
-  },
-
-  // Every hour: call summaries and follow-ups (src/clients.js). At 08:17 UTC, the nudge to studios who
-  // built a demo three days ago; at 09:17, reminders about details and reviews.
-  async scheduled(event, env, ctx) {
-    const hour = new Date(event.scheduledTime || Date.now()).getUTCHours();
-    if (hour === 8) ctx.waitUntil(followUps(env));
-    ctx.waitUntil(clientJobs(env, event.scheduledTime || Date.now()));
-  },
-};
+}
 
 async function licence(request, env) {
   if (request.method !== 'GET') return json({ error: 'Method not allowed' }, 405);

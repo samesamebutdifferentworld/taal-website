@@ -762,6 +762,9 @@ dialog.callbox::backdrop { background:rgb(19 32 30 / .55); }
 .callbox .cb-pick b { display:block; font-size:12px; font-weight:600; color:var(--green); margin-bottom:2px; }
 .callbox .cb-cal { min-height:420px; margin:0 -10px; position:relative; }
 .callbox .cb-wait { position:absolute; inset:0; display:grid; place-items:center; color:var(--mute); font-size:14px; }
+.callbox .cb-ask { position:absolute; inset:0; display:grid; place-content:center; justify-items:center; gap:14px; padding:24px; text-align:center; color:var(--mute); font-size:14px; line-height:1.55; }
+.callbox .cb-ask p { margin:0; max-width:36ch; }
+.callbox .cb-ask a { color:inherit; }
 .callbox .cb-cal iframe { position:relative; z-index:1; }
 .callbox .cb-alt { font-size:13px; color:var(--mute); }
 .callbox .cb-alt a { color:var(--green); text-decoration:underline; text-underline-offset:3px; }
@@ -2000,12 +2003,22 @@ const CONTACT_EMAIL = 'hello@taal.solutions';
     Object.entries(config).forEach(([k, v]) => { if (k !== 'layout' && k !== 'theme') direct.searchParams.set(k, v); });
     $('cbDirect').href = direct.toString();
     // a fresh calendar each time, so the notes match what they picked now
-    const holder = document.createElement('div'); holder.id = 'cbCal' + (++n);
-    $('cbCal').innerHTML = '<p class="cb-wait">Loading times…</p>'; $('cbCal').append(holder);
+    const show = () => {
+      const holder = document.createElement('div'); holder.id = 'cbCal' + (++n);
+      $('cbCal').innerHTML = '<p class="cb-wait">Loading times…</p>'; $('cbCal').append(holder);
+      loadCal();
+      Cal.ns.call('inline', { elementOrSelector: '#' + holder.id, calLink: CAL, config });
+    };
+    // The calendar is Cal.com's: nothing loads from them, and they don't see your IP address, until you say so.
+    let agreed = false;
+    try { agreed = sessionStorage.getItem('calOk') === '1'; } catch (e) { agreed = false; }
+    if (agreed) show();
+    else {
+      $('cbCal').innerHTML = '<div class="cb-ask"><p>The calendar comes from Cal.com, who run our bookings. Showing it shares your IP address and anything you type in it with them. <a href="https://cal.com/privacy" target="_blank" rel="noopener">Their privacy policy</a>.</p><button type="button" class="btn btn-seal" id="cbShow">Show available times</button><p>Rather not? Email <a href="mailto:hello@taal.solutions?subject=A%20call%20about%20taal">hello@taal.solutions</a> and we\'ll find a time.</p></div>';
+      $('cbShow').addEventListener('click', () => { try { sessionStorage.setItem('calOk', '1'); } catch (e) { /* private mode */ } show(); });
+    }
     box.showModal();
     box.scrollTop = 0; $('cbTitle').focus({ preventScroll: true });
-    loadCal();
-    Cal.ns.call('inline', { elementOrSelector: '#' + holder.id, calLink: CAL, config });
   });
   const close = () => box.close();
   $('callClose').addEventListener('click', close);

@@ -266,6 +266,7 @@ export async function followUps(env, now = Date.now()) {
       to: m.email,
       subject: `How did the ${m.studio} demo look?`,
       replyTo: env.CONTACT_EMAIL,
+      marketing: true,
       ...nudgeEmail({
         first: m.name ? m.name.split(' ')[0] : 'there', studio: m.studio, member_url: m.member_url,
         until: m.expires_at ? longDate(new Date(m.expires_at)) : '',
@@ -409,7 +410,8 @@ const time = (v, d) => (/^([01]\d|2[0-3]):[0-5]\d$/.test(v) ? v : d);
 
 /** Three demos an hour from one connection, and three a day for one email address. */
 async function limit(request, env, address, message = "You've built a few demos already today. Use the links in your email, or try again tomorrow.", prefix = 'rl') {
-  const ip = request.headers.get('cf-connecting-ip') || 'local';
+  // The connection's IP address is only kept as a one-way fingerprint, for an hour, to slow down abuse.
+  const ip = (await hmacHex(`${env.ADMIN_KEY || 'taal'}:rl`, request.headers.get('cf-connecting-ip') || 'local')).slice(0, 16);
   const now = new Date().toISOString();
   const keys = [[`${prefix}:ip:${ip}:${now.slice(0, 13)}`, 3, 3700], [`${prefix}:em:${address}:${now.slice(0, 10)}`, 3, 90000]];
   for (const [k, max] of keys) {

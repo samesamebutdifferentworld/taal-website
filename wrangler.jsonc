@@ -37,7 +37,10 @@
     "COMPANY_NAME": "Tim Allan, trading as taal",
     // Who countersigns, and the day rate for extra work, in the agreement.
     "SIGNER_NAME": "Tim Allan",
-    "DAY_RATE": "£400"
+    "DAY_RATE": "£400",
+    // Postal address at the foot of every email (the law needs one on follow-ups). Use a business or
+    // registered office address once the company exists, rather than a home address.
+    "BUSINESS_ADDRESS": ""
   }
   // Secrets, set in Cloudflare (Worker > Settings > Variables and secrets), never in this file:
   //   RESEND_API_KEY   sends the emails

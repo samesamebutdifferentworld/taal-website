@@ -285,7 +285,7 @@ footer { padding:32px 0 60px; font-size:13px; color:var(--mute); }
     if (!c.signed) return '';
     const label = { paid: 'Paid', open: 'Due', to_set_up: 'To set up', active: 'Set up', manual: 'Invoice to follow' };
     const action = i => i.status === 'paid' || i.status === 'active' ? '' : i.url ? `<a class="btn small" href="${esc(i.url)}" target="_blank" rel="noopener">${i.kind === 'monthly' ? 'Set up' : 'Pay'}</a>` : '';
-    const list = c.invoices.length ? c.invoices.map(i => `<div class="inv"><div><b>${esc(i.label)}</b><br><small class="hint">${i.kind === 'monthly' ? 'Direct Debit or card' : 'By bank transfer or card, due within 14 days'}</small></div><span class="amt">${gbp(i.amount)}${i.kind === 'monthly' ? '<small class="hint" style="display:inline"> a month</small>' : ''}</span><span>${action(i) || `<span class="chip ${i.status === 'paid' || i.status === 'active' ? '' : 'wait'}">${esc(label[i.status] || i.status)}</span>`}</span></div>`).join('') : '<p class="hint">Nothing to pay yet.</p>';
+    const list = c.invoices.length ? c.invoices.map(i => `<div class="inv"><div><b>${esc(i.label)}</b><br><small class="hint">${i.terms ? esc(i.terms) : i.kind === 'monthly' ? 'Direct Debit or card' : 'By bank transfer or card, due within 14 days'}</small></div><span class="amt">${gbp(i.amount)}${i.kind === 'monthly' ? '<small class="hint" style="display:inline"> a month</small>' : ''}</span><span>${action(i) || `<span class="chip ${i.status === 'paid' || i.status === 'active' ? '' : 'wait'}">${esc(label[i.status] || i.status)}</span>`}</span></div>`).join('') : '<p class="hint">Nothing to pay yet.</p>';
     const later = c.stage === 'live' ? (c.quote.months ? 'Your monthly payments started when you went live.' : 'The second half was due when you went live.') : c.quote.months ? 'Your monthly payments start when you go live.' : 'The second half is due when you go live.';
     return `<section class="card" id="payments"><h2>Payments</h2><p class="lede">${esc(later)}</p>${list}</section>`;
   }
@@ -324,6 +324,7 @@ footer { padding:32px 0 60px; font-size:13px; color:var(--mute); }
           <label class="f"><span>Web address you want</span><input type="text" data-k="domain" value="${esc(st.domain)}" placeholder="e.g. flowyoga.co.uk"><small>If you already own one, use that.</small></label>
         </div></div></details>
       <details class="part" data-part="brand"><summary>Brand and photos${status(files('logo').length && br.colour && files('photos').length >= 3, files('photos').length + ' photos')}</summary><div class="partbody" data-obj="brand">
+        <p class="hint" style="margin:0 0 12px">Send only logos, photos and fonts you own or have permission to use (for fonts, a licence that covers websites and apps). If people are in your photos, check they're happy to appear.</p>
         <span class="lbl">Logo</span>${uploader('logo', 'Your logo: SVG or PNG with a clear background is best.')}
         <div class="grid2">
           <div class="f"><span class="lbl">Main colour</span><div class="swatch"><input type="color" data-k="colour" value="${esc(br.colour || '#135855')}" aria-label="Main colour"><input type="text" data-hex="colour" value="${esc(br.colour || '')}" placeholder="#135855" aria-label="Main colour as hex"></div></div>

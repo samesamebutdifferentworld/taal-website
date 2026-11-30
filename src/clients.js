@@ -135,7 +135,7 @@ function view(c, env) {
     signed: c.signed ? { name: c.signed.name, at: c.signed.at } : null,
     countersigned: c.countersigned ? { name: c.countersigned.name, at: c.countersigned.at } : null,
     party: c.party || null,
-    invoices: (c.invoices || []).map(({ kind, label, amount, url: link, status, at }) => ({ kind, label, amount, url: link, status, at })),
+    invoices: (c.invoices || []).map(({ kind, label, amount, url: link, status, at, terms }) => ({ kind, label, amount, url: link, status, at, terms })),
     brief: c.brief || {}, brief_submitted: c.brief_submitted || null,
     files: (c.files || []).map(({ id, section, name, type, size }) => ({ id, section, name, type, size })),
     accounts: c.accounts || {}, needs: accountsFor(c),
@@ -553,6 +553,7 @@ async function planLink(env, c, q) {
   const inv = { ref: 'plan', kind: 'monthly', label: `${gbp(q.monthly)} a month for ${q.months} months`, amount: q.monthly, months: q.months, status: 'manual', at: new Date().toISOString() };
   c.invoices = [...(c.invoices || []), inv];
   const link = await checkout(env, c, { amount: q.monthly, name: `taal setup for ${c.studio}, ${q.months} monthly payments`, ref: 'plan', months: q.months });
+  inv.terms = renewalTerms({ amount: q.monthly, months: q.months });
   if (link) Object.assign(inv, { status: 'to_set_up', url: link });
 }
 
@@ -566,8 +567,18 @@ async function careLink(env, c) {
   const start = new Date(c.live_at || Date.now());
   start.setUTCFullYear(start.getUTCFullYear() + 1);
   const link = await checkout(env, c, { amount: q.care, name: `taal care plan for ${c.studio}`, ref: 'care', startsAt: Math.floor(start.getTime() / 1000) });
+  inv.terms = renewalTerms({ amount: q.care, startsAt: Math.floor(start.getTime() / 1000) });
   if (link) Object.assign(inv, { status: 'to_set_up', url: link });
   return link;
+}
+
+/** What happens after signing up, in plain words: shown in Stripe's checkout above the button, and in the portal. */
+export function renewalTerms({ amount, months, startsAt }) {
+  if (months) {
+    return `${gbp(amount)} a month by Direct Debit or card, for ${months} payments in total, starting today. After the last payment it stops on its own: nothing renews.`;
+  }
+  const from = startsAt ? new Date(startsAt * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' }) : 'your start date';
+  return `Nothing is taken today. From ${from}, ${gbp(amount)} a month by Direct Debit or card. It runs a year at a time and renews automatically. To stop it, email us at least 30 days before the renewal date.`;
 }
 
 async function checkout(env, c, { amount, name, ref, months, startsAt }) {
@@ -589,6 +600,8 @@ async function checkout(env, c, { amount, name, ref, months, startsAt }) {
     };
     if (months) params['subscription_data[metadata][months]'] = months;
     if (startsAt) params['subscription_data[trial_end]'] = startsAt;
+    // The renewal terms, right above the pay button.
+    params['custom_text[submit][message]'] = renewalTerms({ amount, months, startsAt }).slice(0, 1200);
     const s = await stripe(env, 'checkout/sessions', params);
     return s.url || '';
   } catch (e) {
@@ -699,7 +712,7 @@ async function callSummaries(env, now) {
     else if (m.summary_at && !m.follow1_at && now - Date.parse(m.summary_at) >= 5 * DAY && now - Date.parse(m.summary_at) < 11 * DAY) send = ['follow1_at', `Any questions about taal for ${m.studio}?`, followEmail(env, ctx, 1)];
     else if (m.follow1_at && !m.follow2_at && now - Date.parse(m.summary_at) >= 12 * DAY && now - Date.parse(m.summary_at) < 20 * DAY) send = ['follow2_at', `Last note from me: ${m.studio}`, followEmail(env, ctx, 2)];
     if (!send) continue;
-    const ok = await sendEmail(env, { to: m.email, replyTo: env.CONTACT_EMAIL, subject: send[1], ...send[2] });
+    const ok = await sendEmail(env, { to: m.email, replyTo: env.CONTACT_EMAIL, subject: send[1], ...send[2], marketing: true });
     if (!ok) continue;
     const got = await env.ENQUIRIES.getWithMetadata(k.name);
     if (got?.value != null) {
