@@ -18,6 +18,8 @@ User-agent: Amazonbot
 User-agent: meta-externalagent
 User-agent: MistralAI-User
 Allow: /
+Disallow: /98
+Disallow: /docs/
 Disallow: /admin.html
 Disallow: /admin
 Disallow: /api/
@@ -27,6 +29,8 @@ Disallow: /setup/
 
 User-agent: *
 Allow: /
+Disallow: /98
+Disallow: /docs/
 Disallow: /admin.html
 Disallow: /admin
 Disallow: /api/
