@@ -63,7 +63,7 @@ We set everything up in your studio's name and on your own billing: hosting, ema
 
 ### How long until we switch?
 
-You can build a working demo yourself in about a minute, and we build your full system the way you want it, ready for you to try within four weeks of signing. You go live when you're happy with it and your current contract allows, usually after a notice period. Existing card and Direct Debit details can't always be transferred from your current provider. If they can't, we email your members a simple link to set up payment again and follow up with anyone who hasn't.
+Fast. You can build a working demo yourself in about a minute, and we build your full system the way you want it, with your members moved across, ready for you to try within four weeks of signing. When you go live depends on your current provider: their notice period, how quickly they export your members and whether card and Direct Debit details can move across. Give your notice when you sign, so it runs alongside the build. If payment details can't be transferred, we email your members a simple link to set them up again and follow up with anyone who hasn't. Your own apps follow a few weeks after, once Apple and Google approve your accounts.
 
 ### Can you change it when our studio changes?
 

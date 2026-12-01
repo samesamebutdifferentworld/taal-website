@@ -270,7 +270,7 @@ p, li, summary, small, .step-text { text-wrap:pretty; }
 .save-link:focus-visible { outline:2px solid #FBF3EF; outline-offset:6px; border-radius:12px; }
 @media (max-width: 720px) { .save-band .save-link { flex-direction:column; align-items:stretch; } .save-go { justify-content:space-between; } }
 /* ---------- section motion: each band keeps time with the mark ---------- */
-/* taal means rhythm: the three promises and the notification beat in turn with the mark (X 2 0 3) */
+/* taal means rhythm: the four promises and the notification beat in turn with the mark (X 2 0 3) */
 .promises > div { position:relative; }
 .promises > div::before { content:''; position:absolute; left:0; top:-7px; width:3px; height:14px; border-radius:2px; background:var(--paper); opacity:.85; transform-origin:center; }
 .promises > div:nth-child(1)::before { background:#E59A8C; opacity:1; }
@@ -295,22 +295,28 @@ p, li, summary, small, .step-text { text-wrap:pretty; }
   .rhythm.seen .promises > div:nth-child(1)::after { transition-delay:.1s; }
   .rhythm.seen .promises > div:nth-child(2)::after { transition-delay:.3s; }
   .rhythm.seen .promises > div:nth-child(3)::after { transition-delay:.5s; }
+  .rhythm.seen .promises > div:nth-child(4)::after { transition-delay:.7s; }
   .rhythm.seen .promises > div:nth-child(1) h3 { transition-delay:.3s; }
   .rhythm.seen .promises > div:nth-child(2) h3 { transition-delay:.5s; }
   .rhythm.seen .promises > div:nth-child(3) h3 { transition-delay:.7s; }
+  .rhythm.seen .promises > div:nth-child(4) h3 { transition-delay:.9s; }
   .rhythm.seen .promises > div:nth-child(1) .key span { transition-delay:.4s; }
   .rhythm.seen .promises > div:nth-child(2) .key span { transition-delay:.6s; }
   .rhythm.seen .promises > div:nth-child(3) .key span { transition-delay:.8s; }
+  .rhythm.seen .promises > div:nth-child(4) .key span { transition-delay:1s; }
   .rhythm.seen .promises > div:nth-child(1) .sub { transition-delay:.7s; }
   .rhythm.seen .promises > div:nth-child(2) .sub { transition-delay:.9s; }
   .rhythm.seen .promises > div:nth-child(3) .sub { transition-delay:1.1s; }
+  .rhythm.seen .promises > div:nth-child(4) .sub { transition-delay:1.3s; }
   /* the big line glows a touch on its own beat */
   .rhythm.seen .promises .key { animation:keyBeat 3.2s ease-out 2s infinite; }
   .rhythm.seen .promises > div:nth-child(2) .key { animation-delay:2.8s; }
   .rhythm.seen .promises > div:nth-child(3) .key { animation-delay:3.6s; }
+  .rhythm.seen .promises > div:nth-child(4) .key { animation-delay:4.4s; }
   .rhythm.seen .promises > div:nth-child(1)::before { animation:lSam 3.2s ease-out infinite; }
   .rhythm.seen .promises > div:nth-child(2)::before { animation:lClap 3.2s ease-out .8s infinite; }
   .rhythm.seen .promises > div:nth-child(3)::before { animation:lWave 3.2s ease-out 1.6s infinite; }
+  .rhythm.seen .promises > div:nth-child(4)::before { animation:lClap 3.2s ease-out 2.4s infinite; }
   .rhythm.seen .ping.solo { animation:noteIn .8s var(--curve) .3s both, pingBeat 3.2s ease-out 2.4s infinite; }
 
   .features .instead span::after { transform:scaleX(0); transition:transform .5s var(--curve); }
@@ -708,7 +714,7 @@ html[data-tier=solo] .app-nav [data-go=qr] { display:none; }
 .rhythm { background:var(--green); color:var(--paper); padding:120px 0 130px; position:relative; overflow:hidden; }
 .rhythm h2 { max-width:12ch; }
 .rhythm h2 span { display:block; color:var(--sage); }
-.promises { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:40px; margin-top:88px; position:relative; z-index:1; }
+.promises { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:32px; margin-top:88px; position:relative; z-index:1; }
 .promises > div { padding-top:22px; display:grid; grid-template-rows:subgrid; grid-row:span 3; align-content:start; }
 /* the rule each promise sits under, drawn across as the band comes into view */
 .promises > div::after { content:''; position:absolute; left:0; right:0; top:0; height:1px; background:rgb(169 194 178 / .35); transform-origin:left; }
@@ -717,6 +723,9 @@ html[data-tier=solo] .app-nav [data-go=qr] { display:none; }
 .promises p { max-width:none !important; }
 .promises .key { font-family:'Funnel Display', sans-serif; font-weight:650; font-size:clamp(40px, 3.4vw, 54px); line-height:1; letter-spacing:-0.045em; color:#E4EBE6; white-space:nowrap; margin:14px 0 18px; overflow:hidden; padding-bottom:.1em; }
 .promises .key span { display:inline-block; }
+/* Four promises across: the big line a touch smaller so each fits its column; two by two on smaller screens */
+@media (min-width: 961px) { .promises .key { font-size:clamp(34px, 2.75vw, 46px); } }
+@media (min-width: 961px) and (max-width: 1180px) { .promises { grid-template-columns:repeat(2, minmax(0,1fr)); row-gap:44px; } .promises .key { font-size:clamp(40px, 4.4vw, 52px); } }
 @media (max-width: 960px) { .promises .key { font-size:clamp(40px, 12.5vw, 54px); } }
 .promises .sub { font-size:16px; line-height:1.55; color:#CFE0D7; max-width:30em !important; }
 .ping.solo { margin:64px auto 0; width:min(100%, 380px); position:relative; z-index:1; }
@@ -1049,7 +1058,7 @@ footer { padding:64px 0 72px; font-size:14px; color:var(--mute); border-top:1px 
   .promises > div { flex:0 0 82%; scroll-snap-align:start; padding:24px 22px 26px; border-radius:var(--r-lg); background:rgb(242 243 238 / .07); box-shadow:inset 0 0 0 1px rgb(169 194 178 / .22); display:grid; align-content:start; gap:10px; }
   .promises > div::after { display:none; }
   .promises > div::before { left:22px; top:-1px; }
-  .promises .key { margin:6px 0 4px; font-size:clamp(38px, 11vw, 48px); }
+  .promises .key { margin:6px 0 4px; font-size:clamp(34px, 9.6vw, 44px); }
   .r-dots { display:flex; gap:4px; margin-top:16px; }
   .r-dots button { all:unset; cursor:pointer; width:28px; height:28px; display:grid; place-items:center; }
   .r-dots button::before { content:''; width:9px; height:9px; border-radius:50%; box-shadow:inset 0 0 0 1.6px #A9C2B2; transition:background .25s, box-shadow .25s; }
@@ -1174,7 +1183,7 @@ a.step-card:hover .step-go::after { transform:translateX(4px); }
 <header class="hero" id="top" data-beat="0"><div class="wrap">
   <div>
     <h1 class="long"><span>Your own<br class="m-br"> booking app.</span><span>For your martial arts club.</span><span class="h1-tag">That you own.</span></h1>
-    <p class="lede">Classes, open mat, privates, memberships and payments, under your own name. We build it, move your members across and train your&nbsp;coaches.</p>
+    <p class="lede">Classes, open mat, privates, memberships and payments, under your own name. We build it, move your members across and train your coaches, ready to try in four&nbsp;weeks.</p>
     <div class="hero-top" data-float-start><a class="btn btn-seal to-demo" href="/demo?type=martial">Try your free demo</a><p>Pay once from £1,900, or spread it over 12 or 24&nbsp;months. <a class="to-price" href="#pricing">See&nbsp;pricing</a></p></div>
     <p class="swap">Replaces the likes of Mindbody, Glofox and&nbsp;TeamUp.</p>
   </div>
@@ -1244,7 +1253,7 @@ a.step-card:hover .step-go::after { transform:translateX(4px); }
 <section class="rhythm" data-beat="0"><div class="wrap">
   <div class="tala-note"><svg class="tala-loop" width="132" height="132" viewBox="0 0 24 24" aria-hidden="true"><rect class="ts" x="2.5" y="4" width="3" height="16" rx="1.5" fill="#E59A8C"/><rect class="t2" x="8.5" y="7" width="3" height="10" rx="1.5" fill="#A9C2B2"/><circle class="tk" cx="15.5" cy="12" r="2.1" fill="none" stroke="#A9C2B2" stroke-width="1.6"/><rect class="t3" x="19.5" y="7" width="3" height="10" rx="1.5" fill="#A9C2B2"/></svg><p><b>Teentaal:</b> clap, clap, wave, clap. The red beat is sam, where every cycle comes back&nbsp;to.</p></div>
   <h2>taal means rhythm. <span>Keep your club in sync.</span></h2>
-  <div class="promises" data-swipe="promBeats" tabindex="0" role="region" aria-label="Three promises">
+  <div class="promises" data-swipe="promBeats" tabindex="0" role="region" aria-label="Four promises">
     <div><h3>Your brand</h3><p class="key"><span>Your app.</span></p>
       <p class="sub">Your name and colours on their phones, built around how you run things. When your studio changes, it changes with you, with no waiting on a supplier's roadmap.</p>
     </div>
@@ -1254,8 +1263,11 @@ a.step-card:hover .step-go::after { transform:translateX(4px); }
     <div><h3>No subscription</h3><p class="key"><span>£0 a month.</span></p>
       <p class="sub">Once setup is paid, it's yours for good. Pay at the start or spread it over 12 or 24 months. Hosting and email are paid straight to those companies, and the care plan after year one is optional.</p>
     </div>
+    <div><h3>Fast</h3><p class="key"><span>Four weeks.</span></p>
+      <p class="sub">A demo in your brand in a minute. Your full system, with your members moved across, ready to try in four weeks. Your switch date depends on your current provider's notice, so give it when you sign and the two run side by side.</p>
+    </div>
   </div>
-  <div class="r-dots" id="promBeats" aria-label="Choose a promise"><button type="button" aria-label="Your brand"></button><button type="button" aria-label="Your data"></button><button type="button" aria-label="No subscription"></button></div>
+  <div class="r-dots" id="promBeats" aria-label="Choose a promise"><button type="button" aria-label="Your brand"></button><button type="button" aria-label="Your data"></button><button type="button" aria-label="No subscription"></button><button type="button" aria-label="Fast"></button></div>
   <div class="ping solo" aria-hidden="true"><span class="ic">K</span><div><b>Kaizen</b><span>A space opened in Muay Thai at 18:00. Tap to book.</span></div><i>now</i></div>
 </div>
 </section>
@@ -1384,11 +1396,11 @@ a.step-card:hover .step-go::after { transform:translateX(4px); }
 <section class="solo-band" data-beat="3"><div class="wrap"><a href="/solo"><span><b>Personal trainer or therapist?</b><small>The same app for one person, without the studio parts. From £950.</small></span><i aria-hidden="true"></i></a></div></section>
 
 <section class="how" id="how" data-beat="3"><div class="wrap">
-  <details class="faq-all how-all"><summary><h2>How it works</h2><small>See it, try it, then switch</small></summary>
+  <details class="faq-all how-all" open><summary><h2>How it works</h2><small>A minute to see it, four weeks to try it</small></summary>
   <ol class="steps">
     <li><a class="step-card to-demo" href="/demo"><svg class="beat-mark" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect class="ts" x="2.5" y="4" width="3" height="16" rx="1.5" fill="#E59A8C"/><rect class="t2 off" x="8.5" y="7" width="3" height="10" rx="1.5" fill="#F2F3EE"/><circle class="tk off" cx="15.5" cy="12" r="2.1" fill="none" stroke="#F2F3EE" stroke-width="1.6"/><rect class="t3 off" x="19.5" y="7" width="3" height="10" rx="1.5" fill="#F2F3EE"/></svg><span class="when">See it</span><span class="step-text">Build your own demo in about a minute, then book a call.</span><span class="step-go">Build your demo</span></a></li>
-    <li><div class="step-card"><svg class="beat-mark" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect class="ts" x="2.5" y="4" width="3" height="16" rx="1.5" fill="#A8382B"/><rect class="t2" x="8.5" y="7" width="3" height="10" rx="1.5" fill="#0F5C57"/><circle class="tk off" cx="15.5" cy="12" r="2.1" fill="none" stroke="#0F5C57" stroke-width="1.6"/><rect class="t3 off" x="19.5" y="7" width="3" height="10" rx="1.5" fill="#0F5C57"/></svg><span class="when">Try it</span><span class="step-text">We build your system the way you want it. Ready for you and your staff to try in four weeks.</span></div></li>
-    <li><div class="step-card"><svg class="beat-mark" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect class="ts" x="2.5" y="4" width="3" height="16" rx="1.5" fill="#A8382B"/><rect class="t2" x="8.5" y="7" width="3" height="10" rx="1.5" fill="#0F5C57"/><circle class="tk" cx="15.5" cy="12" r="2.1" fill="none" stroke="#13201E" stroke-width="1.6"/><rect class="t3" x="19.5" y="7" width="3" height="10" rx="1.5" fill="#0F5C57"/></svg><span class="when">Switch</span><span class="step-text">Go live when your current contract ends. Your apps follow a few weeks later.</span></div></li>
+    <li><div class="step-card"><svg class="beat-mark" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect class="ts" x="2.5" y="4" width="3" height="16" rx="1.5" fill="#A8382B"/><rect class="t2" x="8.5" y="7" width="3" height="10" rx="1.5" fill="#0F5C57"/><circle class="tk off" cx="15.5" cy="12" r="2.1" fill="none" stroke="#0F5C57" stroke-width="1.6"/><rect class="t3 off" x="19.5" y="7" width="3" height="10" rx="1.5" fill="#0F5C57"/></svg><span class="when">Try it</span><span class="step-text">We build your system the way you want it and move your members across. Ready for you and your team to try in four weeks.</span></div></li>
+    <li><div class="step-card"><svg class="beat-mark" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect class="ts" x="2.5" y="4" width="3" height="16" rx="1.5" fill="#A8382B"/><rect class="t2" x="8.5" y="7" width="3" height="10" rx="1.5" fill="#0F5C57"/><circle class="tk" cx="15.5" cy="12" r="2.1" fill="none" stroke="#13201E" stroke-width="1.6"/><rect class="t3" x="19.5" y="7" width="3" height="10" rx="1.5" fill="#0F5C57"/></svg><span class="when">Switch</span><span class="step-text">Go live when your current provider's notice ends. Give it when you sign, so it runs alongside the build. Your apps follow a few weeks later.</span></div></li>
   </ol>
   </details>
 </div></section>
@@ -1410,7 +1422,7 @@ a.step-card:hover .step-go::after { transform:translateX(4px); }
     <details><summary>What do we pay after setup?</summary><p>Once setup is paid, only the running costs: about £30 a month for hosting and email, separate from our fees and paid directly to those companies from your own accounts, not to us. That's about £1 a day. If you spread setup over 12 or 24 months, these are on top of those payments. Your system runs on your own accounts so you can see exactly what it costs and nobody adds a mark-up. It covers studios with up to about 2,000 active clients; above that, email costs grow and we quote for your size. There's no monthly fee to us.</p></details>
     <details><summary>How do we pay for setup?</summary><p>Pay once, in two parts: half when you sign and half when you go live. Or spread it over 12 months: £400 to start then £150 a month for the booking system (£2,200 in total). Your own apps add £200 then £85 a month, and the website £200 then £65 a month, so all three come to £800 then £300 a month (£4,400). Or over 24 months, to keep cash flow easy: £300 to start then £90 a month for the booking system (£2,460), with apps adding £100 then £50 a month and the website £200 then £35 a month, so all three come to £600 then £175 a month (£4,800). Our first three studios get 30% off setup, in return for a short case study.</p></details>
     <details><summary>Who sets up the accounts, and who owns the apps?</summary><p>We set everything up in your studio's name and on your own billing: hosting, email, payments and your Apple and Google developer accounts. The apps are published under your accounts, so they're yours. Apple charges about £79 a year and Google $25 once. Apple asks businesses for a D-U-N-S number, which is free, and we'll help you get one.</p></details>
-    <details><summary>How long until we switch?</summary><p>You can build a working demo yourself in about a minute, and we build your full system the way you want it, ready for you to try within four weeks of signing. You go live when you're happy with it and your current contract allows, usually after a notice period. Existing card and Direct Debit details can't always be transferred from your current provider. If they can't, we email your members a simple link to set up payment again and follow up with anyone who hasn't.</p></details>
+    <details><summary>How long until we switch?</summary><p>Fast. You can build a working demo yourself in about a minute, and we build your full system the way you want it, with your members moved across, ready for you to try within four weeks of signing. When you go live depends on your current provider: their notice period, how quickly they export your members and whether card and Direct Debit details can move across. Give your notice when you sign, so it runs alongside the build. If payment details can't be transferred, we email your members a simple link to set them up again and follow up with anyone who hasn't. Your own apps follow a few weeks after, once Apple and Google approve your accounts.</p></details>
     <details><summary>Can you change it when our studio changes?</summary><p>Yes. It's your system, so it changes when you do, not when a supplier gets round to it. Small changes are included for the first 12 months and on the care plan: new class types, prices, wording and how booking works. Bigger features, like a new module or connecting another service, get a fixed quote before we start. And if we ever can't look after it, you get the full source code, so any developer can.</p></details>
     <details><summary>Can you move us from our current system?</summary><p>Yes. We bring across your members, memberships and credits as part of setup, so your members carry on where they left off.</p></details>
     <details><summary>How do you look after our members' data?</summary><p>Your system runs on your own hosting account, not a database shared with other studios. Health and injury notes are only visible to the staff you choose. Cards and Direct Debits are handled by Stripe, so card details never touch your system. You can export or delete a member's data when they ask, as UK GDPR requires, and if you ever leave, it all goes with you.</p></details>

@@ -86,7 +86,7 @@ tr.tot td {{ background:transparent; border-top:1.5px solid #13201E; color:#1320
 
 <section class="pg">{head(1)}
 <h1>Your own booking app.<br>In your brand.<br><span class="seal">That you own.</span></h1>
-<p class="lede">Bookings, memberships and payments for independent gyms, studios and clubs, under your own name. Replaces the likes of Mindbody, Glofox and TeamUp, without the monthly fee.</p>
+<p class="lede">Bookings, memberships and payments for independent gyms, studios and clubs, under your own name, ready to try within four weeks. Replaces the likes of Mindbody, Glofox and TeamUp, without the monthly fee.</p>
 <div class="phones">{phone('home', 'Your members\u2019 home screen')}{phone('book', 'Booking a class')}{phone('revenue', 'Your back office')}</div>
 <div class="three">
 <div class="card"><h3>Your brand</h3>Your name, logo, colours and words, on your own web address and, if you like, the App Store and Google Play.</div>
@@ -113,7 +113,7 @@ tr.tot td {{ background:transparent; border-top:1.5px solid #13201E; color:#1320
 <div class="step"><span class="n">2</span><div><h3>Send us your details</h3>Logo, photos, colours, classes, timetable, prices and team, through a simple upload page that saves as you go.</div><span class="t">Your first week</span></div>
 <div class="step"><span class="n">3</span><div><h3>Set up your accounts</h3>Hosting, payments, email and the app stores, in your name, with a step by step guide for each.</div><span class="t">Alongside</span></div>
 <div class="step"><span class="n">4</span><div><h3>Review your app</h3>We build it from what you sent. You try it as a member, coach and owner, then approve it or ask for changes.</div><span class="t">Within 4 weeks</span></div>
-<div class="step"><span class="n">5</span><div><h3>Go live</h3>Payments and email connected, members moved across, team trained. You pick the date. Store apps follow, usually within weeks.</div><span class="t">When you're ready</span></div>
+<div class="step"><span class="n">5</span><div><h3>Go live</h3>Payments and email connected, members moved across, team trained. You pick the date, once your current provider's notice allows: give it when you sign. Store apps follow, usually within weeks.</div><span class="t">When you're ready</span></div>
 </div>
 <p class="note" style="margin-top:6mm">For fitness, wellness, yoga and Pilates, dance, martial arts, climbing and saunas: up to 2,000 active clients, larger studios by quote.</p>
 <div class="foot"><span>taal.solutions</span><span>Studio software made in London</span></div></section>
@@ -126,7 +126,7 @@ tr.tot td {{ background:transparent; border-top:1.5px solid #13201E; color:#1320
 </tbody></table>
 <p class="note" style="margin-top:4mm">Prices include VAT and don't change. Paying once is in two parts: half when you sign and half when you go live. Monthly payments start at go-live.</p>
 <div class="three" style="margin-top:7mm">
-<div class="card"><h3>Running costs</h3>About £30 a month for hosting and email, paid straight to Cloudflare and Resend in your name. Card fees go straight to Stripe with nothing added, or keep your current payment provider where possible. Store apps add about £79 a year to Apple.</div>
+<div class="card"><h3>Running costs</h3>About £30 a month for hosting and email, paid straight to those companies from accounts in your name. Card fees go straight to Stripe with nothing added, or keep your current payment provider where possible. Store apps add about £79 a year to Apple.</div>
 <div class="card"><h3>Care plan</h3>Optional, from your second year: £30 a month, or £40 with your own apps, for updates, fixes and help. Stop it any year with 30 days' notice.</div>
 <div class="card"><h3 class="seal">Founding offer</h3>30% off setup for our first three studios, in return for a short case study.</div>
 </div>
