@@ -19,6 +19,7 @@ import { demos, followUps, cleanRef } from './demos.js';
 import { clients, clientJobs, agreementPage } from './clients.js';
 import { unsubscribe } from './mail.js';
 import { count, pruneVisits, visitsApi } from './visits.js';
+import { checkUptime } from './uptime.js';
 
 export default {
   async fetch(request, env, ctx) {
@@ -31,6 +32,8 @@ export default {
   // Every hour: call summaries and follow-ups (src/clients.js). At 08:17 UTC, the nudge to studios who
   // built a demo three days ago; at 09:17, reminders about details and reviews.
   async scheduled(event, env, ctx) {
+    // Every 5 minutes: is the booking app up? (src/uptime.js)
+    if (event.cron === '*/5 * * * *') { ctx.waitUntil(checkUptime(env, event.scheduledTime || Date.now())); return; }
     const hour = new Date(event.scheduledTime || Date.now()).getUTCHours();
     if (hour === 8) ctx.waitUntil(followUps(env));
     ctx.waitUntil(clientJobs(env, event.scheduledTime || Date.now()));

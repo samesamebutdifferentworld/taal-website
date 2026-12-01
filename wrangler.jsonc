@@ -22,7 +22,8 @@
   "services": [{ "binding": "BOOKING", "service": "booking", "entrypoint": "DemoBuilder" }],
   // Hourly at :17: call summaries and their follow-ups; at 08:17 UTC the demo follow-up, at 09:17 the
   // reminders to studios about their details and reviews (src/worker.js, scheduled).
-  "triggers": { "crons": ["17 * * * *"] },
+  // Every 5 minutes: the uptime check on the booking app (src/uptime.js).
+  "triggers": { "crons": ["17 * * * *", "*/5 * * * *"] },
   "vars": {
     // The site's own address: links in emails, and where other addresses redirect.
     "PUBLIC_URL": "https://taal.solutions",
