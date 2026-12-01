@@ -86,3 +86,11 @@ body .article .answer::before { content:''; position:absolute; left:0; top:6px; 
 .article ul:not([class]) > li { position:relative; }
 .article ul:not([class]) > li::before { content:''; position:absolute; left:-20px; top:.6em; width:8px; height:8px; border-radius:50%; box-shadow:inset 0 0 0 1.6px var(--green); }
 .article ul:not([class]) > li:first-child::before { background:var(--green); box-shadow:none; }
+
+/* ---------- typing on a phone: the floating bars step aside so you can see the field ---------- */
+@media (max-width: 720px) {
+  body.typing .float-go { transform:translateY(calc(100% + 24px)); visibility:hidden; }
+  body.typing > nav { transform:translateY(calc(-100% - 20px)); }
+  body > nav { transition:transform .3s var(--curve), box-shadow .3s, background .3s; }
+}
+input, textarea, select { scroll-margin:96px 0 24px; }

@@ -302,8 +302,8 @@ def solo_page():
     g = lambda n: f'£{n:,}'
     both12 = (P['s12'][0] + P['a12'][0], P['s12'][1] + P['a12'][1])
     both24 = (P['s24'][0] + P['a24'][0], P['s24'][1] + P['a24'][1])
-    title = 'Booking app for personal trainers and therapists: taal'
-    desc = (f'Your own booking app as a personal trainer or therapist, in your brand. Clients book, buy packs and pay in it. '
+    title = 'Booking platform for personal trainers and therapists: taal'
+    desc = (f'Your own booking platform as a personal trainer or therapist, in your brand. Clients book, buy packs and pay in it. '
             f'Pay once from {g(P["base"])}, with branding, a website and photography if you want them.')
     sw = lambda: ''.join(f'<button type="button" role="radio" data-for="{k}" aria-checked="{"true" if k == "trainer" else "false"}"{"" if k == "trainer" else " tabindex=\"-1\""}>{e(v["label"])}</button>' for k, v in SOLO.items())
     per = lambda fn: ''.join(f'<div data-for="{k}"{"" if k == "trainer" else " hidden"}>{fn(v)}</div>' for k, v in SOLO.items())
@@ -382,7 +382,7 @@ def solo_page():
 <header class="head"><div class="wrap">
   <div>
     <div class="who" role="radiogroup" aria-label="I work as a">{sw()}</div>
-    <h1><span>Your own booking app.</span><span class="tone">Just for you.</span></h1>
+    <h1><span>Your own booking platform.</span><span class="tone">Just for you.</span></h1>
     {per(lambda v: f'<p class="lede">{e(v["lede"])} Pay once from {g(P["base"])}.</p>')}
     <div class="go"><a class="btn btn-seal solo-demo" href="{SOLO['trainer']['demo']}">Try your free demo</a><span>Ready in about a minute, with just your email</span></div>
   </div>
@@ -401,7 +401,7 @@ def solo_page():
 <section class="band" id="pricing"><div class="wrap">
   <h2 class="h2">Pay once. Then it's yours.</h2>
   <div class="figs">
-    <div><b>{g(P['base'])}</b><span>Once, for your booking app</span></div>
+    <div><b>{g(P['base'])}</b><span>Once, for your booking platform</span></div>
     <div><b>{g(P['base'] + P['apps'])}</b><span>With your own app on the App Store and Google Play</span></div>
     <div><b>£0</b><span>A month to us, ever</span></div>
   </div>

@@ -137,18 +137,18 @@ tr.tot td {{ background:transparent; border-top:1.5px solid #13201E; color:#1320
 
 # ── The same overview for a personal trainer or therapist working on their own (public/taal-overview-solo.pdf) ──
 # Prices come from src/prices.js's SOLO_ITEMS and the /solo page (tools/studio_pages.py, SOLO_PRICE).
-SOLO_ITEMS = [('Booking app', 950, (200, 75), (150, 45), 'Clients book your free times, buy packs and pay on phone or computer. Your diary, clients, notes, gift cards and reports.'),
+SOLO_ITEMS = [('Booking platform', 950, (200, 75), (150, 45), 'Clients book your free times, buy packs and pay on phone or computer. Your diary, clients, notes, gift cards and reports.'),
               ('Your own app', 500, (100, 40), (50, 25), 'Your app on the App Store and Google Play, under your name, with notifications.')]
 solo_rows = ''.join(f'<tr><td><b>{n}</b><br><small>{d}</small></td><td>{g(o)}</td><td>{g(a[0])} then {g(a[1])} a month</td><td>{g(b[0])} then {g(b[1])} a month</td></tr>' for n, o, a, b, d in SOLO_ITEMS)
 so = sum(i[1] for i in SOLO_ITEMS)
 ss12, sm12 = sum(i[2][0] for i in SOLO_ITEMS), sum(i[2][1] for i in SOLO_ITEMS)
 ss24, sm24 = sum(i[3][0] for i in SOLO_ITEMS), sum(i[3][1] for i in SOLO_ITEMS)
 def shead(n):
-  return f'<header>{MARK.format(s=22)}<b>taal</b><span>Booking app for personal trainers and therapists</span><i>{n} of 3</i></header>'
+  return f'<header>{MARK.format(s=22)}<b>taal</b><span>Booking platform for personal trainers and therapists</span><i>{n} of 3</i></header>'
 
 HTML_SOLO = HTML.split('<body>')[0] + f"""<body>
 <section class="pg">{shead(1)}
-<h1>Your own booking app.<br>Just for you.<br><span class="seal">That you own.</span></h1>
+<h1>Your own booking platform.<br>Just for you.<br><span class="seal">That you own.</span></h1>
 <p class="lede">For personal trainers and therapists working on their own. Clients book your free times, buy session packs and pay, in an app with your name on it, without the monthly fee.</p>
 <div class="phones">{phone('solo-home', 'Your client’s home screen')}{phone('solo-book', 'Booking a treatment')}{phone('solo-office', 'Your back office')}</div>
 <div class="three">

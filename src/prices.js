@@ -14,7 +14,7 @@ export const CARE = { base: 30, apps: 40 };
  * item. Brand, website and photography are quoted for them and added as extras, paid once.
  */
 export const SOLO_ITEMS = {
-  base: { label: 'Booking app', once: 950, p12: { start: 200, monthly: 75 }, p24: { start: 150, monthly: 45 } },
+  base: { label: 'Booking platform', once: 950, p12: { start: 200, monthly: 75 }, p24: { start: 150, monthly: 45 } },
   apps: { label: 'Your own app', once: 500, p12: { start: 100, monthly: 40 }, p24: { start: 50, monthly: 25 } },
 };
 export const SOLO_CARE = { base: 15, apps: 20 };

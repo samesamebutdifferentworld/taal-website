@@ -259,6 +259,16 @@ p, li, summary, small, .step-text { text-wrap:pretty; }
 .save-band a { color:#FBF3EF; text-decoration-thickness:2px; text-underline-offset:5px; white-space:normal; }
 .save-band a:hover { color:#fff; text-decoration-thickness:3px; }
 .save-band ::selection { background:rgb(255 255 255 / .25); }
+/* the whole band is the link, with a clear button, so it reads as somewhere to go */
+.save-band .save-link { display:flex; align-items:center; justify-content:space-between; gap:20px 32px; text-decoration:none !important; color:#FBF3EF !important; }
+.save-t { font-family:'Funnel Display', sans-serif; font-weight:650; font-size:clamp(24px, 3.2vw, 40px); line-height:1.1; letter-spacing:-0.03em; max-width:22em; text-wrap:balance; }
+.save-t small { display:block; margin-top:10px; font-family:'Funnel Sans', sans-serif; font-weight:400; font-size:17px; letter-spacing:0; color:#F7DCD5; }
+.save-go { flex:none; display:inline-flex; align-items:center; gap:10px; background:#FBF3EF; color:var(--seal); border-radius:999px; padding:10px 10px 10px 22px; font-weight:600; font-size:16px; transition:background .25s, transform .25s var(--curve); }
+.save-go i { width:32px; height:32px; border-radius:50%; background:var(--seal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FBF3EF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/15px no-repeat; transition:transform .3s var(--curve); }
+.save-link:hover .save-go { background:#fff; }
+.save-link:hover .save-go i { transform:translateX(3px); }
+.save-link:focus-visible { outline:2px solid #FBF3EF; outline-offset:6px; border-radius:12px; }
+@media (max-width: 720px) { .save-band .save-link { flex-direction:column; align-items:stretch; } .save-go { justify-content:space-between; } }
 /* ---------- section motion: each band keeps time with the mark ---------- */
 /* taal means rhythm: the three promises and the notification beat in turn with the mark (X 2 0 3) */
 .promises > div { position:relative; }
@@ -1095,6 +1105,18 @@ a.step-card:hover .step-go::after { transform:translateX(4px); }
 .solo-band i { flex:none; width:46px; height:46px; border-radius:50%; background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F2F3EE' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/18px no-repeat; transition:transform .3s var(--curve), background-color .3s; }
 .solo-band a:hover i { transform:translateX(4px); background-color:var(--green); }
 .solo-band a:hover b { color:var(--green); }
+
+/* typing your name on a phone: the top of your app, live, right above the field (the phone itself is above the fold) */
+.name-wrap { display:grid; gap:12px; justify-self:stretch; position:relative; }
+.mini-app { display:none; }
+@media (max-width: 720px) {
+  /* laid over the studio types just above, so nothing moves when it appears */
+  .name-wrap:focus-within .mini-app { display:flex; position:absolute; left:0; right:0; bottom:calc(100% + 10px); z-index:2; box-shadow:0 12px 26px -16px rgb(19 32 30 / .5); align-items:center; gap:10px; padding:10px 14px; border-radius:var(--r-sm, 14px); background:var(--mini, #155E5A); color:var(--mini-on, #F4F1EA); text-align:left; animation:miniIn .25s var(--curve); }
+  .mini-app i { width:30px; height:30px; border-radius:50%; display:grid; place-items:center; font-style:normal; font-weight:700; font-size:14px; box-shadow:inset 0 0 0 1.5px currentColor; flex:none; }
+  .mini-app b { display:block; font-family:'Funnel Display', sans-serif; font-weight:650; font-size:17px; letter-spacing:-0.01em; line-height:1.1; }
+  .mini-app small { display:block; font-size:10px; letter-spacing:.2em; text-transform:uppercase; opacity:.75; }
+  @keyframes miniIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+}
 </style>
 <link rel="stylesheet" href="/rhythm.css">
 <!--seo-->
@@ -1188,8 +1210,11 @@ a.step-card:hover .step-go::after { transform:translateX(4px); }
         <button type="button" role="radio" aria-checked="false" data-k="martial" tabindex="-1">Martial arts</button>
         <button type="button" role="radio" aria-checked="false" data-k="climbing" tabindex="-1">Climbing</button>
       </div>
+      <div class="name-wrap" data-keep>
+      <div class="mini-app" id="miniApp" aria-hidden="true"><i id="miniMono">t</i><span><b id="miniName">taal</b><small id="miniSub">Fitness</small></span></div>
       <label class="name" for="studioName">Try it with your studio</label>
       <input type="text" id="studioName" placeholder="Your studio's name" maxlength="22" autocomplete="organization">
+      </div>
       <div class="swatches" role="group" aria-label="Brand colour">
         <button type="button" style="--c:#155E5A" data-c="#155E5A" aria-label="Deep teal" aria-pressed="true"></button>
         <button type="button" style="--c:#24365C" data-c="#24365C" aria-label="Navy" aria-pressed="false"></button>
@@ -1343,7 +1368,7 @@ a.step-card:hover .step-go::after { transform:translateX(4px); }
 
 </div></section>
 
-<section class="save-band" data-beat="3"><div class="wrap"><p>Most studios save significantly from year two. <a href="/compare">Compare three years against what you use&nbsp;now</a></p></div></section>
+<section class="save-band" data-beat="3"><div class="wrap"><a class="save-link" href="/compare"><span class="save-t">Most studios save significantly from year two.<small>See your three years against what you use now.</small></span><span class="save-go">Compare costs<i aria-hidden="true"></i></span></a></div></section>
 
 <section class="solo-band" data-beat="3"><div class="wrap"><a href="/solo"><span><b>Personal trainer or therapist?</b><small>The same app for one person, without the studio parts. From £950.</small></span><i aria-hidden="true"></i></a></div></section>
 
@@ -2199,6 +2224,26 @@ const CONTACT_EMAIL = 'hello@taal.solutions';
   const close = () => box.close();
   $('callClose').addEventListener('click', close);
   box.addEventListener('click', e => { if (e.target === box) close(); });
+})();
+</script>
+<script>
+/* The mini app above the name field follows the phone: same name, letter, colours and kind of studio. */
+(function () {
+  const app = document.getElementById('app'), mini = document.getElementById('miniApp'), input = document.getElementById('studioName');
+  if (!app || !mini || !input) return;
+  const sync = () => {
+    const cs = getComputedStyle(app);
+    mini.style.setProperty('--mini', cs.getPropertyValue('--brand').trim() || '#155E5A');
+    mini.style.setProperty('--mini-on', cs.getPropertyValue('--on-brand').trim() || '#F4F1EA');
+    const v = input.value.trim();
+    document.getElementById('miniName').textContent = v || 'taal';
+    document.getElementById('miniMono').textContent = (v || 't')[0].toUpperCase();
+    const sub = document.getElementById('appSub');
+    document.getElementById('miniSub').textContent = sub ? sub.textContent : '';
+  };
+  input.addEventListener('input', () => setTimeout(sync, 0));
+  input.addEventListener('focus', sync);
+  document.querySelectorAll('.kinds button, .swatches button, #ownColour').forEach((b) => b.addEventListener('click', () => setTimeout(sync, 250)));
 })();
 </script>
 <script src="/js/rhythm.js" defer></script>

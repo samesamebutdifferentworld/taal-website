@@ -43,3 +43,56 @@
     mark();
   });
 })();
+
+/* Typing on a phone: the floating bars step aside, and once the keyboard is up the field you're in sits
+   in the space that's left, with its label (and any live preview marked data-keep) above it. One small
+   move, only when it's needed, so the page doesn't jump about while you type. */
+(function () {
+  const touch = matchMedia('(hover: none) and (pointer: coarse)');
+  const TEXT = 'input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]):not([type=range]):not([type=submit]):not([type=button]), textarea, select';
+  const vv = window.visualViewport;
+  let field = null, timer = 0;
+  const scroller = (el) => {
+    for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+      const o = getComputedStyle(p).overflowY;
+      if ((o === 'auto' || o === 'scroll') && p.scrollHeight > p.clientHeight + 2) return p;
+    }
+    return null;
+  };
+  // Anything pinned at the top while typing (a sticky preview) covers that much of the screen.
+  const cover = () => {
+    let h = 0;
+    document.querySelectorAll('[data-keep-top]').forEach((x) => {
+      const cs = getComputedStyle(x);
+      if (cs.position === 'sticky' && x.offsetHeight) h = Math.max(h, x.offsetHeight + (parseFloat(cs.top) || 0));
+    });
+    return h;
+  };
+  function place() {
+    if (!field || document.activeElement !== field) return;
+    const top = (vv ? vv.offsetTop : 0) + cover() + 14;
+    const bottom = (vv ? vv.offsetTop + vv.height : innerHeight) - 14;
+    const box = field.closest('[data-keep]') || (field.id && document.querySelector(`label[for="${field.id}"]`)) || field.closest('label') || field;
+    // The top of what should stay in sight: the label, or anything laid over above it (a live preview).
+    const a = Math.min(box.getBoundingClientRect().top, field.getBoundingClientRect().top, ...[...box.children].map((c) => (c.offsetParent ? c.getBoundingClientRect().top : Infinity))), f = field.getBoundingClientRect();
+    let d = 0;
+    if (f.bottom > bottom) d = f.bottom - bottom;          // the field is under the keyboard
+    if (a - d < top) d = a - top;                           // keep its label in sight too
+    if (f.bottom - d > bottom) d = f.bottom - bottom;       // but never lose the field itself
+    if (Math.abs(d) < 4) return;
+    const sc = scroller(field);
+    const smooth = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    if (sc) sc.scrollBy({ top: d, behavior: smooth }); else window.scrollBy({ top: d, behavior: smooth });
+  }
+  document.addEventListener('focusin', (e) => {
+    if (!touch.matches || !e.target.matches || !e.target.matches(TEXT)) return;
+    field = e.target;
+    document.body.classList.add('typing');
+    clearTimeout(timer);
+    timer = setTimeout(place, 320); // after the keyboard has come up (and the browser's own scroll)
+  });
+  document.addEventListener('focusout', () => {
+    setTimeout(() => { if (!document.activeElement || !document.activeElement.matches(TEXT)) { field = null; document.body.classList.remove('typing'); } }, 60);
+  });
+  if (vv) vv.addEventListener('resize', () => { if (field) { clearTimeout(timer); timer = setTimeout(place, 120); } });
+})();

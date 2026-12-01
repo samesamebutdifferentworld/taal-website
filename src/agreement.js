@@ -34,7 +34,7 @@ export function agreementHtml(client, env, party = client.party || {}) {
   const spread = (m) => {
     const b = IT.base[`p${m}`], a = IT.apps[`p${m}`], tot = (x) => gbp(x.start + x.monthly * m);
     const all = { start: b.start + a.start, monthly: b.monthly + a.monthly };
-    return `Over ${m} months: ${gbp(b.start)} when you sign then ${gbp(b.monthly)} a month for the booking app (${tot(b)} in total); your own app adds ${gbp(a.start)} then ${gbp(a.monthly)} a month (${tot(a)}), so both together are ${gbp(all.start)} then ${gbp(all.monthly)} a month (${tot(all)} in total).`;
+    return `Over ${m} months: ${gbp(b.start)} when you sign then ${gbp(b.monthly)} a month for the booking platform (${tot(b)} in total); your own app adds ${gbp(a.start)} then ${gbp(a.monthly)} a month (${tot(a)}), so both together are ${gbp(all.start)} then ${gbp(all.monthly)} a month (${tot(all)} in total).`;
   };
   const buying = solo
     ? `<tr><td>${esc(IT.base.label)}</td><td>${gbp(IT.base.once)} one-off, for one person working on their own</td><td>Your clients' app on phone and computer, your back office, setup of your sessions or treatments, prices and hours, your clients moved from your current system, payments connected, and 12 months of updates and support. It does not include classes, memberships, a team or door entry.</td></tr>

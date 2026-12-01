@@ -323,9 +323,9 @@ input[type=file]::file-selector-button:hover { background:var(--hair); }
   .dsteps li.cur button i { background:var(--seal); box-shadow:none; color:#FBF3EF; }
   .dsteps button:focus-visible { outline:2px solid var(--green); outline-offset:2px; border-radius:10px; }
   /* the app as you choose: the top of it, framed, so you see your brand without scrolling */
-  .preview { order:1; position:relative; top:auto; margin:0 0 6px; height:236px; overflow:hidden; border-radius:var(--r-lg, 30px); background:var(--stone); display:block; padding-top:16px; }
+  .preview { order:1; position:relative; top:auto; margin:0 0 6px; height:168px; overflow:hidden; border-radius:var(--r-lg, 30px); background:var(--stone); display:block; padding-top:16px; }
   .preview .phone { transform:scale(.74); transform-origin:top center; margin:0 auto; }
-  .preview::after { content:''; position:absolute; left:0; right:0; bottom:0; height:56px; background:linear-gradient(rgb(231 229 220 / 0), var(--stone)); pointer-events:none; }
+  .preview::after { content:''; position:absolute; left:0; right:0; bottom:0; height:44px; background:linear-gradient(rgb(231 229 220 / 0), var(--stone)); pointer-events:none; }
   .preview > p { display:none; }
   .step { order:2; display:none; border-top:0; padding:18px 0 8px; }
   .step.cur { display:grid; }
@@ -337,6 +337,10 @@ input[type=file]::file-selector-button:hover { background:var(--hair); }
   .step-nav .next { background:var(--ink); }
   .step-nav .back { flex:0 0 auto; }
   .go .btn { justify-self:stretch; }
+}
+/* typing on a phone: the preview stays pinned at the top, just the top of your app, so you see your name as you type it */
+@media (max-width: 720px) {
+  body.typing .preview { position:sticky; top:calc(env(safe-area-inset-top) + 8px); z-index:5; box-shadow:0 14px 30px -22px rgb(19 32 30 / .55); }
 }
 @media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
   .step.cur { animation:stepIn .35s var(--curve); }
@@ -464,7 +468,7 @@ input[type=file]::file-selector-button:hover { background:var(--hair); }
       </div>
     </fieldset>
 
-    <div class="preview" role="group" aria-label="Preview of your app">
+    <div class="preview" role="group" aria-label="Preview of your app" data-keep-top>
       <div class="phone" aria-hidden="true">
       <div class="app rhythm-mock" id="app">
         <div class="app-top">
@@ -717,7 +721,7 @@ input[type=file]::file-selector-button:hover { background:var(--hair); }
     document.querySelector('#dsteps li:first-child button').lastChild.textContent = 'You';
     $('studioLabel').innerHTML = 'Business name <small>optional</small>';
     form.studio.placeholder = 'Your name or business';
-    document.querySelector('#intro .lede').textContent = "Choose your colours and your own booking app opens in about a minute. It's private to you, with sample clients and bookings to try.";
+    document.querySelector('#intro .lede').textContent = "Choose your colours and your own booking platform opens in about a minute. It's private to you, with sample clients and bookings to try.";
     document.querySelector('#intro .haven').hidden = true;
     $('readyLead').textContent = 'Try booking as your client, then use the bar at the top to switch to you.';
     const sb = [...document.querySelectorAll('.solo-kinds [role=radio]')];
@@ -834,5 +838,6 @@ input[type=file]::file-selector-button:hover { background:var(--hair); }
   show(0, false);
 })();
 </script>
+<script src="/js/rhythm.js" defer></script>
 </body>
 </html>
