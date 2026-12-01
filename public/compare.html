@@ -129,6 +129,8 @@
 }
 </style>
 <link rel="stylesheet" href="/rhythm.css">
+<script>if (new URLSearchParams(location.search).get('for') === 'solo') document.documentElement.dataset.for = 'solo';</script>
+<style>html[data-for=solo] [data-for=studio], html:not([data-for=solo]) [data-for=solo] { display:none !important; }</style>
 <!--seo-->
 <link rel="canonical" href="https://taal.solutions/compare">
 <meta property="og:url" content="https://taal.solutions/compare">
@@ -150,7 +152,8 @@
 <header class="head"><div class="wrap">
   <div>
     <h1><span>Three years,</span><span class="tone">side by side.</span></h1>
-    <p class="lede">What you pay now against taal, from published prices. Where taal costs more, it says so.</p>
+    <p class="lede" data-for="studio">What you pay now against taal, from published prices. Where taal costs more, it says so.</p>
+    <p class="lede" data-for="solo">What you pay now against taal for one trainer or therapist, from published prices. Where taal costs more, it says so.</p>
   </div>
   <div class="art" aria-hidden="true"><svg class="tala-loop" viewBox="0 0 24 24"><rect class="ts" x="2.5" y="4" width="3" height="16" rx="1.5" fill="#A8382B"/><rect class="t2" x="8.5" y="7" width="3" height="10" rx="1.5" fill="#0F5C57"/><circle class="tk" cx="15.5" cy="12" r="2.1" fill="none" stroke="#13201E" stroke-width="1.4"/><rect class="t3" x="19.5" y="7" width="3" height="10" rx="1.5" fill="#0F5C57"/></svg></div>
 </div></header>
@@ -162,22 +165,27 @@
       <div>
         <h3 id="useLbl" data-float-start>What do you use now?</h3>
         <div class="chips" role="group" aria-labelledby="useLbl" id="chips">
-          <button type="button" data-p="teamup1" aria-pressed="true">TeamUp</button>
-          <button type="button" data-p="teamup2" aria-pressed="false">TeamUp, 101 to 200</button>
-          <button type="button" data-p="cr1" aria-pressed="false">ClubRight Core</button>
-          <button type="button" data-p="cr2" aria-pressed="false">ClubRight Complete</button>
-          <button type="button" data-p="mb" aria-pressed="false">Mindbody Starter</button>
-          <button type="button" data-p="mo" aria-pressed="false">Momence</button>
-          <button type="button" data-p="bs" aria-pressed="false">bsport</button>
-          <button type="button" data-p="other" aria-pressed="false">Something else</button>
+          <button type="button" data-for="studio" data-p="teamup1" aria-pressed="true">TeamUp</button>
+          <button type="button" data-for="studio" data-p="teamup2" aria-pressed="false">TeamUp, 101 to 200</button>
+          <button type="button" data-for="studio" data-p="cr1" aria-pressed="false">ClubRight Core</button>
+          <button type="button" data-for="studio" data-p="cr2" aria-pressed="false">ClubRight Complete</button>
+          <button type="button" data-for="studio" data-p="mb" aria-pressed="false">Mindbody Starter</button>
+          <button type="button" data-for="studio" data-p="mo" aria-pressed="false">Momence</button>
+          <button type="button" data-for="studio" data-p="bs" aria-pressed="false">bsport</button>
+          <button type="button" data-p="other" aria-pressed="false" data-for="studio">Something else</button>
+          <button type="button" data-p="fresha" aria-pressed="false" data-for="solo">Fresha</button>
+          <button type="button" data-p="acuity" aria-pressed="false" data-for="solo">Acuity Scheduling</button>
+          <button type="button" data-p="ptd1" aria-pressed="false" data-for="solo">PT Distinction Basic</button>
+          <button type="button" data-p="ptd2" aria-pressed="false" data-for="solo">PT Distinction Pro</button>
+          <button type="button" data-p="other1" aria-pressed="false" data-for="solo">Something else</button>
         </div>
         <p class="src" id="src"></p>
       </div>
       <div class="money-row">
         <label>Software, each month<span class="money"><span>£</span><input type="number" id="fee" inputmode="decimal" min="0" step="1"></span></label>
         <label>Branded app, each month<span class="money"><span>£</span><input type="number" id="appFee" inputmode="decimal" min="0" step="1"></span></label>
-        <label>Other tools taal replaces<span class="money"><span>£</span><input type="number" id="otherFee" inputmode="decimal" min="0" step="1" value="0"></span><small>A marketing or email system, a rota app, staff messaging</small></label>
-        <label id="siteLbl">Website builder and hosting<span class="money"><span>£</span><input type="number" id="siteFee" inputmode="decimal" min="0" step="1" value="0"></span><small>Squarespace, Wix or similar, each month</small></label>
+        <label>Other tools taal replaces<span class="money"><span>£</span><input type="number" id="otherFee" inputmode="decimal" min="0" step="1" value="0"></span><small data-for="studio">A marketing or email system, a rota app, staff messaging</small><small data-for="solo">Payment links, a reminder app, a notes app</small></label>
+        <label id="siteLbl" data-for="studio">Website builder and hosting<span class="money"><span>£</span><input type="number" id="siteFee" inputmode="decimal" min="0" step="1" value="0"></span><small>Squarespace, Wix or similar, each month</small></label>
       </div>
       <details class="pay r-fold">
         <summary><span><b>Card and Direct Debit fees</b><small>Optional: what you take a year and your rate now</small></span></summary>
@@ -191,11 +199,11 @@
         <p class="note">With taal you pay Stripe's standard UK rate, 1.5% plus 20p a card payment, straight to Stripe: <b>taal takes nothing on top</b>. Memberships on Direct Debit cost less (1%, capped at £4), so this side is the most it would be. Happy with your current payment provider, or want your members' Direct Debits to carry on without a break? Where your provider allows it, we can connect it to taal instead of Stripe.</p>
       </details>
       <div class="toggles">
-        <label class="tg"><span><b>Your own apps</b><small>On both sides: their branded app, or taal's apps</small></span><input type="checkbox" id="apps" checked></label>
-        <label class="tg"><span><b>Your studio website</b><small>On both sides: your site now, or taal's at £800 once</small></span><input type="checkbox" id="site"></label>
+        <label class="tg"><span><b data-for="studio">Your own apps</b><b data-for="solo">Your own app</b><small data-for="studio">On both sides: their branded app, or taal's apps</small><small data-for="solo">On both sides: their branded app, or yours from taal at £500 once</small></span><input type="checkbox" id="apps" checked></label>
+        <label class="tg" data-for="studio"><span><b>Your studio website</b><small>On both sides: your site now, or taal's at £800 once</small></span><input type="checkbox" id="site"></label>
         <label class="tg"><span><b>Their prices are before VAT</b><small>Adds 20%. taal's prices include VAT</small></span><input type="checkbox" id="vat"></label>
-        <label class="tg"><span><b>taal care plan</b><small>£30 a month from year two (£40 with your own apps), optional</small></span><input type="checkbox" id="care"></label>
-        <label class="tg"><span><b>Founding offer</b><small>30% off setup, for our first three studios</small></span><input type="checkbox" id="found"></label>
+        <label class="tg"><span><b>taal care plan</b><small data-for="studio">£30 a month from year two (£40 with your own apps), optional</small><small data-for="solo">£15 a month from year two (£20 with your own app), optional</small></span><input type="checkbox" id="care"></label>
+        <label class="tg" data-for="studio"><span><b>Founding offer</b><small>30% off setup, for our first three studios</small></span><input type="checkbox" id="found"></label>
       </div>
     </div>
 
@@ -220,8 +228,9 @@
 </div></section>
 
 <div class="folds"><div class="wrap">
-<details class="fold" id="built"><summary><h2>Built around your studio</h2><small>Your rules, team and voice, and changes when you need them</small></summary>
+<details class="fold" id="built"><summary><h2><span data-for="studio">Built around your studio</span><span data-for="solo">Built around how you work</span></h2><small>Your rules, team and voice, and changes when you need them</small></summary>
   <div class="in">
+  <div data-for="studio">
   <p class="sub" style="margin:0 0 36px">Monthly software gives every studio the same system and asks you to fit in with it. With taal, setup means we build it to work the way you already do, then you try it before you go live.</p>
   <div class="cols four">
     <div><h3>Your booking rules</h3><p>Cancellation windows, waitlists, off-peak times, intro offers and credits, set the way you run them now.</p></div>
@@ -231,20 +240,35 @@
   </div>
   <p class="sub" style="margin:40px 0 0">And when your studio changes, it changes with you, with no waiting on a supplier's roadmap. Small changes are included for the first 12 months and on the care plan. Bigger features get a fixed quote before we start.</p>
   </div>
+  <div data-for="solo">
+  <p class="sub" style="margin:0 0 36px">Monthly booking apps give everyone the same system and ask you to fit in with it. With taal, setup means we build it to work the way you already do, then you try it before your clients see it.</p>
+  <div class="cols four">
+    <div><h3>Your booking rules</h3><p>How far ahead clients can book, the gaps between sessions and when a late cancel uses the session.</p></div>
+    <div><h3>Your sessions and packs</h3><p>Lengths, prices, packs and intro offers, built the way you sell them.</p></div>
+    <div><h3>Your hours</h3><p>The times you work, your breaks and days off, so clients only see times that suit you.</p></div>
+    <div><h3>Your name and voice</h3><p>Your logo, colours, fonts, wording and emails, on the web and in your own app.</p></div>
+  </div>
+  <p class="sub" style="margin:40px 0 0">And when the way you work changes, it changes with you. Small changes are included for the first 12 months and on the care plan. Bigger features get a fixed quote before we start.</p>
+  </div>
+  </div>
 </details>
 <details class="fold" id="prices"><summary><h2>Published prices</h2><small>Checked 16 November 2026</small></summary>
   <div class="in">
-  <p class="sub" style="margin:0">Checked 16 November 2026. Prices change, so check your own invoice. Where a company doesn't publish a price, we say so rather than guess.</p>
+  <p class="sub" style="margin:0">Checked 16 November 2026, and 1 December 2026 for trainers and therapists. Prices change, so check your own invoice. Where a company doesn't publish a price, we say so rather than guess.</p>
   <table class="prices">
     <thead><tr><th>Software</th><th>Each month</th><th>Your own branded app</th><th>Where from</th></tr></thead>
     <tbody>
-      <tr><td>TeamUp</td><td data-h="Each month">£99 up to 100 active customers, £139 for 101 to 200, rising as you grow</td><td data-h="Branded app">£79 a month extra</td><td data-h="From">TeamUp's pricing and branded app pages</td></tr>
-      <tr><td>ClubRight</td><td data-h="Each month">Core £79, Complete £129, plus VAT</td><td data-h="Branded app">A member app is included</td><td data-h="From">ClubRight's listings on Capterra and FitGap</td></tr>
-      <tr><td>Mindbody</td><td data-h="Each month">From £89 per location for Starter. Higher plans are quoted</td><td data-h="Branded app">On top plans only, price not published</td><td data-h="From">Mindbody's UK pricing page</td></tr>
-      <tr><td>Glofox</td><td data-h="Each month">Not published. Reviews put it at about $110 to $350 a month</td><td data-h="Branded app">Included</td><td data-h="From">Independent reviews</td></tr>
-      <tr><td>Momence</td><td data-h="Each month">Free, $60 or $199. The cheaper plans add a fee of up to 5% on every payment</td><td data-h="Branded app">$250 a month extra</td><td data-h="From">Momence's pricing page and listings</td></tr>
-      <tr><td>bsport</td><td data-h="Each month">From £150 for studios</td><td data-h="Branded app">Included</td><td data-h="From">bsport's listings on Capterra and GetApp</td></tr>
-      <tr class="us"><td>taal</td><td data-h="Each month">Nothing to us. About £30 to hosting and email, from your own accounts<small>£1,900 once for the booking system, £2,900 with your own apps, built around how your studio works. Prices include VAT.</small></td><td data-h="Branded app">+£1,000 once, under your own developer accounts</td><td data-h="From"><a href="/#pricing">Our pricing</a></td></tr>
+      <tr data-for="solo"><td>Fresha</td><td data-h="Each month">£14.95 on Independent, for one person. A new client found through its marketplace costs 20% of their first booking, at least £4</td><td data-h="Branded app">Not offered. Clients book in Fresha's own app</td><td data-h="From">Fresha's UK pricing page, as reported by UK reviewers</td></tr>
+      <tr data-for="solo"><td>Acuity Scheduling</td><td data-h="Each month">About £12, £22 or £40 paid monthly. Packages, gift cards and text reminders start on the £22 plan</td><td data-h="Branded app">Not offered</td><td data-h="From">Acuity's plans, as listed by UK reviewers</td></tr>
+      <tr data-for="solo"><td>PT Distinction</td><td data-h="Each month">$19.90 for 3 clients, $59.90 for 25, $89.90 for 50 (about £15, £45 and £68)</td><td data-h="Branded app">Custom branded apps from the $59.90 plan</td><td data-h="From">PT Distinction's listings on Capterra and GetApp</td></tr>
+      <tr data-for="solo" class="us"><td>taal</td><td data-h="Each month">Nothing to us. Hosting and email from your own accounts, often within their free plans<small>£950 once for your booking platform, £1,450 with your own app, built around how you work. Prices include VAT.</small></td><td data-h="Branded app">+£500 once, under your own developer accounts</td><td data-h="From"><a href="/solo#pricing">Our pricing</a></td></tr>
+      <tr data-for="studio"><td>TeamUp</td><td data-h="Each month">£99 up to 100 active customers, £139 for 101 to 200, rising as you grow</td><td data-h="Branded app">£79 a month extra</td><td data-h="From">TeamUp's pricing and branded app pages</td></tr>
+      <tr data-for="studio"><td>ClubRight</td><td data-h="Each month">Core £79, Complete £129, plus VAT</td><td data-h="Branded app">A member app is included</td><td data-h="From">ClubRight's listings on Capterra and FitGap</td></tr>
+      <tr data-for="studio"><td>Mindbody</td><td data-h="Each month">From £89 per location for Starter. Higher plans are quoted</td><td data-h="Branded app">On top plans only, price not published</td><td data-h="From">Mindbody's UK pricing page</td></tr>
+      <tr data-for="studio"><td>Glofox</td><td data-h="Each month">Not published. Reviews put it at about $110 to $350 a month</td><td data-h="Branded app">Included</td><td data-h="From">Independent reviews</td></tr>
+      <tr data-for="studio"><td>Momence</td><td data-h="Each month">Free, $60 or $199. The cheaper plans add a fee of up to 5% on every payment</td><td data-h="Branded app">$250 a month extra</td><td data-h="From">Momence's pricing page and listings</td></tr>
+      <tr data-for="studio"><td>bsport</td><td data-h="Each month">From £150 for studios</td><td data-h="Branded app">Included</td><td data-h="From">bsport's listings on Capterra and GetApp</td></tr>
+      <tr data-for="studio" class="us"><td>taal</td><td data-h="Each month">Nothing to us. About £30 to hosting and email, from your own accounts<small>£1,900 once for the booking system, £2,900 with your own apps, built around how your studio works. Prices include VAT.</small></td><td data-h="Branded app">+£1,000 once, under your own developer accounts</td><td data-h="From"><a href="/#pricing">Our pricing</a></td></tr>
     </tbody>
   </table>
   </div>
@@ -254,14 +278,14 @@
   <div class="cols two">
     <div><h3>Nothing up front</h3><p>Monthly software has no setup fee, so year one costs less. With taal you pay for setup before you see a saving, which usually comes in year two. Spreading it over 12 or 24 months keeps each month close to what you pay now.</p></div>
     <div><h3>Leave any month</h3><p>Most are month to month. taal's setup is paid whether you use it for one year or ten, though it keeps running if you stop working with us.</p></div>
-    <div><h3>Finding new clients</h3><p>Mindbody's consumer app can bring you people who've never heard of you. taal doesn't list you anywhere. It's your own app, for the people who already know you.</p></div>
+    <div><h3>Finding new clients</h3><p><span data-for="studio">Mindbody's consumer app can bring you people who've never heard of you.</span><span data-for="solo">Fresha's marketplace can bring you people who've never heard of you, for a fee on their first booking.</span> taal doesn't list you anywhere. It's your own app, for the people who already know you.</p></div>
     <div><h3>A bigger company</h3><p>The larger platforms have big support teams, a long track record and many integrations. taal is a small London business.</p></div>
   </div>
   </div>
 </details>
 <details class="fold" id="method"><summary><h2>How it's worked out</h2><small>What each side counts</small></summary>
   <div class="in">
-    <div class="prose"><p>taal's side counts setup paid at the start, about £30 a month for hosting and email, the care plan if you switch it on, and with your own apps, Apple's developer fee of about £79 a year and Google's one-off $25 (about £20).</p>
+    <div class="prose"><p>taal's side counts setup paid at the start, <span data-for="studio">about £30 a month for hosting and email</span><span data-for="solo">nothing for hosting and email, which are often within their free plans for one person</span>, the care plan if you switch it on, and with your own apps, Apple's developer fee of about £79 a year and Google's one-off $25 (about £20).</p>
     <p>Your side counts what you enter, plus VAT if you say their prices are before VAT. If you add what you take each year, card and Direct Debit fees are counted on both sides: your rate now on yours, and Stripe's standard UK rate (1.5% plus 20p a payment) on taal's, with nothing added by taal. Card fees carry no VAT. SMS isn't counted on either side.</p></div>
   </div>
 </details>
@@ -270,7 +294,7 @@
 <section class="coda">
   <div class="giant" aria-hidden="true"><span class="g-sam"></span><span>taal</span></div>
   <div class="wrap">
-    <h2>See your studio in it first.</h2>
+    <h2 data-for="studio">See your studio in it first.</h2><h2 data-for="solo">See it with your name on it.</h2>
     <div class="cta"><p>A working version of your app, with your name and colours. Ready in about a minute.</p><a class="btn btn-seal" href="/demo">Try your free demo</a><a href="/leaving">What you keep if you leave</a></div>
   </div>
 </section>
@@ -300,7 +324,16 @@
     bs: { fee: 150, app: 0, vat: false, src: 'bsport, from £150 a month for studios. A branded app is included.' },
     other: { fee: 150, app: 0, vat: false, src: 'Enter what you pay. Your invoice is the best guide.' },
   };
-  const SETUP = 1900, APPS = 1000, SITE = 800, RUN = 30, CARE = 30, CARE_APPS = 40, APPLE = 79, GOOGLE = 20, OFF = 0.3, N = 36;
+  // Trainers and therapists (?for=solo): one person's prices, no website and no founding offer.
+  const SOLO = document.documentElement.dataset.for === 'solo';
+  Object.assign(P, {
+    fresha: { fee: 14.95, app: 0, vat: false, src: "Fresha Independent, £14.95 a month. New clients from its marketplace cost 20% of their first booking on top. It doesn't offer an app under your own name." },
+    acuity: { fee: 22, app: 0, vat: false, src: "Acuity Scheduling's middle plan, about £22 a month paid monthly, the first with packages, gift cards and text reminders. It doesn't offer an app under your own name." },
+    ptd1: { fee: 15, app: 0, vat: false, src: 'PT Distinction Basic, $19.90 a month for 3 clients, at about $1.33 to the pound. Extra clients cost more.' },
+    ptd2: { fee: 45, app: 0, vat: false, src: 'PT Distinction Pro, $59.90 a month for 25 clients, at about $1.33 to the pound. Custom branded apps are included.' },
+    other1: { fee: 20, app: 0, vat: false, src: 'Enter what you pay. Your invoice is the best guide.' },
+  });
+  const SETUP = SOLO ? 950 : 1900, APPS = SOLO ? 500 : 1000, SITE = 800, RUN = SOLO ? 0 : 30, CARE = SOLO ? 15 : 30, CARE_APPS = SOLO ? 20 : 40, APPLE = 79, GOOGLE = 20, OFF = 0.3, N = 36;
   // Stripe's standard UK card rate, paid by the studio straight to Stripe; taal adds nothing.
   const STRIPE_PCT = 1.5, STRIPE_P = 20;
   const $ = id => document.getElementById(id);
@@ -404,7 +437,13 @@
   [fee, appFee, otherFee, turn, avg, rate, per].forEach(i => i.addEventListener('input', render));
   siteFee.addEventListener('input', () => { if (+siteFee.value > 0) site.checked = true; render(); });
   [apps, site, vat, care, found].forEach(i => i.addEventListener('change', render));
-  pick('teamup1');
+  if (SOLO) {
+    site.checked = false; found.checked = false; apps.checked = false;
+    // Links go to the trainers and therapists side of things.
+    document.querySelectorAll('a[href="/demo"]').forEach(a => { a.href = '/demo?type=trainer'; });
+    document.querySelectorAll('a[href="/#pricing"]').forEach(a => { a.href = '/solo#pricing'; });
+  }
+  pick(SOLO ? 'fresha' : 'teamup1');
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(draw, 120); });
 })();
 </script>
