@@ -15,7 +15,8 @@ g = lambda n: f'£{n:,}'
 MARK = '<svg width="{s}" height="{s}" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="3" height="16" rx="1.5" fill="#A8382B"/><rect x="8.5" y="7" width="3" height="10" rx="1.5" fill="#0F5C57"/><circle cx="15.5" cy="12" r="2.1" fill="none" stroke="#13201E" stroke-width="1.6"/><rect x="19.5" y="7" width="3" height="10" rx="1.5" fill="#0F5C57"/></svg>'
 
 def phone(img, cap):
-  return f'<figure class="ph"><div class="fr"><img src="{F}/img/{img}.jpg"></div><figcaption>{cap}</figcaption></figure>'
+  # The phone and its shadow are drawn into the picture (tools/appshots.py): no CSS frame or shadow, nothing behind it.
+  return f'<figure class="ph"><img src="{F}/img/framed/{img}-paper.jpg" alt=""><figcaption>{cap}</figcaption></figure>'
 
 def head(n):
   return f'<header>{MARK.format(s=22)}<b>taal</b><span>Studio software for independent gyms, studios and clubs</span><i>{n} of 3</i></header>'
@@ -38,10 +39,9 @@ h2 {{ font-family:'FD'; font-weight:650; font-size:24pt; letter-spacing:-.03em; 
 h3 {{ font-family:'FD'; font-weight:650; font-size:13pt; margin:0 0 1.5mm; }}
 p {{ margin:0; }}
 .lede {{ font-size:14pt; line-height:1.45; color:#33403D; max-width:150mm; }}
-.phones {{ display:flex; gap:7mm; justify-content:center; margin:8mm 0 7mm; }}
-.ph {{ margin:0; width:44mm; }}
-.fr {{ border-radius:7mm; overflow:hidden; border:2.2mm solid #13201E; background:#13201E; }}
-.fr img {{ display:block; width:100%; }}
+.phones {{ display:flex; gap:1mm; justify-content:center; margin:6mm 0 5mm; }}
+.ph {{ margin:0; width:52mm; }}
+.ph img {{ display:block; width:100%; margin:-1mm 0 -3mm; }}
 figcaption {{ text-align:center; font-size:9pt; color:#55625F; margin-top:3mm; }}
 .three {{ display:grid; grid-template-columns:repeat(3, 1fr); gap:5mm; }}
 .card {{ background:#fff; border-radius:5mm; padding:5mm; font-size:9.6pt; line-height:1.5; color:#33403D; }}
@@ -67,7 +67,7 @@ tr.tot td {{ font-weight:700; background:#E3E9E3; border-bottom:0; }}
 .foot {{ position:absolute; left:15mm; right:15mm; bottom:9mm; font-size:8.5pt; color:#55625F; display:flex; justify-content:space-between; border-top:1px solid #D3DAD3; padding-top:3mm; }}
 
 /* Rhythm: lines not boxes, beats on a path, framed panels */
-.phones {{ background:#E7E5DC; border-radius:8mm; padding:7mm 0 6mm; }}
+.phones {{ padding:2mm 0 0; }}
 .card {{ background:transparent; border-radius:0; padding:4mm 0 0; border-top:1.5px solid #13201E; position:relative; }}
 .card::before {{ content:''; position:absolute; left:0; top:-2.2mm; width:.9mm; height:3.6mm; border-radius:.5mm; background:#A8382B; }}
 .steps {{ gap:0; position:relative; padding-left:9mm; }}
