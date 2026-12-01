@@ -64,6 +64,23 @@ tr.tot td {{ font-weight:700; background:#E3E9E3; border-bottom:0; }}
 .band p {{ font-size:11.5pt; line-height:1.5; }}
 .band a {{ color:#fff; }}
 .foot {{ position:absolute; left:15mm; right:15mm; bottom:9mm; font-size:8.5pt; color:#55625F; display:flex; justify-content:space-between; border-top:1px solid #D3DAD3; padding-top:3mm; }}
+
+/* Rhythm: lines not boxes, beats on a path, framed panels */
+.phones {{ background:#E7E5DC; border-radius:8mm; padding:7mm 0 6mm; }}
+.card {{ background:transparent; border-radius:0; padding:4mm 0 0; border-top:1.5px solid #13201E; position:relative; }}
+.card::before {{ content:''; position:absolute; left:0; top:-2.2mm; width:.9mm; height:3.6mm; border-radius:.5mm; background:#A8382B; }}
+.steps {{ gap:0; position:relative; padding-left:9mm; }}
+.steps::before {{ content:''; position:absolute; left:2.2mm; top:4mm; bottom:6mm; width:1.5px; background:#13201E; }}
+.step {{ background:transparent; border-radius:0; padding:3mm 0 3.6mm; grid-template-columns:1fr 30mm; border-bottom:1px solid #D3DAD3; position:relative; }}
+.step .n {{ position:absolute; left:-9mm; top:3.4mm; width:4.6mm; height:4.6mm; font-size:0; background:#F2F3EE; box-shadow:inset 0 0 0 1.6px #13201E; }}
+.step:first-child .n {{ background:#A8382B; box-shadow:none; }}
+.step:last-child .n {{ background:#0F5C57; box-shadow:none; }}
+.step:last-child {{ border-bottom:0; }}
+table {{ background:transparent; border-radius:0; border-top:1.5px solid #13201E; }}
+th {{ background:transparent; }}
+th, td {{ padding-left:0; border-bottom-color:#D3DAD3; }}
+tr.tot td {{ background:transparent; border-top:1.5px solid #13201E; color:#13201E; }}
+.band {{ border-radius:8mm; }}
 </style></head><body>
 
 <section class="pg">{head(1)}
