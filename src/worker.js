@@ -33,8 +33,11 @@ export default {
   // built a demo three days ago; at 09:17, reminders about details and reviews.
   async scheduled(event, env, ctx) {
     // Every 5 minutes: is the booking app up? (src/uptime.js)
-    if (event.cron === '*/5 * * * *') { ctx.waitUntil(checkUptime(env, event.scheduledTime || Date.now())); return; }
-    const hour = new Date(event.scheduledTime || Date.now()).getUTCHours();
+    const at = new Date(event.scheduledTime || Date.now());
+    ctx.waitUntil(checkUptime(env, at.getTime()));
+    // The hourly jobs: once an hour, on the tick between :15 and :19.
+    if (at.getUTCMinutes() < 15 || at.getUTCMinutes() >= 20) return;
+    const hour = at.getUTCHours();
     if (hour === 8) ctx.waitUntil(followUps(env));
     ctx.waitUntil(clientJobs(env, event.scheduledTime || Date.now()));
     if (hour === 3) ctx.waitUntil(pruneVisits(env));
