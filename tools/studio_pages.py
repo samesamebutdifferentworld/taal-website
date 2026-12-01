@@ -72,7 +72,7 @@ def footer(current='', demo='demo.html', pill=True):
     def a(h, t, extra=''):
         return f'<a href="{h}"{extra}{" aria-current=\"page\"" if h == current else ""}>{t}</a>'
     studios = ''.join(a(f, label) for f, _, label, *_ in KINDS) + a('solo.html', 'Trainers and therapists')
-    before = a('compare.html', 'Compare costs') + a('/guides/', 'Guides') + a('leaving.html', 'Leaving taal') + a('privacy.html', 'Privacy') + '<a class="mail" href="mailto:hello@taal.solutions">Contact</a>'
+    before = a('compare.html', 'Compare costs') + a('/guides/', 'Guides') + a('leaving.html', 'Leaving taal') + a('privacy.html', 'Privacy') + a('terms.html', 'Terms') + '<a class="mail" href="mailto:hello@taal.solutions">Contact</a>'
     return ((PILL.format(href=demo) if pill else '') + f'<footer><div class="wrap foot">\n'
             f'  <div class="foot-brand"><a class="logo" href="index.html" aria-label="taal home">{MARK.format(s=20, cls='')}taal</a><p>Studio software made in London for independent gyms, studios and clubs.</p></div>\n'
             f'  <div class="foot-col foot-two"><span class="foot-h">For your studio</span>{studios}</div>\n'
@@ -425,7 +425,7 @@ def stamp(file):
     """Puts the shared nav and footer into a hand-written inner page."""
     p = PUB / file; s = p.read_text()
     s = re.sub(r'<!--nav-->.*?<!--/nav-->', lambda m: '<!--nav-->' + nav(file) + '<!--/nav-->', s, flags=re.S)
-    s = re.sub(r'<!--foot-->.*?<!--/foot-->', lambda m: '<!--foot-->' + footer(file, pill=file not in ('privacy.html', 'compare.html')) + '<!--/foot-->', s, flags=re.S)
+    s = re.sub(r'<!--foot-->.*?<!--/foot-->', lambda m: '<!--foot-->' + footer(file, pill=file not in ('privacy.html', 'compare.html', 'terms.html')) + '<!--/foot-->', s, flags=re.S)
     p.write_text(s)
 
 
@@ -436,7 +436,7 @@ if __name__ == '__main__':
     leaving_page()
     for old, new in REDIRECTS.items():
         (PUB / old).write_text(f'<!DOCTYPE html>\n<html lang="en-GB"><head><meta charset="utf-8"><title>taal</title><meta name="robots" content="noindex"><link rel="canonical" href="{new}"><meta http-equiv="refresh" content="0; url={new}"></head><body><a href="{new}">Continue</a></body></html>\n')
-    for f in ('compare.html', 'privacy.html'):
+    for f in ('compare.html', 'privacy.html', 'terms.html'):
         if (PUB / f).exists():
             stamp(f)
     print('built', ', '.join(r[0] for r in KINDS))

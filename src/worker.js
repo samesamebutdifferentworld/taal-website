@@ -79,6 +79,7 @@ async function handle(request, env) {
     if (url.pathname === '/api/admin/visits' && request.method === 'GET') return visitsApi(request, env, url);
     if (url.pathname === '/unsubscribe' && (request.method === 'GET' || request.method === 'POST')) return unsubscribe(request, env, url);
     // A studio's private portal and its agreement: taal.solutions/client/<token>, /agreement/<token>.
+    if (url.pathname === '/agreement/sample' || url.pathname === '/agreement/sample/') return agreementPage(env, 'sample');
     const portal = url.pathname.match(/^\/(client|agreement)\/([a-f0-9]{32})\/?$/);
     if (portal) {
       if (portal[1] === 'agreement') return agreementPage(env, portal[2]);

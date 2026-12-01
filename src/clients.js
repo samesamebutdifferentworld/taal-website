@@ -75,13 +75,18 @@ export async function clients(request, env, url) {
 }
 
 /** The printable agreement: taal.solutions/agreement/<token>. */
+/** The agreement every studio signs, shown publicly with a sample order so anyone can read it before a call. */
+export const SAMPLE_CLIENT = { id: 'sample', studio: 'Your studio', order: { apps: true, site: true, plan: 'once', care: false }, party: {} };
+
 export async function agreementPage(env, token) {
-  const c = await byToken(env, token);
+  const sample = token === 'sample';
+  const c = sample ? SAMPLE_CLIENT : await byToken(env, token);
   if (!c) return new Response('Not found', { status: 404 });
   const signedCopy = c.signed ? await env.CLIENTS.get(`signed:${c.id}`) : null;
-  const body = signedCopy ? withSignatures(signedCopy, c, env) : agreementHtml(c, env);
+  const body = (sample ? '<p class="sample-note">This is the agreement every studio signs, shown with a sample order: the booking system, your own apps and a website, paid once. Yours is filled in with your studio\'s details and the options you choose.</p>' : '')
+    + (signedCopy ? withSignatures(signedCopy, c, env) : agreementHtml(c, env));
   const html = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Agreement: ${esc(c.studio)} and taal</title>
+<title>${sample ? 'The taal studio agreement' : `Agreement: ${esc(c.studio)} and taal`}</title>
 <style>@font-face { font-family:'Funnel Display'; src:url('/fonts/funnel-display.woff2') format('woff2'); font-weight:300 800; }
 @font-face { font-family:'Funnel Sans'; src:url('/fonts/funnel-sans.woff2') format('woff2'); font-weight:300 800; }
 body { margin:0; background:#F2F3EE; font-family:'Funnel Sans', system-ui, sans-serif; color:#13201E; }
@@ -90,14 +95,15 @@ body { margin:0; background:#F2F3EE; font-family:'Funnel Sans', system-ui, sans-
 .top p { margin:0; color:#55625F; font-size:14px; }
 .paper { background:#fff; border-radius:20px; padding:36px 34px; }
 .audit { margin-top:18px; font-size:12.5px; color:#55625F; line-height:1.55; }
+.sample-note { background:#F2F3EE; border-radius:12px; padding:12px 16px; margin:0 0 22px; font-size:14.5px; line-height:1.5; color:#55625F; }
 button { font:inherit; font-weight:600; background:#0F5C57; color:#fff; border:0; border-radius:999px; padding:10px 18px; cursor:pointer; }
 ${AGREEMENT_CSS}
 @media print { body { background:#fff; } .page { padding:0; } .paper { padding:0; } .noprint { display:none; } @page { margin:18mm 16mm; } }
 </style></head><body><div class="page">
 <div class="top"><div><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="3" height="16" rx="1.5" fill="#A8382B"/><rect x="8.5" y="7" width="3" height="10" rx="1.5" fill="#0F5C57"/><circle cx="15.5" cy="12" r="2.1" fill="none" stroke="#13201E" stroke-width="1.6"/><rect x="19.5" y="7" width="3" height="10" rx="1.5" fill="#0F5C57"/></svg> <b style="font-family:'Funnel Display';font-size:20px;vertical-align:4px">taal</b></div>
 <button class="noprint" onclick="print()">Save as PDF or print</button></div>
-<div class="paper">${body}${audit(c)}</div></div></body></html>`;
-  return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
+<div class="paper">${body}${sample ? '' : audit(c)}</div></div></body></html>`;
+  return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': sample ? 'no-cache' : 'no-store', ...(sample ? {} : { 'x-robots-tag': 'noindex' }) } });
 }
 
 /* ---------- The studio's portal ---------- */
