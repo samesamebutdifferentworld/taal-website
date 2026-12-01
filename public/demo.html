@@ -299,6 +299,10 @@ input[type=text]:focus, input[type=email]:focus { border-color:var(--green); bac
 .go .btn { background:var(--seal); color:#FBF3EF; }
 .go .btn:hover { background:#8E2E23; color:#FBF3EF; }
 .dsteps, .step-nav { display:none; }
+.solo-in { font-size:14.5px; color:var(--mute); margin-top:-6px; }
+.solo-kinds { grid-template-columns:1fr 1fr !important; }
+.app.solo .app-nav { grid-template-columns:repeat(4,1fr); }
+.app.solo .app-nav .qr { display:none; }
 input[type=file]::file-selector-button { font:inherit; font-size:14.5px; font-weight:600; color:var(--ink); border:0; border-radius:999px; background:var(--stone); padding:9px 16px; margin-right:12px; cursor:pointer; transition:background .2s; }
 input[type=file]::file-selector-button:hover { background:var(--hair); }
 .ready-card { border-radius:var(--r-xl, 38px); }
@@ -311,7 +315,7 @@ input[type=file]::file-selector-button:hover { background:var(--hair); }
   .intro .haven { font-size:15px; }
   .builder { display:flex; flex-direction:column; align-items:stretch; gap:0; padding-bottom:64px; }
   .dsteps { order:0; display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); list-style:none; margin:6px 0 14px; padding:0; position:relative; }
-  .dsteps::before { content:''; position:absolute; left:12.5%; right:12.5%; top:13px; height:1.5px; background:var(--hair); }
+  .dsteps::before { content:''; position:absolute; left:calc(50% / var(--n, 4)); right:calc(50% / var(--n, 4)); top:13px; height:1.5px; background:var(--hair); }
   .dsteps button { all:unset; box-sizing:border-box; cursor:pointer; display:grid; justify-items:center; gap:6px; width:100%; font-size:13px; font-weight:600; color:var(--mute); position:relative; padding:0 2px 4px; text-align:center; }
   .dsteps button i { width:28px; height:28px; border-radius:50%; background:var(--paper); box-shadow:inset 0 0 0 1.8px var(--hair); display:grid; place-items:center; font-style:normal; font-size:12.5px; font-weight:700; color:var(--mute); transition:background .3s, box-shadow .3s, color .3s; }
   .dsteps li.done button i { background:var(--green); box-shadow:none; color:var(--paper); }
@@ -370,12 +374,12 @@ input[type=file]::file-selector-button:hover { background:var(--hair); }
   <form class="builder" id="build" novalidate>
     <ol class="dsteps" id="dsteps" aria-label="Steps">
       <li><button type="button" data-to="0"><i>1</i>Studio</button></li>
-      <li><button type="button" data-to="1"><i>2</i>Offer</button></li>
+      <li id="offerBeat"><button type="button" data-to="1"><i>2</i>Offer</button></li>
       <li><button type="button" data-to="2"><i>3</i>Look</button></li>
       <li><button type="button" data-to="3"><i>4</i>Send</button></li>
     </ol>
     <fieldset class="step">
-      <legend><span class="n" aria-hidden="true">1</span>Your studio</legend>
+      <legend><span class="n" aria-hidden="true">1</span><span id="step1Name">Your studio</span></legend>
       <div class="field">
         <span id="kindLabel">What kind of studio?</span>
         <div class="kinds" role="radiogroup" aria-labelledby="kindLabel">
@@ -387,10 +391,18 @@ input[type=file]::file-selector-button:hover { background:var(--hair); }
           <button type="button" role="radio" aria-checked="false" data-k="climbing" tabindex="-1">Climbing</button>
         </div>
       </div>
-      <div class="field"><label for="studio">Studio name <small>optional</small></label><input type="text" id="studio" name="studio" maxlength="40" autocomplete="organization" placeholder="Your studio"></div>
+      <p class="solo-in" id="soloIn">Working on your own? <a href="/demo?type=trainer">Try the personal trainer or therapist version</a>.</p>
+      <div class="field" id="soloField" hidden>
+        <span id="soloLabel">I work as a</span>
+        <div class="seg solo-kinds" role="radiogroup" aria-labelledby="soloLabel">
+          <button type="button" role="radio" aria-checked="true" data-s="trainer">Personal trainer</button>
+          <button type="button" role="radio" aria-checked="false" data-s="therapist" tabindex="-1">Therapist</button>
+        </div>
+      </div>
+      <div class="field"><label for="studio" id="studioLabel">Studio name <small>optional</small></label><input type="text" id="studio" name="studio" maxlength="40" autocomplete="organization" placeholder="Your studio"></div>
     </fieldset>
 
-    <fieldset class="step">
+    <fieldset class="step" id="offerStep">
       <legend><span class="n" aria-hidden="true">2</span>What you offer</legend>
       <div class="field">
         <span id="booksLabel">Members book</span>
@@ -570,6 +582,17 @@ input[type=file]::file-selector-button:hover { background:var(--hair); }
       books: { classes: 'Climbing sessions, technique classes and yoga.', appointments: 'Climbing sessions, inductions and coaching.', both: 'Climbing sessions, classes, inductions and coaching.' },
       classes: 'Intro to bouldering, Technique, Strength for climbers, Mobility and Yoga for climbers' },
   };
+  // One person: their sessions or treatments, nothing else.
+  T.trainer = { sub: 'Personal training', solo: true, card: ['Your sessions', 'Pack of 10'],
+    next: { c: ['Next up, Thu 07:00', 'Strength', 'with you'], p: ['Next up, Thu 07:00', 'Strength', 'with you'] },
+    tiles: [['Sessions', 'pt', 'a'], ['Your progress', 'strength', 'a'], ['Packs and prices', 'mat', 'a'], ['Gift cards', 'gift', 'g']],
+    rows: [['Sessions left', 60, '6 of 10', 0, 'a'], ['Squat best', 100, '90 kg', 0, 'a'], ['This month', 75, '6 done', 0, 'a']],
+    books: { classes: '', appointments: '', both: '' }, classes: '' };
+  T.therapist = { sub: 'Treatments', solo: true, card: ['Your treatments', 'Pack of 5'],
+    next: { c: ['Next up, Fri 12:30', 'Deep tissue', 'with you'], p: ['Next up, Fri 12:30', 'Deep tissue', 'with you'] },
+    tiles: [['Treatments', 'deeptissue', 'a'], ['Health form', 'yoga', 'a'], ['Packs and prices', 'mat', 'a'], ['Gift cards', 'gift', 'g']],
+    rows: [['60 min massage', 40, '2 of 5 left', 0, 'a'], ['Health form', 100, 'Done', 1, 'a'], ['Next visit', 75, 'Fri 12:30', 0, 'a']],
+    books: { classes: '', appointments: '', both: '' }, classes: '' };
   Object.values(T).forEach(k => k.tiles.forEach(([, img]) => { new Image().src = 'img/app/' + img + '.svg'; }));
   const fit = (tag) => tag === 'a' || (tag === 'g' ? $('gift').checked : state.books === 'both' || (tag === 'c') === (state.books === 'classes'));
 
@@ -602,7 +625,7 @@ input[type=file]::file-selector-button:hover { background:var(--hair); }
   function paintKind(animate) {
     const k = T[state.kind];
     document.querySelectorAll('.kinds [role=radio]').forEach(b => { const on = b.dataset.k === state.kind; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
-    document.querySelectorAll('.seg [role=radio]').forEach(b => { const on = b.dataset.b === state.books; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
+    document.querySelectorAll('.seg [role=radio][data-b]').forEach(b => { const on = b.dataset.b === state.books; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
     $('booksHint').textContent = k.books[state.books];
     const op = $('offpeak').checked;
     $('opBox').hidden = !op;
@@ -617,7 +640,8 @@ input[type=file]::file-selector-button:hover { background:var(--hair); }
         ? `<div class="app-path"><span><b>${esc(bookWord(label))}</b><small><span>4 with space today</span><i></i><i></i><i></i><i></i></small></span><em>${AR}</em></div>`
         : `<div class="app-line"><span><b>${esc(label)}</b><small>See what's on</small></span>${AR}</div>`).join('');
       const when = $('opOpen').value + ' to ' + $('opClose').value;
-      $('appCard').innerHTML = (op ? `<h4>Off-peak membership <span>${esc(when)}</span></h4>` : '<h4>Included in your membership <span>Renews 3 Dec</span></h4>') +
+      app.classList.toggle('solo', !!k.solo);
+      $('appCard').innerHTML = (k.solo ? `<h4>${esc(k.card[0])} <span>${esc(k.card[1])}</span></h4>` : op ? `<h4>Off-peak membership <span>${esc(when)}</span></h4>` : '<h4>Included in your membership <span>Renews 3 Dec</span></h4>') +
         k.rows.filter(r => fit(r[4])).slice(0, 3).map(([label, w, val, ok]) => `<div class="app-row"><span>${esc(label)}</span><i style="--w:${w}%"></i><b${ok ? ' class="ok"' : ''}>${esc(val)}</b></div>`).join('');
       app.classList.remove('swap');
     };
@@ -635,7 +659,7 @@ input[type=file]::file-selector-button:hover { background:var(--hair); }
       const n = kindBtns[(i + d + kindBtns.length) % kindBtns.length]; n.click(); n.focus();
     });
   });
-  const bookBtns = [...document.querySelectorAll('.seg [role=radio]')];
+  const bookBtns = [...document.querySelectorAll('.seg [role=radio][data-b]')];
   bookBtns.forEach((b, i) => {
     b.addEventListener('click', () => { state.books = b.dataset.b; paintKind(true); });
     b.addEventListener('keydown', e => {
@@ -679,14 +703,38 @@ input[type=file]::file-selector-button:hover { background:var(--hair); }
   const q = new URLSearchParams(location.search);
   let kind = q.get('type');
   if (kind === 'pilates') kind = 'yoga';
-  if (!T[kind]) { try { kind = localStorage.getItem('taalKind'); } catch (e) { kind = null; } }
+  const solo = kind === 'trainer' || kind === 'therapist';
+  if (!T[kind]) { try { kind = localStorage.getItem('taalKind'); } catch (e) { kind = null; } if (T[kind]?.solo) kind = null; }
   if (T[kind]) state.kind = kind;
+  if (solo) {
+    // A trainer or therapist on their own: no studio type or offer to choose, and the words are about them.
+    state.books = 'appointments';
+    form.classList.add('solo');
+    document.querySelector('.kinds').closest('.field').hidden = true;
+    $('soloIn').hidden = true; $('soloField').hidden = false;
+    $('offerStep').hidden = true; $('offerBeat').hidden = true;
+    $('step1Name').textContent = 'You';
+    document.querySelector('#dsteps li:first-child button').lastChild.textContent = 'You';
+    $('studioLabel').innerHTML = 'Business name <small>optional</small>';
+    form.studio.placeholder = 'Your name or business';
+    document.querySelector('#intro .lede').textContent = "Choose your colours and your own booking app opens in about a minute. It's private to you, with sample clients and bookings to try.";
+    document.querySelector('#intro .haven').hidden = true;
+    $('readyLead').textContent = 'Try booking as your client, then use the bar at the top to switch to you.';
+    const sb = [...document.querySelectorAll('.solo-kinds [role=radio]')];
+    const pickSolo = (k) => { state.kind = k; sb.forEach(b => { const on = b.dataset.s === k; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; }); paintKind(true); };
+    sb.forEach((b, i) => {
+      b.addEventListener('click', () => pickSolo(b.dataset.s));
+      b.addEventListener('keydown', e => { const d = /Right|Down/.test(e.key) ? 1 : /Left|Up/.test(e.key) ? -1 : 0; if (!d) return; e.preventDefault(); const n = sb[(i + d + sb.length) % sb.length]; n.click(); n.focus(); });
+    });
+    pickSolo(kind);
+  }
   if (q.get('name')) form.studio.value = q.get('name').slice(0, 40);
   if (/^#[0-9a-f]{6}$/i.test(q.get('colour') || '')) setMain(q.get('colour'));
   paintColours(); paintName(); paintKind(false);
 
   /* ---------- building ---------- */
-  const steps = ['Copying the sample studio', 'Adding your name and colours', 'Setting up your timetable', 'Booking a couple of classes for you', 'Nearly there'];
+  const steps = T[state.kind].solo ? ['Setting up your diary', 'Adding your name and colours', 'Adding your prices and packs', 'Booking in a sample client', 'Nearly there']
+    : ['Copying the sample studio', 'Adding your name and colours', 'Setting up your timetable', 'Booking a couple of classes for you', 'Nearly there'];
   form.addEventListener('submit', async ev => {
     ev.preventDefault();
     msg.classList.remove('err');
@@ -749,9 +797,14 @@ input[type=file]::file-selector-button:hover { background:var(--hair); }
 /* Rhythm: on phones the builder goes one step at a time, with beats to show where you are.
    On bigger screens every step shows, and each step's beat fills in once you've been through it. */
 (function () {
-  const form = document.getElementById('build'), steps = [...form.querySelectorAll('fieldset.step')];
-  const beats = [...document.querySelectorAll('#dsteps li')], mq = matchMedia('(max-width: 720px)');
-  const names = steps.map(s => s.querySelector('legend').textContent.replace(/^\d/, '').trim());
+  const form = document.getElementById('build'), steps = [...form.querySelectorAll('fieldset.step')].filter(s => !s.hidden);
+  const beats = [...document.querySelectorAll('#dsteps li')].filter(b => !b.hidden), mq = matchMedia('(max-width: 720px)');
+  // Number what shows (a trainer or therapist skips What you offer).
+  steps.forEach((s, i) => { const n = s.querySelector('legend .n'); if (n) n.textContent = i + 1; });
+  beats.forEach((b, i) => { b.querySelector('i').textContent = i + 1; b.querySelector('button').dataset.to = i; });
+  document.getElementById('dsteps').style.gridTemplateColumns = `repeat(${beats.length}, minmax(0,1fr))`;
+  document.getElementById('dsteps').style.setProperty('--n', beats.length);
+  const names = steps.map(s => s.querySelector('legend').textContent.replace(/^\d+/, '').trim());
   let cur = 0;
   steps.forEach((s, i) => {
     const nav = document.createElement('div'); nav.className = 'step-nav';

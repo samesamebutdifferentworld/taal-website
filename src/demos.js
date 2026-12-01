@@ -27,7 +27,7 @@ import { C, layout, button, esc, sendEmail, notify } from './mail.js';
 const YEAR = 365 * 86400;
 const DEMO_DAYS = 30;
 const MAX_LOGO = 1.8 * 1024 * 1024;
-const KINDS = { fitness: 'Fitness', wellness: 'Wellness', yoga: 'Yoga and Pilates', pilates: 'Pilates', dance: 'Dance', martial: 'Martial arts', climbing: 'Climbing' };
+const KINDS = { fitness: 'Fitness', wellness: 'Wellness', yoga: 'Yoga and Pilates', pilates: 'Pilates', dance: 'Dance', martial: 'Martial arts', climbing: 'Climbing', trainer: 'Personal trainer', therapist: 'Therapist' };
 const FONTS = ['elegant', 'modern', 'bold'];
 
 export async function demos(request, env, url) {

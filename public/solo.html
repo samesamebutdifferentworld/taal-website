@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Booking app for personal trainers and therapists: taal</title>
+<meta name="description" content="Your own booking app as a personal trainer or therapist, in your brand. Clients book, buy packs and pay in it. Pay once from £950, with branding, a website and photography if you want them.">
+<meta property="og:title" content="Booking app for personal trainers and therapists: taal">
+<meta property="og:description" content="Your own booking app as a personal trainer or therapist, in your brand. Clients book, buy packs and pay in it. Pay once from £950, with branding, a website and photography if you want them.">
+<meta property="og:image" content="https://taal.solutions/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="taal: your own booking app, in your brand, that you own">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F2F3EE">
+<link rel="preload" href="fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="/app-mock.css">
+<link rel="stylesheet" href="/rhythm.css">
+<style>
+.who { display:inline-grid; grid-template-columns:1fr 1fr; padding:4px; border-radius:999px; background:var(--stone); margin-bottom:26px; position:relative; }
+.who::before { content:''; position:absolute; top:4px; bottom:4px; left:4px; width:calc(50% - 4px); border-radius:999px; background:var(--ink); transition:transform .4s var(--curve); }
+.who:has([data-for=therapist][aria-checked=true])::before { transform:translateX(100%); }
+.who button { position:relative; font:inherit; font-weight:600; font-size:15px; padding:10px 20px; border:0; background:none; color:var(--mute); border-radius:999px; cursor:pointer; transition:color .25s; }
+.who button[aria-checked=true] { color:var(--paper); }
+.who button:focus-visible { outline:2px solid var(--green); outline-offset:2px; }
+.app-nav.four { grid-template-columns:repeat(4,1fr) !important; }
+.left-out { margin-top:30px; padding:16px 0 0 22px; position:relative; color:var(--mute); max-width:44em; }
+.left-out::before { content:''; position:absolute; left:0; top:20px; bottom:4px; width:4px; border-radius:2px; background:var(--seal); }
+.left-out a { font-weight:600; }
+.spread { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); margin-top:22px; border-top:1px solid var(--rule); }
+.spread > div { padding:16px 20px 0 0; }
+.spread > div + div { padding-left:20px; border-left:1px solid var(--rule); }
+.spread b { display:block; font-family:'Funnel Display', sans-serif; font-weight:650; font-size:20px; letter-spacing:-0.02em; }
+.spread span { color:var(--mute); font-size:14.5px; }
+.pack { background:var(--ink); color:var(--paper); }
+.pack .h2 { color:var(--paper); }
+.pack .sub { color:#C9D6D0; }
+.pack-lines { list-style:none; margin:34px 0 0; padding:0; border-top:1.5px solid rgb(242 243 238 / .5); }
+.pack-lines li { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.7fr) auto; gap:6px 28px; padding:20px 0; border-bottom:1px solid rgb(242 243 238 / .16); align-items:baseline; }
+.pack-lines b { font-family:'Funnel Display', sans-serif; font-weight:650; font-size:22px; letter-spacing:-0.02em; }
+.pack-lines span { color:#C9D6D0; }
+.pack-lines em { font-style:normal; font-family:'Funnel Display', sans-serif; font-weight:650; font-size:18px; color:#E59A8C; white-space:nowrap; }
+.pack .go { margin-top:30px; }
+.pack .go span { color:#C9D6D0; }
+.pack a:not(.btn) { color:var(--paper); }
+.path { list-style:none; margin:30px 0 0; padding:0; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); position:relative; }
+.path::before { content:''; position:absolute; left:6px; right:0; top:6px; height:1.5px; background:var(--ink); }
+.path li { padding:28px 24px 0 0; position:relative; }
+.path li::before { content:''; position:absolute; left:0; top:0; width:13px; height:13px; border-radius:50%; background:var(--paper); box-shadow:inset 0 0 0 1.8px var(--ink); }
+.path li:first-child::before { background:var(--seal); box-shadow:none; }
+.path li:last-child::before { background:var(--green); box-shadow:none; }
+.path h3 { font-size:clamp(26px, 2.6vw, 34px); letter-spacing:-0.03em; margin-bottom:8px; }
+.path p { color:var(--mute); max-width:26ch; }
+@media (max-width: 720px) {
+  .who { display:grid; width:100%; }
+  .spread { grid-template-columns:minmax(0,1fr); }
+  .spread > div + div { padding-left:0; border-left:0; border-top:1px solid var(--rule); margin-top:14px; }
+  .pack-lines li { grid-template-columns:minmax(0,1fr); }
+  .path { grid-template-columns:minmax(0,1fr); }
+  .path::before { left:6px; right:auto; top:6px; bottom:0; width:1.5px; height:auto; }
+  .path li { padding:0 0 26px 30px; }
+}
+.qs-head { padding:72px 0 8px; font-size:clamp(30px, 4vw, 52px) !important; line-height:1; letter-spacing:-0.035em; }
+.feat-dots { display:none; }
+@media (max-width: 720px) {
+  .feats .cols { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; margin:0 -20px; padding:10px 20px 4px; scroll-padding-inline:20px; }
+  .feats .cols::-webkit-scrollbar { display:none; }
+  .feats .cols > div { flex:0 0 80%; scroll-snap-align:start; }
+  .feat-dots { display:flex; gap:2px; margin-top:12px; }
+  .feat-dots button { all:unset; cursor:pointer; width:26px; height:26px; display:grid; place-items:center; }
+  .feat-dots button::before { content:''; width:8px; height:8px; border-radius:50%; box-shadow:inset 0 0 0 1.6px var(--hair); }
+  .feat-dots button.on::before { background:var(--seal); box-shadow:none; }
+  .feat-dots button:focus-visible { outline:2px solid var(--green); outline-offset:-2px; border-radius:50%; }
+}
+.q > summary { padding:22px 0; --tg:26px; }
+.q > summary h2 { font-size:clamp(20px, 2vw, 24px); letter-spacing:-0.015em; line-height:1.25; font-weight:600; }
+.q .in { padding:0 0 26px; }
+@media (prefers-reduced-motion: reduce) { .who::before { transition:none; } }
+</style>
+<!--seo-->
+<link rel="canonical" href="https://taal.solutions/solo">
+<meta property="og:url" content="https://taal.solutions/solo">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="taal">
+<meta property="og:locale" content="en_GB">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://taal.solutions/solo#page","url":"https://taal.solutions/solo","name":"Booking app for personal trainers and therapists: taal","description":"Your own booking app as a personal trainer or therapist, in your brand. Clients book, buy packs and pay in it. Pay once from £950, with branding, a website and photography if you want them.","inLanguage":"en-GB","isPartOf":{"@id":"https://taal.solutions/#website"},"publisher":{"@id":"https://taal.solutions/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"taal","item":"https://taal.solutions/"},{"@type":"ListItem","position":2,"name":"Trainers and therapists","item":"https://taal.solutions/solo"}]}]}</script>
+<!--/seo-->
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="/" aria-label="taal home"><svg class="beat" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect class="ts" x="2.5" y="4" width="3" height="16" rx="1.5" fill="#A8382B"/><rect class="t2" x="8.5" y="7" width="3" height="10" rx="1.5" fill="#0F5C57"/><circle class="tk" cx="15.5" cy="12" r="2.1" fill="none" stroke="#13201E" stroke-width="1.6"/><rect class="t3" x="19.5" y="7" width="3" height="10" rx="1.5" fill="#0F5C57"/></svg>taal</a>
+  <ul><li><a href="/compare">Compare costs</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/leaving">Leaving taal</a></li></ul>
+  <a class="btn btn-seal" href="/demo">Build your demo</a>
+</div></nav>
+
+<header class="head"><div class="wrap">
+  <div>
+    <div class="who" role="radiogroup" aria-label="I work as a"><button type="button" role="radio" data-for="trainer" aria-checked="true">Personal trainer</button><button type="button" role="radio" data-for="therapist" aria-checked="false" tabindex="-1">Therapist</button></div>
+    <h1><span>Your own booking app.</span><span class="tone">Just for you.</span></h1>
+    <div data-for="trainer"><p class="lede">Clients book your free times, buy session packs and see their progress, in an app with your name on it. Pay once from £950.</p></div><div data-for="therapist" hidden><p class="lede">Clients choose a treatment, book a free time and fill in their health form once, in an app with your name on it. Pay once from £950.</p></div>
+    <div class="go"><a class="btn btn-seal solo-demo" href="/demo?type=trainer">Try your free demo</a><span>Ready in about a minute, with just your email</span></div>
+  </div>
+  <div class="art phone-wrap">
+    <div data-for="trainer"><div class="phone" aria-label="Sample app for personal trainers, home screen">
+      <div class="app rhythm-mock" style="--brand:#24365C">
+        <div class="app-top">
+          <div class="app-id"><span class="app-mono" aria-hidden="true">S</span><span class="app-words"><span class="app-name">Sam Lee</span><span class="app-sub">Personal training</span></span></div>
+          <span class="app-chat" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg></span>
+        </div>
+        <div class="app-photo"><small>Thu at 07:00</small><strong class="">Strength</strong><span>with Sam</span></div>
+        <div class="app-week"><div><span class="today"><i></i>M</span><span><i class="ring"></i>T</span><span><i></i>W</span><span><i class="ring"></i>T</span><span><i></i>F</span><span><i></i>S</span><span><i></i>S</span></div><p>Your week<br>2 booked</p></div>
+        <div><div class="app-path"><span><b>Book a session</b><small><span>4 with space today</span><i></i><i></i><i></i><i></i></small></span><em><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></div><div class="app-line"><span><b>Your progress</b><small>See what's on</small></span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="app-line"><span><b>Packs and prices</b><small>See what's on</small></span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
+        <div class="app-head"><b>Your credits</b><a>Buy more</a></div>
+        <div class="app-card"><h4>Your sessions <span>Pack of 10</span></h4><div class="app-row"><span>Sessions left</span><i style="--w:60%"></i><b>6 of 10</b></div><div class="app-row"><span>Squat best</span><i style="--w:100%"></i><b>90 kg</b></div><div class="app-row"><span>This month</span><i style="--w:75%"></i><b>6 done</b></div></div>
+        <div class="app-nav four" aria-hidden="true">
+          <span class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</span>
+          <span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book</span>
+          <span><svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>Buy</span>
+          <span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Me</span>
+        </div>
+      </div>
+    </div></div><div data-for="therapist" hidden><div class="phone" aria-label="Sample app for therapists, home screen">
+      <div class="app rhythm-mock" style="--brand:#5E2C4E">
+        <div class="app-top">
+          <div class="app-id"><span class="app-mono" aria-hidden="true">A</span><span class="app-words"><span class="app-name">Ana Rose</span><span class="app-sub">Massage therapy</span></span></div>
+          <span class="app-chat" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg></span>
+        </div>
+        <div class="app-photo"><small>Fri at 12:30</small><strong class="">Deep tissue</strong><span>with Ana</span></div>
+        <div class="app-week"><div><span class="today"><i></i>M</span><span><i class="ring"></i>T</span><span><i></i>W</span><span><i class="ring"></i>T</span><span><i></i>F</span><span><i></i>S</span><span><i></i>S</span></div><p>Your week<br>2 booked</p></div>
+        <div><div class="app-path"><span><b>Book a treatment</b><small><span>4 with space today</span><i></i><i></i><i></i><i></i></small></span><em><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></div><div class="app-line"><span><b>Health form</b><small>See what's on</small></span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="app-line"><span><b>Gift cards</b><small>See what's on</small></span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
+        <div class="app-head"><b>Your credits</b><a>Buy more</a></div>
+        <div class="app-card"><h4>Your treatments <span>Pack of 5</span></h4><div class="app-row"><span>60 min massage</span><i style="--w:40%"></i><b>2 of 5 left</b></div><div class="app-row"><span>Health form</span><i style="--w:100%"></i><b>Done</b></div><div class="app-row"><span>Next visit</span><i style="--w:75%"></i><b>Fri 12:30</b></div></div>
+        <div class="app-nav four" aria-hidden="true">
+          <span class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</span>
+          <span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book</span>
+          <span><svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>Buy</span>
+          <span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Me</span>
+        </div>
+      </div>
+    </div></div>
+  </div>
+</div></header>
+
+<section class="band" id="features"><div class="wrap">
+  <h2 class="h2">Everything one person needs.</h2>
+  <p class="sub">And nothing you'd have to set up and never use.</p>
+  <div data-for="trainer"><div class="feats"><div class="cols" data-swipe="dots-trainer" tabindex="0" role="region" aria-label="What you get as a trainer"><div><h3>Your diary, booked by clients</h3><p>You set your hours. Clients pick a free time, and it lands in your diary and your phone calendar.</p></div><div><h3>Session packs</h3><p>Single sessions or packs of 5 and 10, paid by card when they buy, so you never chase a payment.</p></div><div><h3>Workouts and progress</h3><p>Log what you did and their personal bests. They see it in their app between sessions.</p></div><div><h3>Your cancellation rules</h3><p>A late cancel uses the session, so your time is paid for. Moving a session is one tap.</p></div><div><h3>Reminders and messages</h3><p>Reminders go out before every session, and clients can message you in the app.</p></div><div><h3>Gift cards</h3><p>Sold in your app, for an amount or a set of sessions.</p></div></div><div class="feat-dots" id="dots-trainer" aria-label="Choose a feature"><button type="button" aria-label="Your diary, booked by clients"></button><button type="button" aria-label="Session packs"></button><button type="button" aria-label="Workouts and progress"></button><button type="button" aria-label="Your cancellation rules"></button><button type="button" aria-label="Reminders and messages"></button><button type="button" aria-label="Gift cards"></button></div></div></div><div data-for="therapist" hidden><div class="feats"><div class="cols" data-swipe="dots-therapist" tabindex="0" role="region" aria-label="What you get as a therapist"><div><h3>Treatments in their lengths</h3><p>30, 45 or 60 minutes, each priced your way, booked straight into your free times.</p></div><div><h3>Health form, once</h3><p>Filled in before the first visit and kept with their notes, ready when they arrive.</p></div><div><h3>Treatment notes</h3><p>Private notes after each appointment, there the next time they book.</p></div><div><h3>Intro offers and packs</h3><p>A 3 for 2 to get them started, and packs that bring them back.</p></div><div><h3>Gift cards</h3><p>Sold in your app, for an amount or a treatment, and sent on the day they choose.</p></div><div><h3>Reminders and your calendar</h3><p>Clients get reminders, and every booking lands in the calendar on your phone.</p></div></div><div class="feat-dots" id="dots-therapist" aria-label="Choose a feature"><button type="button" aria-label="Treatments in their lengths"></button><button type="button" aria-label="Health form, once"></button><button type="button" aria-label="Treatment notes"></button><button type="button" aria-label="Intro offers and packs"></button><button type="button" aria-label="Gift cards"></button><button type="button" aria-label="Reminders and your calendar"></button></div></div></div>
+  <p class="left-out">No classes, memberships, team rota or door entry, so there's less to learn and less to pay. Running a studio? <a href="/">See taal for studios</a>.</p>
+</div></section>
+
+<section class="band" id="pricing"><div class="wrap">
+  <h2 class="h2">Pay once. Then it's yours.</h2>
+  <div class="figs">
+    <div><b>£950</b><span>Once, for your booking app</span></div>
+    <div><b>£1,450</b><span>With your own app on the App Store and Google Play</span></div>
+    <div><b>£0</b><span>A month to us, ever</span></div>
+  </div>
+  <div class="spread">
+    <div><b>Over 12 months</b><span>£200 then £75 a month. With your own app, £300 then £115 a month.</span></div>
+    <div><b>Over 24 months</b><span>£150 then £45 a month. With your own app, £200 then £70 a month.</span></div>
+    <div><b>After year one</b><span>The care plan is optional: £15 a month, or £20 with your own app, for updates and help.</span></div>
+  </div>
+  <p class="note" style="margin-top:18px">Prices include VAT. Setup, moving your clients across and 12 months of updates and support are included. Hosting and email usually run on free plans in your own name.</p>
+</div></section>
+
+<section class="band pack" id="brand"><div class="wrap">
+  <h2 class="h2">Your brand, done properly.</h2>
+  <p class="sub">Starting out, or ready to look the part? Add any of these to your app, or have them on their own.</p>
+  <ul class="pack-lines"><li><b>Brand identity</b><span>Your logo, colours, lettering and a short guide, so everything you put out looks like you.</span><em>From £450</em></li><li><b>Website</b><span>A site in your brand, written with you, with booking built in and your prices kept up to date from the app.</span><em>From £600</em></li><li><b>Photography</b><span>A shoot in the space you work in, with a London photographer we work with, for your site, app and social.</span><em>Priced on the call</em></li></ul>
+  <div class="go"><a class="btn btn-seal mail" href="mailto:hello@taal.solutions?subject=Brand%20and%20website">Ask about your brand</a><span>We'll quote once we know what you need</span></div>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
+  <h2 class="h2">How it works</h2>
+  <ol class="path">
+    <li><h3>See it</h3><p>Build your demo in about a minute and try it as your client and as you.</p></li>
+    <li><h3>We set it up</h3><p>Your sessions or treatments, prices, hours and clients, in accounts in your name.</p></li>
+    <li><h3>Go live</h3><p>Share your link. If you chose your own app, it follows in the stores.</p></li>
+  </ol>
+</div></section>
+
+<div class="folds" id="questions"><div class="wrap">
+<h2 class="h2 qs-head">Questions</h2>
+<details class="fold q"><summary><h2>How is this different from taal for studios?</h2></summary><div class="in"><div class="prose"><p>It&#x27;s the same app, without the parts a studio needs and you don&#x27;t: classes, memberships, a team rota and door entry. There&#x27;s less to set up, and it costs about half.</p></div></div></details><details class="fold q"><summary><h2>Can my clients come across?</h2></summary><div class="in"><div class="prose"><p>Yes. We bring your clients over, with any sessions or treatments they have left, and email them a link to set a password.</p></div></div></details><details class="fold q"><summary><h2>What do I pay after setup?</h2></summary><div class="in"><div class="prose"><p>Nothing to us. Hosting and email run in accounts in your own name and usually stay on their free plans at your size. Your web address costs about £1 a month. If you ever outgrow the free plans, you pay those companies directly.</p></div></div></details><details class="fold q"><summary><h2>Do I need my own app?</h2></summary><div class="in"><div class="prose"><p>No. Clients can book on the web and add it to their home screen, and it works like an app. Your own app puts your name in the App Store and Google Play. Apple charges about £79 a year for that.</p></div></div></details><details class="fold q"><summary><h2>Who owns it?</h2></summary><div class="in"><div class="prose"><p>You do. Everything runs in accounts in your name, your licence is permanent once setup is paid, and if we ever can&#x27;t look after it you get the full source code.</p></div></div></details><details class="fold q"><summary><h2>What if I open a studio?</h2></summary><div class="in"><div class="prose"><p>Ask us and we&#x27;ll move you to taal for studios, with your clients and history, for the difference in price.</p></div></div></details>
+</div></div>
+
+<section class="coda">
+  <div class="giant" aria-hidden="true"><span class="g-sam"></span><span>taal</span></div>
+  <div class="wrap">
+    <h2>See it with your name on it.</h2>
+    <div class="cta"><p>A working version of your app, in your colours. Ready in about a minute.</p><a class="btn btn-seal solo-demo" href="/demo?type=trainer">Try your free demo</a><a href="/">Running a studio? taal for studios</a></div>
+  </div>
+</section>
+<script>
+(function () {
+  // Trainer or therapist: the words, the phone and the demo all follow the switch, and it's remembered.
+  const btns = [...document.querySelectorAll('.who [role=radio]')];
+  const set = (k, save) => {
+    btns.forEach(b => { const on = b.dataset.for === k; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
+    document.querySelectorAll('div[data-for]').forEach(d => { d.hidden = d.dataset.for !== k; });
+    document.querySelectorAll('a.solo-demo').forEach(a => { a.href = 'demo.html?type=' + k; });
+    document.querySelectorAll('.float-go').forEach(a => { a.href = 'demo.html?type=' + k; });
+    if (save) { try { localStorage.setItem('taalSolo', k); } catch (e) {} history.replaceState(null, '', '#' + k); }
+  };
+  btns.forEach((b, i) => {
+    b.addEventListener('click', () => set(b.dataset.for, true));
+    b.addEventListener('keydown', e => {
+      const d = /Right|Down/.test(e.key) ? 1 : /Left|Up/.test(e.key) ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      const n = btns[(i + d + btns.length) % btns.length]; n.click(); n.focus();
+    });
+  });
+  let k = location.hash.slice(1);
+  if (!['trainer', 'therapist'].includes(k)) { try { k = localStorage.getItem('taalSolo'); } catch (e) { k = null; } }
+  if (['trainer', 'therapist'].includes(k)) set(k, false);
+})();
+</script>
+
+<a class="float-go" href="/demo?type=trainer"><span class="fg-t"><b>Your own app</b><small>Free demo, ready in a minute</small></span><span class="fg-b">Build your demo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+<footer><div class="wrap foot">
+  <div class="foot-brand"><a class="logo" href="/" aria-label="taal home"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect class="ts" x="2.5" y="4" width="3" height="16" rx="1.5" fill="#A8382B"/><rect class="t2" x="8.5" y="7" width="3" height="10" rx="1.5" fill="#0F5C57"/><circle class="tk" cx="15.5" cy="12" r="2.1" fill="none" stroke="#13201E" stroke-width="1.6"/><rect class="t3" x="19.5" y="7" width="3" height="10" rx="1.5" fill="#0F5C57"/></svg>taal</a><p>Studio software made in London for independent gyms, studios and clubs.</p></div>
+  <div class="foot-col foot-two"><span class="foot-h">For your studio</span><a href="/gyms">Gyms</a><a href="/wellness">Wellness</a><a href="/yoga-pilates">Yoga and Pilates</a><a href="/dance">Dance</a><a href="/martial-arts">Martial arts</a><a href="/climbing">Climbing</a><a href="/solo" aria-current="page">Trainers and therapists</a></div>
+  <div class="foot-col"><span class="foot-h">Before you sign</span><a href="/compare">Compare costs</a><a href="/guides/">Guides</a><a href="/leaving">Leaving taal</a><a href="/privacy">Privacy</a><a class="mail" href="mailto:hello@taal.solutions">Contact</a></div>
+</div></footer>
+<script>(function () { const EMAIL = 'hello@taal.solutions'; if (EMAIL.includes('@')) document.querySelectorAll('a.mail').forEach(a => { a.href = 'mailto:' + EMAIL; if (a.textContent === 'EMAIL') a.textContent = EMAIL; });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }), { threshold: .35 });
+  document.querySelectorAll('.coda, .line-in').forEach(el => io.observe(el));
+  if (location.hash) { const d = document.querySelector(location.hash); if (d && d.tagName === 'DETAILS') d.open = true; }
+})();</script>
+<script src='/js/rhythm.js' defer></script>
+</body>
+</html>

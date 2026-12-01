@@ -1087,6 +1087,14 @@ a.step-card:hover .step-go::after { transform:translateX(4px); }
   .founder blockquote { font-size:clamp(25px, 7vw, 32px); }
 }
 @media (max-width: 960px) { .founder { border-radius:var(--r-lg); } }
+
+/* one person: the way to the trainers and therapists page, as one line */
+.solo-band a { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:30px 0; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--rule); }
+.solo-band b { display:block; font-family:'Funnel Display', sans-serif; font-weight:650; font-size:clamp(24px, 2.6vw, 34px); letter-spacing:-0.03em; line-height:1.1; }
+.solo-band small { display:block; color:var(--mute); font-size:16px; margin-top:6px; }
+.solo-band i { flex:none; width:46px; height:46px; border-radius:50%; background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F2F3EE' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/18px no-repeat; transition:transform .3s var(--curve), background-color .3s; }
+.solo-band a:hover i { transform:translateX(4px); background-color:var(--green); }
+.solo-band a:hover b { color:var(--green); }
 </style>
 <link rel="stylesheet" href="/rhythm.css">
 <!--seo-->
@@ -1337,6 +1345,8 @@ a.step-card:hover .step-go::after { transform:translateX(4px); }
 
 <section class="save-band" data-beat="3"><div class="wrap"><p>Most studios save significantly from year two. <a href="/compare">Compare three years against what you use&nbsp;now</a></p></div></section>
 
+<section class="solo-band" data-beat="3"><div class="wrap"><a href="/solo"><span><b>Personal trainer or therapist?</b><small>The same app for one person, without the studio parts. From £950.</small></span><i aria-hidden="true"></i></a></div></section>
+
 <section class="how" id="how" data-beat="3"><div class="wrap">
   <details class="faq-all how-all"><summary><h2>How it works</h2><small>See it, try it, then switch</small></summary>
   <ol class="steps">
@@ -1390,7 +1400,7 @@ a.step-card:hover .step-go::after { transform:translateX(4px); }
 
 <footer><div class="wrap foot">
   <div class="foot-brand"><a class="logo" href="#top" aria-label="taal, back to top"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect class="ts" x="2.5" y="4" width="3" height="16" rx="1.5" fill="#A8382B"/><rect class="t2" x="8.5" y="7" width="3" height="10" rx="1.5" fill="#0F5C57"/><circle class="tk" cx="15.5" cy="12" r="2.1" fill="none" stroke="#13201E" stroke-width="1.6"/><rect class="t3" x="19.5" y="7" width="3" height="10" rx="1.5" fill="#0F5C57"/></svg>taal</a><p>Studio software made in London for independent gyms, studios and clubs.</p></div>
-  <div class="foot-col foot-two"><span class="foot-h">For your studio</span><a href="/gyms">Gyms</a><a href="/wellness">Wellness</a><a href="/yoga-pilates">Yoga and Pilates</a><a href="/dance">Dance</a><a href="/martial-arts">Martial arts</a><a href="/climbing">Climbing</a></div>
+  <div class="foot-col foot-two"><span class="foot-h">For your studio</span><a href="/gyms">Gyms</a><a href="/wellness">Wellness</a><a href="/yoga-pilates">Yoga and Pilates</a><a href="/dance">Dance</a><a href="/martial-arts">Martial arts</a><a href="/climbing">Climbing</a><a href="/solo">Trainers and therapists</a></div>
   <div class="foot-col"><span class="foot-h">Before you sign</span><a href="/compare">Compare costs</a><a href="/guides/">Guides</a><a href="/leaving">Leaving taal</a><a href="/privacy">Privacy</a><a id="footMail" href="mailto:hello@taal.solutions">Contact</a></div>
 </div></footer>
 

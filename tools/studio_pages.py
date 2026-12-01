@@ -52,7 +52,7 @@ TITLES = {
 }
 
 # Old addresses that now live on a combined page.
-REDIRECTS = {'yoga.html': 'yoga-pilates.html', 'pilates.html': 'yoga-pilates.html'}
+REDIRECTS = {'yoga.html': 'yoga-pilates.html', 'pilates.html': 'yoga-pilates.html', 'personal-trainers.html': 'solo.html', 'therapists.html': 'solo.html'}
 
 e = html.escape
 
@@ -71,7 +71,7 @@ PILL = ('<a class="float-go" href="{href}"><span class="fg-t"><b>Your own app</b
 def footer(current='', demo='demo.html', pill=True):
     def a(h, t, extra=''):
         return f'<a href="{h}"{extra}{" aria-current=\"page\"" if h == current else ""}>{t}</a>'
-    studios = ''.join(a(f, label) for f, _, label, *_ in KINDS)
+    studios = ''.join(a(f, label) for f, _, label, *_ in KINDS) + a('solo.html', 'Trainers and therapists')
     before = a('compare.html', 'Compare costs') + a('/guides/', 'Guides') + a('leaving.html', 'Leaving taal') + a('privacy.html', 'Privacy') + '<a class="mail" href="mailto:hello@taal.solutions">Contact</a>'
     return ((PILL.format(href=demo) if pill else '') + f'<footer><div class="wrap foot">\n'
             f'  <div class="foot-brand"><a class="logo" href="index.html" aria-label="taal home">{MARK.format(s=20, cls='')}taal</a><p>Studio software made in London for independent gyms, studios and clubs.</p></div>\n'
@@ -249,6 +249,223 @@ def leaving_page():
     (PUB / 'leaving.html').write_text(out)
 
 
+
+# ─────────────── Trainers and therapists: the same app for one person ───────────────
+SOLO = {
+    'trainer': dict(
+        label='Personal trainer', who='personal trainers', short='trainer',
+        brand=('Sam Lee', '#24365C'), sub='Personal training',
+        next=('Next up, Thu 07:00', 'Strength', 'with Sam'),
+        tiles=[('Sessions', 'pt'), ('Your progress', ''), ('Packs and prices', '')],
+        card=('Your sessions', 'Pack of 10'),
+        rows=[('Sessions left', 60, '6 of 10'), ('Squat best', 100, '90 kg'), ('This month', 75, '6 done')],
+        lede='Clients book your free times, buy session packs and see their progress, in an app with your name on it.',
+        feats=[('Your diary, booked by clients', 'You set your hours. Clients pick a free time, and it lands in your diary and your phone calendar.'),
+               ('Session packs', 'Single sessions or packs of 5 and 10, paid by card when they buy, so you never chase a payment.'),
+               ('Workouts and progress', 'Log what you did and their personal bests. They see it in their app between sessions.'),
+               ('Your cancellation rules', 'A late cancel uses the session, so your time is paid for. Moving a session is one tap.'),
+               ('Reminders and messages', 'Reminders go out before every session, and clients can message you in the app.'),
+               ('Gift cards', 'Sold in your app, for an amount or a set of sessions.')],
+        demo='demo.html?type=trainer'),
+    'therapist': dict(
+        label='Therapist', who='therapists', short='therapist',
+        brand=('Ana Rose', '#5E2C4E'), sub='Massage therapy',
+        next=('Next up, Fri 12:30', 'Deep tissue', 'with Ana'),
+        tiles=[('Treatments', 'deeptissue'), ('Health form', ''), ('Gift cards', '')],
+        card=('Your treatments', 'Pack of 5'),
+        rows=[('60 min massage', 40, '2 of 5 left'), ('Health form', 100, 'Done'), ('Next visit', 75, 'Fri 12:30')],
+        lede='Clients choose a treatment, book a free time and fill in their health form once, in an app with your name on it.',
+        feats=[('Treatments in their lengths', '30, 45 or 60 minutes, each priced your way, booked straight into your free times.'),
+               ('Health form, once', 'Filled in before the first visit and kept with their notes, ready when they arrive.'),
+               ('Treatment notes', 'Private notes after each appointment, there the next time they book.'),
+               ('Intro offers and packs', 'A 3 for 2 to get them started, and packs that bring them back.'),
+               ('Gift cards', 'Sold in your app, for an amount or a treatment, and sent on the day they choose.'),
+               ('Reminders and your calendar', 'Clients get reminders, and every booking lands in the calendar on your phone.')],
+        demo='demo.html?type=therapist'),
+}
+# One person's prices: about half of a studio's, paid the same ways.
+SOLO_PRICE = dict(base=950, apps=500, s12=(200, 75), s24=(150, 45), a12=(100, 40), a24=(50, 25), care=(15, 20))
+BRAND_PACK = [('Brand identity', 'Your logo, colours, lettering and a short guide, so everything you put out looks like you.', 'From £450'),
+              ('Website', 'A site in your brand, written with you, with booking built in and your prices kept up to date from the app.', 'From £600'),
+              ('Photography', 'A shoot in the space you work in, with a London photographer we work with, for your site, app and social.', 'Priced on the call')]
+
+
+def solo_phone(k):
+    """The sample app for one person: no Entry tab, their name at the top."""
+    out = phone({'sub': k['sub'], 'next': k['next'], 'tiles': k['tiles'], 'card': k['card'], 'rows': k['rows']}, *k['brand'])
+    out = re.sub(r'<span class="qr">.*?Sign in</span>\s*', '', out, flags=re.S)
+    return out.replace('class="app-nav"', 'class="app-nav four"').replace(f'Sample {e(k["sub"].lower())} studio app', f'Sample app for {e(k["who"])}')
+
+
+def solo_page():
+    P = SOLO_PRICE
+    g = lambda n: f'£{n:,}'
+    both12 = (P['s12'][0] + P['a12'][0], P['s12'][1] + P['a12'][1])
+    both24 = (P['s24'][0] + P['a24'][0], P['s24'][1] + P['a24'][1])
+    title = 'Booking app for personal trainers and therapists: taal'
+    desc = (f'Your own booking app as a personal trainer or therapist, in your brand. Clients book, buy packs and pay in it. '
+            f'Pay once from {g(P["base"])}, with branding, a website and photography if you want them.')
+    sw = lambda: ''.join(f'<button type="button" role="radio" data-for="{k}" aria-checked="{"true" if k == "trainer" else "false"}"{"" if k == "trainer" else " tabindex=\"-1\""}>{e(v["label"])}</button>' for k, v in SOLO.items())
+    per = lambda fn: ''.join(f'<div data-for="{k}"{"" if k == "trainer" else " hidden"}>{fn(v)}</div>' for k, v in SOLO.items())
+    style = '''<style>
+.who { display:inline-grid; grid-template-columns:1fr 1fr; padding:4px; border-radius:999px; background:var(--stone); margin-bottom:26px; position:relative; }
+.who::before { content:''; position:absolute; top:4px; bottom:4px; left:4px; width:calc(50% - 4px); border-radius:999px; background:var(--ink); transition:transform .4s var(--curve); }
+.who:has([data-for=therapist][aria-checked=true])::before { transform:translateX(100%); }
+.who button { position:relative; font:inherit; font-weight:600; font-size:15px; padding:10px 20px; border:0; background:none; color:var(--mute); border-radius:999px; cursor:pointer; transition:color .25s; }
+.who button[aria-checked=true] { color:var(--paper); }
+.who button:focus-visible { outline:2px solid var(--green); outline-offset:2px; }
+.app-nav.four { grid-template-columns:repeat(4,1fr) !important; }
+.left-out { margin-top:30px; padding:16px 0 0 22px; position:relative; color:var(--mute); max-width:44em; }
+.left-out::before { content:''; position:absolute; left:0; top:20px; bottom:4px; width:4px; border-radius:2px; background:var(--seal); }
+.left-out a { font-weight:600; }
+.spread { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); margin-top:22px; border-top:1px solid var(--rule); }
+.spread > div { padding:16px 20px 0 0; }
+.spread > div + div { padding-left:20px; border-left:1px solid var(--rule); }
+.spread b { display:block; font-family:'Funnel Display', sans-serif; font-weight:650; font-size:20px; letter-spacing:-0.02em; }
+.spread span { color:var(--mute); font-size:14.5px; }
+.pack { background:var(--ink); color:var(--paper); }
+.pack .h2 { color:var(--paper); }
+.pack .sub { color:#C9D6D0; }
+.pack-lines { list-style:none; margin:34px 0 0; padding:0; border-top:1.5px solid rgb(242 243 238 / .5); }
+.pack-lines li { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.7fr) auto; gap:6px 28px; padding:20px 0; border-bottom:1px solid rgb(242 243 238 / .16); align-items:baseline; }
+.pack-lines b { font-family:'Funnel Display', sans-serif; font-weight:650; font-size:22px; letter-spacing:-0.02em; }
+.pack-lines span { color:#C9D6D0; }
+.pack-lines em { font-style:normal; font-family:'Funnel Display', sans-serif; font-weight:650; font-size:18px; color:#E59A8C; white-space:nowrap; }
+.pack .go { margin-top:30px; }
+.pack .go span { color:#C9D6D0; }
+.pack a:not(.btn) { color:var(--paper); }
+.path { list-style:none; margin:30px 0 0; padding:0; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); position:relative; }
+.path::before { content:''; position:absolute; left:6px; right:0; top:6px; height:1.5px; background:var(--ink); }
+.path li { padding:28px 24px 0 0; position:relative; }
+.path li::before { content:''; position:absolute; left:0; top:0; width:13px; height:13px; border-radius:50%; background:var(--paper); box-shadow:inset 0 0 0 1.8px var(--ink); }
+.path li:first-child::before { background:var(--seal); box-shadow:none; }
+.path li:last-child::before { background:var(--green); box-shadow:none; }
+.path h3 { font-size:clamp(26px, 2.6vw, 34px); letter-spacing:-0.03em; margin-bottom:8px; }
+.path p { color:var(--mute); max-width:26ch; }
+@media (max-width: 720px) {
+  .who { display:grid; width:100%; }
+  .spread { grid-template-columns:minmax(0,1fr); }
+  .spread > div + div { padding-left:0; border-left:0; border-top:1px solid var(--rule); margin-top:14px; }
+  .pack-lines li { grid-template-columns:minmax(0,1fr); }
+  .path { grid-template-columns:minmax(0,1fr); }
+  .path::before { left:6px; right:auto; top:6px; bottom:0; width:1.5px; height:auto; }
+  .path li { padding:0 0 26px 30px; }
+}
+.qs-head { padding:72px 0 8px; font-size:clamp(30px, 4vw, 52px) !important; line-height:1; letter-spacing:-0.035em; }
+.feat-dots { display:none; }
+@media (max-width: 720px) {
+  .feats .cols { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; margin:0 -20px; padding:10px 20px 4px; scroll-padding-inline:20px; }
+  .feats .cols::-webkit-scrollbar { display:none; }
+  .feats .cols > div { flex:0 0 80%; scroll-snap-align:start; }
+  .feat-dots { display:flex; gap:2px; margin-top:12px; }
+  .feat-dots button { all:unset; cursor:pointer; width:26px; height:26px; display:grid; place-items:center; }
+  .feat-dots button::before { content:''; width:8px; height:8px; border-radius:50%; box-shadow:inset 0 0 0 1.6px var(--hair); }
+  .feat-dots button.on::before { background:var(--seal); box-shadow:none; }
+  .feat-dots button:focus-visible { outline:2px solid var(--green); outline-offset:-2px; border-radius:50%; }
+}
+.q > summary { padding:22px 0; --tg:26px; }
+.q > summary h2 { font-size:clamp(20px, 2vw, 24px); letter-spacing:-0.015em; line-height:1.25; font-weight:600; }
+.q .in { padding:0 0 26px; }
+@media (prefers-reduced-motion: reduce) { .who::before { transition:none; } }
+</style>
+</head>'''
+    faq = [
+        ('How is this different from taal for studios?', 'It\'s the same app, without the parts a studio needs and you don\'t: classes, memberships, a team rota and door entry. There\'s less to set up, and it costs about half.'),
+        ('Can my clients come across?', 'Yes. We bring your clients over, with any sessions or treatments they have left, and email them a link to set a password.'),
+        ('What do I pay after setup?', 'Nothing to us. Hosting and email run in accounts in your own name and usually stay on their free plans at your size. Your web address costs about £1 a month. If you ever outgrow the free plans, you pay those companies directly.'),
+        ('Do I need my own app?', 'No. Clients can book on the web and add it to their home screen, and it works like an app. Your own app puts your name in the App Store and Google Play. Apple charges about £79 a year for that.'),
+        ('Who owns it?', 'You do. Everything runs in accounts in your name, your licence is permanent once setup is paid, and if we ever can\'t look after it you get the full source code.'),
+        ('What if I open a studio?', 'Ask us and we\'ll move you to taal for studios, with your clients and history, for the difference in price.'),
+    ]
+    qs = ''.join(f'<details class="fold q"><summary><h2>{e(q)}</h2></summary><div class="in"><div class="prose"><p>{e(a)}</p></div></div></details>' for q, a in faq)
+    out = head(title, desc).replace('</head>', style, 1) + nav() + f'''
+
+<header class="head"><div class="wrap">
+  <div>
+    <div class="who" role="radiogroup" aria-label="I work as a">{sw()}</div>
+    <h1><span>Your own booking app.</span><span class="tone">Just for you.</span></h1>
+    {per(lambda v: f'<p class="lede">{e(v["lede"])} Pay once from {g(P["base"])}.</p>')}
+    <div class="go"><a class="btn btn-seal solo-demo" href="{SOLO['trainer']['demo']}">Try your free demo</a><span>Ready in about a minute, with just your email</span></div>
+  </div>
+  <div class="art phone-wrap">
+    {per(solo_phone)}
+  </div>
+</div></header>
+
+<section class="band" id="features"><div class="wrap">
+  <h2 class="h2">Everything one person needs.</h2>
+  <p class="sub">And nothing you'd have to set up and never use.</p>
+  {per(lambda v: '<div class="feats">' + cols(v['feats']).replace('<div class="cols">', f'<div class="cols" data-swipe="dots-{v["short"]}" tabindex="0" role="region" aria-label="What you get as a {e(v["short"])}">', 1) + f'<div class="feat-dots" id="dots-{v["short"]}" aria-label="Choose a feature">' + ''.join(f'<button type="button" aria-label="{e(h)}"></button>' for h, _ in v['feats']) + '</div></div>')}
+  <p class="left-out">No classes, memberships, team rota or door entry, so there's less to learn and less to pay. Running a studio? <a href="index.html">See taal for studios</a>.</p>
+</div></section>
+
+<section class="band" id="pricing"><div class="wrap">
+  <h2 class="h2">Pay once. Then it's yours.</h2>
+  <div class="figs">
+    <div><b>{g(P['base'])}</b><span>Once, for your booking app</span></div>
+    <div><b>{g(P['base'] + P['apps'])}</b><span>With your own app on the App Store and Google Play</span></div>
+    <div><b>£0</b><span>A month to us, ever</span></div>
+  </div>
+  <div class="spread">
+    <div><b>Over 12 months</b><span>{g(P['s12'][0])} then {g(P['s12'][1])} a month. With your own app, {g(both12[0])} then {g(both12[1])} a month.</span></div>
+    <div><b>Over 24 months</b><span>{g(P['s24'][0])} then {g(P['s24'][1])} a month. With your own app, {g(both24[0])} then {g(both24[1])} a month.</span></div>
+    <div><b>After year one</b><span>The care plan is optional: {g(P['care'][0])} a month, or {g(P['care'][1])} with your own app, for updates and help.</span></div>
+  </div>
+  <p class="note" style="margin-top:18px">Prices include VAT. Setup, moving your clients across and 12 months of updates and support are included. Hosting and email usually run on free plans in your own name.</p>
+</div></section>
+
+<section class="band pack" id="brand"><div class="wrap">
+  <h2 class="h2">Your brand, done properly.</h2>
+  <p class="sub">Starting out, or ready to look the part? Add any of these to your app, or have them on their own.</p>
+  <ul class="pack-lines">{''.join(f'<li><b>{e(a)}</b><span>{e(b)}</span><em>{e(c)}</em></li>' for a, b, c in BRAND_PACK)}</ul>
+  <div class="go"><a class="btn btn-seal mail" href="mailto:hello@taal.solutions?subject=Brand%20and%20website">Ask about your brand</a><span>We'll quote once we know what you need</span></div>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
+  <h2 class="h2">How it works</h2>
+  <ol class="path">
+    <li><h3>See it</h3><p>Build your demo in about a minute and try it as your client and as you.</p></li>
+    <li><h3>We set it up</h3><p>Your sessions or treatments, prices, hours and clients, in accounts in your name.</p></li>
+    <li><h3>Go live</h3><p>Share your link. If you chose your own app, it follows in the stores.</p></li>
+  </ol>
+</div></section>
+
+<div class="folds" id="questions"><div class="wrap">
+<h2 class="h2 qs-head">Questions</h2>
+{qs}
+</div></div>
+
+''' + coda('See it with your name on it.', 'A working version of your app, in your colours. Ready in about a minute.', SOLO['trainer']['demo'],
+             '<a href="index.html">Running a studio? taal for studios</a>').replace('class="btn btn-seal"', 'class="btn btn-seal solo-demo"') + '''
+<script>
+(function () {
+  // Trainer or therapist: the words, the phone and the demo all follow the switch, and it's remembered.
+  const btns = [...document.querySelectorAll('.who [role=radio]')];
+  const set = (k, save) => {
+    btns.forEach(b => { const on = b.dataset.for === k; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
+    document.querySelectorAll('div[data-for]').forEach(d => { d.hidden = d.dataset.for !== k; });
+    document.querySelectorAll('a.solo-demo').forEach(a => { a.href = 'demo.html?type=' + k; });
+    document.querySelectorAll('.float-go').forEach(a => { a.href = 'demo.html?type=' + k; });
+    if (save) { try { localStorage.setItem('taalSolo', k); } catch (e) {} history.replaceState(null, '', '#' + k); }
+  };
+  btns.forEach((b, i) => {
+    b.addEventListener('click', () => set(b.dataset.for, true));
+    b.addEventListener('keydown', e => {
+      const d = /Right|Down/.test(e.key) ? 1 : /Left|Up/.test(e.key) ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      const n = btns[(i + d + btns.length) % btns.length]; n.click(); n.focus();
+    });
+  });
+  let k = location.hash.slice(1);
+  if (!['trainer', 'therapist'].includes(k)) { try { k = localStorage.getItem('taalSolo'); } catch (e) { k = null; } }
+  if (['trainer', 'therapist'].includes(k)) set(k, false);
+})();
+</script>
+''' + '\n' + footer('solo.html', SOLO['trainer']['demo']) + '\n</body>\n</html>\n'
+    (PUB / 'solo.html').write_text(out)
+
+
 def stamp(file):
     """Puts the shared nav and footer into a hand-written inner page."""
     p = PUB / file; s = p.read_text()
@@ -260,6 +477,7 @@ def stamp(file):
 if __name__ == '__main__':
     for row in KINDS:
         studio_page(*row)
+    solo_page()
     leaving_page()
     for old, new in REDIRECTS.items():
         (PUB / old).write_text(f'<!DOCTYPE html>\n<html lang="en-GB"><head><meta charset="utf-8"><title>taal</title><meta name="robots" content="noindex"><link rel="canonical" href="{new}"><meta http-equiv="refresh" content="0; url={new}"></head><body><a href="{new}">Continue</a></body></html>\n')

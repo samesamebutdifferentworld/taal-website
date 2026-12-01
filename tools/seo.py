@@ -28,6 +28,7 @@ PAGES = [
     ('dance.html', '/dance', '0.8'),
     ('martial-arts.html', '/martial-arts', '0.8'),
     ('climbing.html', '/climbing', '0.8'),
+    ('solo.html', '/solo', '0.8'),
     ('compare.html', '/compare', '0.7'),
     ('demo.html', '/demo', '0.7'),
     ('leaving.html', '/leaving', '0.5'),
@@ -61,8 +62,8 @@ FAVICON_SVG = ('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" v
                '<circle cx="15.5" cy="12" r="2.1" fill="none" stroke="#F2F3EE" stroke-width="1.8"/>'
                '<rect x="19.5" y="7" width="3" height="10" rx="1.5" fill="#F2F3EE"/></g></svg>\n')
 
-FILES = {f for f, *_ in PAGES} | {'privacy.html', 'yoga.html', 'pilates.html'}
-CLEAN = {f: p for f, p, _ in PAGES} | {'privacy.html': '/privacy', 'yoga.html': '/yoga-pilates', 'pilates.html': '/yoga-pilates'}
+FILES = {f for f, *_ in PAGES} | {'privacy.html', 'yoga.html', 'pilates.html', 'personal-trainers.html', 'therapists.html'}
+CLEAN = {f: p for f, p, _ in PAGES} | {'privacy.html': '/privacy', 'yoga.html': '/yoga-pilates', 'pilates.html': '/yoga-pilates', 'personal-trainers.html': '/solo', 'therapists.html': '/solo'}
 
 
 def text(s):
@@ -163,7 +164,7 @@ def graph(file, path, s, index_html, P):
             {'@type': 'ListItem', 'position': 2, 'name': 'Guides', 'item': SITE + '/guides/'},
             {'@type': 'ListItem', 'position': 3, 'name': title.replace(': taal', ''), 'item': SITE + path}]}
         return [page, art, bc, ORG]
-    names = {'compare.html': 'Compare costs', 'demo.html': 'Build your demo', 'leaving.html': 'Leaving taal', 'privacy.html': 'Privacy'}
+    names = {'solo.html': 'Trainers and therapists', 'compare.html': 'Compare costs', 'demo.html': 'Build your demo', 'leaving.html': 'Leaving taal', 'privacy.html': 'Privacy'}
     return [page, crumbs(names.get(file, title), path)]
 
 
