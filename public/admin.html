@@ -6,6 +6,7 @@
 <title>Admin: taal</title>
 <meta name="robots" content="noindex">
 <style>
+[hidden] { display:none !important; }
 @font-face { font-family:'Funnel Sans'; src:url('/fonts/funnel-sans.woff2') format('woff2'); font-weight:300 800; font-display:swap; }
 @font-face { font-family:'Funnel Display'; src:url('/fonts/funnel-display.woff2') format('woff2'); font-weight:300 800; font-display:swap; }
 :root { --paper:#F2F3EE; --ink:#13201E; --mute:#55625F; --rule:#D3DAD3; --green:#0F5C57; --tint:#E3E9E3; --amber:#F3E7C9; --seal:#A8382B; }
@@ -90,7 +91,8 @@ pre { background:var(--paper); border-radius:12px; padding:12px; font-size:12.5p
     return j;
   };
   const post = (p, body) => req(p, { method: 'POST', body: JSON.stringify(body) });
-  const kinds = { fitness: 'Fitness', wellness: 'Wellness', yoga: 'Yoga and Pilates', pilates: 'Pilates', dance: 'Dance', martial: 'Martial arts', climbing: 'Climbing' };
+  const kinds = { fitness: 'Fitness', wellness: 'Wellness', yoga: 'Yoga and Pilates', pilates: 'Pilates', dance: 'Dance', martial: 'Martial arts', climbing: 'Climbing', trainer: 'Personal trainer', therapist: 'Therapist' };
+  const SOLO = ['trainer', 'therapist'];
   const STAGE = { offered: 'Agreement sent', signed: 'Signed', building: 'Building', review: 'In review', approved: 'Approved', live: 'Live' };
 
   function tab(t) {
@@ -155,37 +157,51 @@ pre { background:var(--paper); border-radius:12px; padding:12px; font-size:12.5p
         <label class="f">Contact name<input name="name" value="${esc(lead.name || '')}"></label>
         <label class="f">Email<input name="email" type="email" required value="${esc(lead.email || '')}"></label>
         <label class="f">Phone<input name="phone" value="${esc(lead.phone || '')}"></label>
-        <label class="f">Kind of studio<select name="kind">${Object.entries(kinds).filter(([k]) => k !== 'pilates').map(([k, v]) => `<option value="${k}" ${lead.kind === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+        <label class="f">Kind of client<select name="kind">${Object.entries(kinds).filter(([k]) => k !== 'pilates').map(([k, v]) => `<option value="${k}" ${lead.kind === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
         <label class="f">Partner code<input name="ref" value="${esc(lead.ref || '')}"></label>
         <label class="f">How they pay<select name="plan"><option value="once">Once, in two parts</option><option value="12">Over 12 months</option><option value="24">Over 24 months</option></select></label>
       </div>
       <div class="actions" style="margin:16px 0">
         <label class="c"><input type="checkbox" checked disabled> Booking system</label>
         <label class="c"><input type="checkbox" name="apps" ${/app/.test(pkg) ? 'checked' : ''}> Own apps</label>
-        <label class="c"><input type="checkbox" name="site" ${/site|web/.test(pkg) ? 'checked' : ''}> Website</label>
+        <label class="c" id="siteBox"><input type="checkbox" name="site" ${/site|web/.test(pkg) ? 'checked' : ''}> Website</label>
         <label class="c"><input type="checkbox" name="care"> Care plan</label>
         <label class="c"><input type="checkbox" name="founding"> Founding offer (30% off)</label>
+      </div>
+      <div class="grid" id="extrasBox" hidden style="margin:0 0 16px">
+        <p class="mute" style="grid-column:1/-1;margin:0">Trainer or therapist: what you quoted for their brand package, paid once (leave empty if not chosen).</p>
+        <label class="f">Brand identity, £<input name="x_brand" type="number" min="0" step="10" inputmode="numeric"></label>
+        <label class="f">Website, £<input name="x_site" type="number" min="0" step="10" inputmode="numeric"></label>
+        <label class="f">Photography, £<input name="x_photo" type="number" min="0" step="10" inputmode="numeric"></label>
       </div>
       <p id="quote" style="font-size:18px;margin:0 0 14px"></p>
       <label class="f">Your notes (only you see these)<textarea name="notes"></textarea></label>
       <div class="actions" style="margin-top:12px"><button class="green">Send the agreement</button><label class="c"><input type="checkbox" name="send" checked> Email it now</label></div>
       <p class="msg" id="nMsg"></p></form></div>`;
     const f = $('nf');
+    // The same prices as src/prices.js: [once, 12 month start, monthly, 24 month start, monthly].
     const ITEMS = { base: [1900, 400, 150, 300, 90], apps: [1000, 200, 85, 100, 50], site: [800, 200, 65, 200, 35] };
+    const SOLO_ITEMS = { base: [950, 200, 75, 150, 45], apps: [500, 100, 40, 50, 25] };
+    const solo = () => SOLO.includes(f.kind.value);
+    const extras = () => solo() ? [['Brand identity', f.x_brand.value], ['Website', f.x_site.value], ['Photography', f.x_photo.value]]
+      .map(([label, v]) => ({ label, amount: Math.round(Number(v) || 0) })).filter(x => x.amount > 0) : [];
     const q = () => {
-      const keys = ['base', ...(f.apps.checked ? ['apps'] : []), ...(f.site.checked ? ['site'] : [])];
+      const IT = solo() ? SOLO_ITEMS : ITEMS;
+      const keys = ['base', ...(f.apps.checked ? ['apps'] : []), ...(f.site.checked && !solo() ? ['site'] : [])];
       const cut = v => Math.round(v * (f.founding.checked ? .7 : 1));
+      const ex = extras().reduce((t, x) => t + x.amount, 0);
       const plan = f.plan.value;
-      if (plan === 'once') { const t = keys.reduce((s, k) => s + cut(ITEMS[k][0]), 0); return `${gbp(t)}: ${gbp(Math.ceil(t / 2))} on signing, ${gbp(t - Math.ceil(t / 2))} at go-live`; }
+      if (plan === 'once') { const t = keys.reduce((s, k) => s + cut(IT[k][0]), 0) + ex; return `${gbp(t)}: ${gbp(Math.ceil(t / 2))} on signing, ${gbp(t - Math.ceil(t / 2))} at go-live`; }
       const o = plan === '12' ? 1 : 3, m = plan === '12' ? 12 : 24;
-      const s = keys.reduce((t, k) => t + cut(ITEMS[k][o]), 0), mo = keys.reduce((t, k) => t + cut(ITEMS[k][o + 1]), 0);
+      const s = keys.reduce((t, k) => t + cut(IT[k][o]), 0) + ex, mo = keys.reduce((t, k) => t + cut(IT[k][o + 1]), 0);
       return `${gbp(s)} on signing, then ${gbp(mo)} a month for ${m} months (${gbp(s + mo * m)})`;
     };
-    const upd = () => { $('quote').textContent = q(); };
+    const upd = () => { $('siteBox').hidden = solo(); $('extrasBox').hidden = !solo(); $('quote').textContent = q(); };
+    f.addEventListener('input', upd);
     f.addEventListener('change', upd); upd();
     f.addEventListener('submit', async ev => {
       ev.preventDefault();
-      const b = { studio: f.studio.value, name: f.name.value, email: f.email.value, phone: f.phone.value, kind: f.kind.value, ref: f.ref.value, plan: f.plan.value, apps: f.apps.checked, site: f.site.checked, care: f.care.checked, founding: f.founding.checked, notes: f.notes.value, send: f.send.checked, lead_id: lead.id || '' };
+      const b = { studio: f.studio.value, name: f.name.value, email: f.email.value, phone: f.phone.value, kind: f.kind.value, ref: f.ref.value, plan: f.plan.value, tier: solo() ? 'solo' : 'studio', extras: extras(), apps: f.apps.checked, site: f.site.checked && !solo(), care: f.care.checked, founding: f.founding.checked, notes: f.notes.value, send: f.send.checked, lead_id: lead.id || '' };
       try { const r = await post('clients', b); clients = (await req('clients')).clients; showClient(r.client.id, r.emailed ? 'Agreement emailed.' : 'Made. The email did not go: copy the portal link below.'); }
       catch (e) { $('nMsg').textContent = e.message; }
     });

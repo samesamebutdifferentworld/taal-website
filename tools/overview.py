@@ -1,5 +1,6 @@
 """
-The taal overview: a three-page PDF that goes with every call summary (public/taal-overview.pdf).
+The taal overview: a three-page PDF that goes with every call summary (public/taal-overview.pdf),
+and its version for personal trainers and therapists (public/taal-overview-solo.pdf).
 Prices come from src/prices.js's ITEMS (kept in step by hand: change both). Run: python3 tools/overview.py
 """
 import asyncio, os
@@ -133,15 +134,80 @@ tr.tot td {{ background:transparent; border-top:1.5px solid #13201E; color:#1320
 <div class="foot"><span>taal.solutions</span><span>Prices as of November 2026</span></div></section>
 </body></html>"""
 
+
+# ── The same overview for a personal trainer or therapist working on their own (public/taal-overview-solo.pdf) ──
+# Prices come from src/prices.js's SOLO_ITEMS and the /solo page (tools/studio_pages.py, SOLO_PRICE).
+SOLO_ITEMS = [('Booking app', 950, (200, 75), (150, 45), 'Clients book your free times, buy packs and pay on phone or computer. Your diary, clients, notes, gift cards and reports.'),
+              ('Your own app', 500, (100, 40), (50, 25), 'Your app on the App Store and Google Play, under your name, with notifications.')]
+solo_rows = ''.join(f'<tr><td><b>{n}</b><br><small>{d}</small></td><td>{g(o)}</td><td>{g(a[0])} then {g(a[1])} a month</td><td>{g(b[0])} then {g(b[1])} a month</td></tr>' for n, o, a, b, d in SOLO_ITEMS)
+so = sum(i[1] for i in SOLO_ITEMS)
+ss12, sm12 = sum(i[2][0] for i in SOLO_ITEMS), sum(i[2][1] for i in SOLO_ITEMS)
+ss24, sm24 = sum(i[3][0] for i in SOLO_ITEMS), sum(i[3][1] for i in SOLO_ITEMS)
+def shead(n):
+  return f'<header>{MARK.format(s=22)}<b>taal</b><span>Booking app for personal trainers and therapists</span><i>{n} of 3</i></header>'
+
+HTML_SOLO = HTML.split('<body>')[0] + f"""<body>
+<section class="pg">{shead(1)}
+<h1>Your own booking app.<br>Just for you.<br><span class="seal">That you own.</span></h1>
+<p class="lede">For personal trainers and therapists working on their own. Clients book your free times, buy session packs and pay, in an app with your name on it, without the monthly fee.</p>
+<div class="phones">{phone('solo-home', 'Your client’s home screen')}{phone('solo-book', 'Booking a treatment')}{phone('solo-office', 'Your back office')}</div>
+<div class="three">
+<div class="card"><h3>Your name</h3>Your name, logo and colours, on your own web address and, if you like, the App Store and Google Play.</div>
+<div class="card"><h3>Your clients</h3>Kept in accounts in your own name. If you ever leave, everything goes with you.</div>
+<div class="card"><h3>No monthly fee to us</h3>Pay once, or spread it over 12 or 24 months. Running costs go to your own providers.</div>
+</div>
+<div class="foot"><span>taal.solutions/solo</span><span>taal means rhythm: keep your week in sync</span></div></section>
+
+<section class="pg">{shead(2)}
+<h2>What's included</h2>
+<ul class="inc">
+<li>Clients book your free times for sessions or treatments, in their lengths, from your own hours</li>
+<li>Single sessions, packs and intro offers, paid by card when they buy</li>
+<li>Your cancellation window, so a late cancel uses the session</li>
+<li>Trainers: workouts and personal bests, logged by you and seen by your clients</li>
+<li>Therapists: a health form filled in once, and private treatment notes</li>
+<li>Reminders before every booking, messages in the app, and bookings in your phone's calendar</li>
+<li>Gift cards, for an amount or a session or treatment</li>
+<li>Your clients and what they have left moved across, and 12 months of updates and support</li>
+</ul>
+<p class="note">Left out on purpose: classes, memberships, a team rota and door entry. Running a studio? taal for studios has them.</p>
+<h2>How it works</h2>
+<div class="steps">
+<div class="step"><span class="n">1</span><div><h3>Sign online</h3>Read your agreement and sign it in a couple of minutes. Your private portal opens straight away.</div><span class="t">Day one</span></div>
+<div class="step"><span class="n">2</span><div><h3>Send us your details</h3>Logo, photos, colours, sessions or treatments, prices and hours, through an upload page that saves as you go.</div><span class="t">Your first week</span></div>
+<div class="step"><span class="n">3</span><div><h3>Set up your accounts</h3>Hosting, payments, email and, if you choose it, the app stores, in your name, with a guide for each.</div><span class="t">Alongside</span></div>
+<div class="step"><span class="n">4</span><div><h3>Review your app</h3>We build it from what you sent. You try it as your client and as you, then approve it or ask for changes.</div><span class="t">Within 4 weeks</span></div>
+<div class="step"><span class="n">5</span><div><h3>Go live</h3>Payments and email connected and your clients moved across. Share your link. Your own app follows in the stores.</div><span class="t">When you're ready</span></div>
+</div>
+<div class="foot"><span>taal.solutions/solo</span><span>Made in London</span></div></section>
+
+<section class="pg">{shead(3)}
+<h2>Prices</h2>
+<table><thead><tr><th>What you choose</th><th>Pay once</th><th>Over 12 months</th><th>Over 24 months</th></tr></thead><tbody>
+{solo_rows}
+<tr class="tot"><td>Both</td><td>{g(so)}</td><td>{g(ss12)} then {g(sm12)} a month</td><td>{g(ss24)} then {g(sm24)} a month</td></tr>
+</tbody></table>
+<p class="note" style="margin-top:4mm">Prices include VAT and don't change. Paying once is in two parts: half when you sign and half when you go live. Monthly payments start at go-live.</p>
+<div class="three" style="margin-top:7mm">
+<div class="card"><h3>Running costs</h3>Paid straight to your own providers, never to us. What they cost depends on how many clients and bookings you have: for one person they're often on free plans, sometimes about £5 to £20 a month, plus your web address and card fees. We'll tell you what to expect before you sign.</div>
+<div class="card"><h3>Care plan</h3>Optional, from your second year: £15 a month, or £20 with your own app, for updates, fixes and help. Stop it any year with 30 days' notice.</div>
+<div class="card"><h3>Your brand</h3>Brand identity from £450 and a website from £600, with photography in your space priced on a call. Quoted once we know what you need.</div>
+</div>
+<div class="band"><h2>Next step</h2><p>Reply to the email this came with, and we'll send your agreement to sign online. Prefer to see it first? Build a free demo of your own app in about a minute at <a href="https://taal.solutions/demo?type=trainer">taal.solutions/demo</a>.</p><p style="margin-top:4mm">Tim Allan, founder &nbsp; <a href="mailto:hello@taal.solutions">hello@taal.solutions</a></p></div>
+<div class="foot"><span>taal.solutions/solo</span><span>Prices as of December 2026</span></div></section>
+</body></html>"""
+
 async def main():
-  path = '/tmp/taal-overview.html'
-  open(path, 'w').write(HTML)
   async with async_playwright() as p:
     b = await p.chromium.launch(executable_path='/usr/bin/google-chrome')
-    pg = await b.new_page()
-    await pg.goto(f'file://{path}'); await pg.wait_for_timeout(800)
-    await pg.pdf(path=os.path.join(ROOT, 'taal-overview.pdf'), width='210mm', height='297mm', print_background=True, prefer_css_page_size=True)
+    for html_, out in ((HTML, 'taal-overview.pdf'), (HTML_SOLO, 'taal-overview-solo.pdf')):
+      path = f'/tmp/{out}.html'
+      open(path, 'w').write(html_)
+      pg = await b.new_page()
+      await pg.goto(f'file://{path}'); await pg.wait_for_timeout(800)
+      await pg.pdf(path=os.path.join(ROOT, out), width='210mm', height='297mm', print_background=True, prefer_css_page_size=True)
+      await pg.close()
+      print(f'wrote public/{out}')
     await b.close()
-  print('wrote public/taal-overview.pdf')
 
 asyncio.run(main())

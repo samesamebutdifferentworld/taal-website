@@ -192,6 +192,8 @@ footer { padding:32px 0 60px; font-size:13px; color:var(--mute); }
   <footer>This page is private to you: don't share the link. taal, studio software made in London.</footer>
 </div>
 <script>
+  // A trainer or therapist signs for their business, not a studio.
+  const biz = () => (typeof C !== 'undefined' && C && C.order && C.order.tier === 'solo' ? 'business' : 'studio');
 (function () {
   'use strict';
   const token = (location.pathname.match(/[a-f0-9]{32}/) || [])[0];
@@ -256,7 +258,7 @@ footer { padding:32px 0 60px; font-size:13px; color:var(--mute); }
         ${sum}<a class="btn ghost" href="/agreement/${token}" target="_blank" rel="noopener">Your copy (save as PDF)</a></section>`;
     }
     return `<section class="card" id="agreement"><h2>Your agreement</h2>
-      <p class="lede">Read it through, add your studio's details and sign. You'll get a copy by email straight away.</p>
+      <p class="lede">Read it through, add your ${biz()}'s details and sign. You'll get a copy by email straight away.</p>
       ${sum}
       <div class="doc" id="doc" tabindex="0" aria-label="The agreement">Loading the agreement…</div>
       <form id="signForm" novalidate>
@@ -264,7 +266,7 @@ footer { padding:32px 0 60px; font-size:13px; color:var(--mute); }
           <label class="f"><span>Studio's legal name</span><input type="text" name="legal_name" required autocomplete="organization" placeholder="e.g. Flow Yoga Ltd"><small>The company name, or your own name if you're a sole trader.</small></label>
           <label class="f"><span>Company number <em class="hint" style="display:inline;font-style:normal">(if you have one)</em></span><input type="text" name="company_number" inputmode="numeric"></label>
         </div>
-        <label class="f"><span>Address for the agreement</span><input type="text" name="address" required autocomplete="street-address" placeholder="Registered office, or your studio's address"></label>
+        <label class="f"><span>Address for the agreement</span><input type="text" name="address" required autocomplete="street-address" placeholder="Registered office, or your ${biz()}'s address"></label>
         <label class="f"><span>Studio location</span><input type="text" name="locations" placeholder="Leave empty if it's the address above"><small>One location is included; each extra one is £900.</small></label>
         <label class="check"><input type="checkbox" name="care" ${c.order.care ? 'checked' : ''}><span>Add the care plan from my second year: ${gbp(q.care)} a month by Direct Debit, for updates, fixes and help after the 12 months included. You can stop it with 30 days' notice before each renewal.</span></label>
         <div class="grid2">
@@ -273,7 +275,7 @@ footer { padding:32px 0 60px; font-size:13px; color:var(--mute); }
         </div>
         <label class="f"><span>Sign by typing your full name</span><input type="text" name="signature" required autocomplete="off" aria-describedby="sigShow"><small>It must match your name above.</small></label>
         <div class="sigline" id="sigShow" aria-hidden="true"></div>
-        <label class="check"><input type="checkbox" name="accept" required><span>I've read the service agreement and the data processing agreement above, I agree to them, and I'm authorised to sign for the studio.</span></label>
+        <label class="check"><input type="checkbox" name="accept" required><span>I've read the service agreement and the data processing agreement above, I agree to them, and I'm authorised to sign for the ${biz()}.</span></label>
         <button class="btn" type="submit">Sign the agreement</button>
         <p class="msg" id="signMsg" role="alert"></p>
       </form></section>`;
@@ -312,9 +314,9 @@ footer { padding:32px 0 60px; font-size:13px; color:var(--mute); }
     return `<section class="card ${locked ? 'locked' : ''}" id="details"><h2>Your details${c.brief_submitted ? ' <span class="chip">Sent</span>' : ''}</h2>
       <p class="lede">${locked ? 'Once you\'ve signed, this is where you send us everything for your build.' : 'Everything we need to build your app' + (c.order.site ? ' and website' : '') + '. It saves as you type, so come back any time. Rough is fine: we\'ll tidy it.'}</p>
       <div class="body">
-      <details class="part" data-part="studio" open><summary>Your studio${status(st.about && st.address, st.about && st.address ? 'Done' : 'To add')}</summary><div class="partbody" data-obj="studio">
+      <details class="part" data-part="studio" open><summary>Your ${biz()}${status(st.about && st.address, st.about && st.address ? 'Done' : 'To add')}</summary><div class="partbody" data-obj="studio">
         <label class="f"><span>One line about you</span><input type="text" data-k="tagline" value="${esc(st.tagline)}" placeholder="e.g. Reformer and yoga in the heart of Balham"></label>
-        <label class="f"><span>About your studio</span><textarea data-k="about" placeholder="A few lines: who you are, what you offer, what it feels like.">${esc(st.about)}</textarea></label>
+        <label class="f"><span>About your ${biz()}</span><textarea data-k="about" placeholder="A few lines: who you are, what you offer, what it feels like.">${esc(st.about)}</textarea></label>
         <div class="grid2">
           <label class="f"><span>Address</span><input type="text" data-k="address" value="${esc(st.address)}"></label>
           <label class="f"><span>Opening hours</span><input type="text" data-k="hours" value="${esc(st.hours)}" placeholder="e.g. Weekdays 6am to 9pm, weekends 8am to 4pm"></label>

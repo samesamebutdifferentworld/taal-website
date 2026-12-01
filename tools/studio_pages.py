@@ -372,10 +372,9 @@ def solo_page():
     faq = [
         ('How is this different from taal for studios?', 'It\'s the same app, without the parts a studio needs and you don\'t: classes, memberships, a team rota and door entry. There\'s less to set up, and it costs about half.'),
         ('Can my clients come across?', 'Yes. We bring your clients over, with any sessions or treatments they have left, and email them a link to set a password.'),
-        ('What do I pay after setup?', 'Nothing to us. Hosting and email run in accounts in your own name and usually stay on their free plans at your size. Your web address costs about £1 a month. If you ever outgrow the free plans, you pay those companies directly.'),
+        ('What do I pay after setup?', 'Nothing to us. Hosting and email run in accounts in your own name, and what they cost depends on how many clients, bookings and emails you have. For one person they\'re often within their free plans, and sometimes about £5 to £20 a month. Your web address is about £1 a month. We\'ll tell you what to expect before you sign.'),
         ('Do I need my own app?', 'No. Clients can book on the web and add it to their home screen, and it works like an app. Your own app puts your name in the App Store and Google Play. Apple charges about £79 a year for that.'),
         ('Who owns it?', 'You do. Everything runs in accounts in your name, your licence is permanent once setup is paid, and if we ever can\'t look after it you get the full source code.'),
-        ('What if I open a studio?', 'Ask us and we\'ll move you to taal for studios, with your clients and history, for the difference in price.'),
     ]
     qs = ''.join(f'<details class="fold q"><summary><h2>{e(q)}</h2></summary><div class="in"><div class="prose"><p>{e(a)}</p></div></div></details>' for q, a in faq)
     out = head(title, desc).replace('</head>', style, 1) + nav() + f'''
@@ -411,7 +410,7 @@ def solo_page():
     <div><b>Over 24 months</b><span>{g(P['s24'][0])} then {g(P['s24'][1])} a month. With your own app, {g(both24[0])} then {g(both24[1])} a month.</span></div>
     <div><b>After year one</b><span>The care plan is optional: {g(P['care'][0])} a month, or {g(P['care'][1])} with your own app, for updates and help.</span></div>
   </div>
-  <p class="note" style="margin-top:18px">Prices include VAT. Setup, moving your clients across and 12 months of updates and support are included. Hosting and email usually run on free plans in your own name.</p>
+  <p class="note" style="margin-top:18px">Prices include VAT. Setup, moving your clients across and 12 months of updates and support are included. Hosting and email are paid to those companies in your name, and depend on your size: often free for one person. We'll tell you what to expect before you sign.</p>
 </div></section>
 
 <section class="band pack" id="brand"><div class="wrap">

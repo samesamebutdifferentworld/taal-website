@@ -36,7 +36,7 @@
  *   signed:<id>   the exact agreement they signed, as HTML
  */
 import { agreementHtml, AGREEMENT_CSS, VERSION } from './agreement.js';
-import { quote, gbp, payLine, PLANS } from './prices.js';
+import { quote, gbp, payLine, PLANS, cleanOrder } from './prices.js';
 import { esc, frame, button, p, small, heading, sign, steps, rows, sendEmail, notify } from './mail.js';
 
 const DAY = 86400 * 1000;
@@ -380,7 +380,7 @@ async function offer(request, env) {
     id: token().slice(0, 16), token: token(), created_at: new Date().toISOString(), stage: 'offered',
     studio: get('studio', 80), name: get('name', 80), email: get('email', 200).toLowerCase(), phone: get('phone', 30),
     ref: get('ref', 30), lead_id: get('lead_id', 100), kind: get('kind', 20),
-    order: { apps: b.apps === true, site: b.site === true, plan: ['12', '24'].includes(String(b.plan)) ? String(b.plan) : 'once', founding: b.founding === true, care: b.care === true },
+    order: cleanOrder(b),
     notes: get('notes', 3000), log: [],
   };
   if (!c.studio) fail(400, 'Add the studio name.');
@@ -414,7 +414,7 @@ async function act(request, env, c) {
   }
   if (what === 'order') {
     if (c.signed) fail(400, 'They have signed: the order is fixed now. Agree any change in writing.');
-    c.order = { apps: b.apps === true, site: b.site === true, plan: ['12', '24'].includes(String(b.plan)) ? String(b.plan) : 'once', founding: b.founding === true, care: b.care === true };
+    c.order = cleanOrder(b);
     return done(`Order changed: ${payLine(quote(c.order))}`);
   }
   if (what === 'note') { c.notes = String(b.notes || '').slice(0, 5000); return done(); }
@@ -706,7 +706,7 @@ async function callSummaries(env, now) {
     const since = now - Date.parse(m.call_at);
     if (offered.has(m.email.toLowerCase())) continue;
     const first = (m.name || '').split(' ')[0] || 'there';
-    const ctx = { first, studio: m.studio, note: m.summary_note || '', call_url: env.CALL_URL || '', deck: deckUrl(env), demo: env.PUBLIC_URL ? `${origin(env)}/demo` : '' };
+    const ctx = { first, studio: m.studio, note: m.summary_note || '', call_url: env.CALL_URL || '', deck: deckUrl(env, m.kind || ''), demo: env.PUBLIC_URL ? `${origin(env)}/demo` : '' };
     let send = null;
     if (!m.summary_at && !m.summary_hold && since >= 60 * 60 * 1000 && since < 3 * DAY) send = ['summary_at', `Following up on our call: ${m.studio}`, summaryEmail(env, ctx)];
     else if (m.summary_at && !m.follow1_at && now - Date.parse(m.summary_at) >= 5 * DAY && now - Date.parse(m.summary_at) < 11 * DAY) send = ['follow1_at', `Any questions about taal for ${m.studio}?`, followEmail(env, ctx, 1)];
@@ -754,7 +754,7 @@ async function reminders(env, now) {
 
 /* ---------- Emails to studios ---------- */
 
-const deckUrl = (env) => env.DECK_URL || `${origin(env)}/taal-overview.pdf`;
+const deckUrl = (env, kind = '') => (['trainer', 'therapist'].includes(kind) ? `${origin(env)}/taal-overview-solo.pdf` : env.DECK_URL || `${origin(env)}/taal-overview.pdf`);
 const portalUrl = (env, c) => `${origin(env)}/client/${c.token}`;
 const firstName = (c) => (c.name || '').split(' ')[0] || 'there';
 

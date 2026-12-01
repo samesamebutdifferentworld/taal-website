@@ -5,7 +5,7 @@
  * copy they signed (saved with their record), and new studios get the new one.
  */
 import { esc } from './mail.js';
-import { ITEMS, quote, gbp, payLine, CARE } from './prices.js';
+import { ITEMS, SOLO_ITEMS, SOLO_CARE, quote, gbp, payLine, CARE } from './prices.js';
 
 export const VERSION = 'November 2026';
 
@@ -24,39 +24,54 @@ export function agreementHtml(client, env, party = client.party || {}) {
   const start = client.signed ? longDate(client.signed.at) : 'the date you sign';
   const care = party.care ?? client.order.care;
   const yes = (b) => (b ? 'Yes' : 'No');
-  const lines = q.lines.map((l) => `<tr><td>${esc(l.label)}</td><td>Yes</td><td>${q.months ? `${gbp(l.start)} then ${gbp(l.monthly)} a month` : gbp(l.once)}</td></tr>`).join('');
-  const notChosen = ['apps', 'site'].filter((k) => !q.keys.includes(k)).map((k) => `<tr><td>${esc(ITEMS[k].label)}</td><td>No</td><td></td></tr>`).join('');
+  const solo = q.tier === 'solo';
+  const IT = solo ? SOLO_ITEMS : ITEMS;
+  const CA = solo ? SOLO_CARE : CARE;
+  const extras = q.lines.filter((l) => l.extra);
+  const lines = q.lines.map((l) => `<tr><td>${esc(l.label)}</td><td>Yes</td><td>${l.extra ? `${gbp(l.once)}${q.months ? ' when you sign' : ''}` : q.months ? `${gbp(l.start)} then ${gbp(l.monthly)} a month` : gbp(l.once)}</td></tr>`).join('');
+  const notChosen = (solo ? ['apps'] : ['apps', 'site']).filter((k) => !q.keys.includes(k)).map((k) => `<tr><td>${esc(IT[k].label)}</td><td>No</td><td></td></tr>`).join('');
+  // A trainer's or therapist's prices over 12 or 24 months, in words (a studio's are written out below, as signed).
+  const spread = (m) => {
+    const b = IT.base[`p${m}`], a = IT.apps[`p${m}`], tot = (x) => gbp(x.start + x.monthly * m);
+    const all = { start: b.start + a.start, monthly: b.monthly + a.monthly };
+    return `Over ${m} months: ${gbp(b.start)} when you sign then ${gbp(b.monthly)} a month for the booking app (${tot(b)} in total); your own app adds ${gbp(a.start)} then ${gbp(a.monthly)} a month (${tot(a)}), so both together are ${gbp(all.start)} then ${gbp(all.monthly)} a month (${tot(all)} in total).`;
+  };
+  const buying = solo
+    ? `<tr><td>${esc(IT.base.label)}</td><td>${gbp(IT.base.once)} one-off, for one person working on their own</td><td>Your clients' app on phone and computer, your back office, setup of your sessions or treatments, prices and hours, your clients moved from your current system, payments connected, and 12 months of updates and support. It does not include classes, memberships, a team or door entry.</td></tr>
+<tr><td>${esc(IT.apps.label)}</td><td>${gbp(IT.apps.once)} one-off</td><td>Your app on the App Store and Google Play, submitted under your own developer accounts, which we set up in your name and on your own billing</td></tr>
+${extras.map((l) => `<tr><td>${esc(l.label)}</td><td>${gbp(l.once)} one-off, as quoted</td><td>As agreed with you before signing, and described in the order form</td></tr>`).join('\n')}`
+    : `<tr><td>Booking system</td><td>£1,900 one-off, for up to 2,000 active clients (larger studios by quote)</td><td>Members' app on phone and computer, back office, setup of your timetable, prices and team, members moved from your current system, payments connected, staff training, and 12 months of updates and support</td></tr>
+<tr><td>Branded apps</td><td>£1,000 one-off</td><td>Your app on the App Store and Google Play, submitted under your own developer accounts, which we set up in your name and on your own billing</td></tr>
+<tr><td>Website</td><td>£800 one-off</td><td>A full public website for your studio in your brand (home, about, team, hours and FAQs), not just the booking pages, with your live timetable and prices built in</td></tr>`;
   const sig = (who, s) => s
     ? `<div class="sig"><p class="sig-name">${esc(s.name)}</p><p>${esc(s.title ? `${s.title}, ` : '')}signed for ${esc(who)} on ${esc(longDate(s.at))}</p></div>`
     : `<div class="sig sig-empty"><p>Signed for ${esc(who)}: waiting</p></div>`;
 
   return `<article class="agreement">
 <h2>1. Service agreement</h2>
-<p>This agreement is between ${esc(us)} ("taal", "we") and ${esc(name)} of ${esc(where)} ("you"). It starts on ${esc(start)}.</p>
+<p>This agreement is between ${esc(us)} ("taal", "we") and ${esc(name)} of ${esc(where)} ("you"${solo ? ', called "the studio" in section 2' : ''}). It starts on ${esc(start)}.</p>
 
 <h3>What you are buying</h3>
 <table><thead><tr><th>Item</th><th>Price</th><th>What it includes</th></tr></thead><tbody>
-<tr><td>Booking system</td><td>£1,900 one-off, for up to 2,000 active clients (larger studios by quote)</td><td>Members' app on phone and computer, back office, setup of your timetable, prices and team, members moved from your current system, payments connected, staff training, and 12 months of updates and support</td></tr>
-<tr><td>Branded apps</td><td>£1,000 one-off</td><td>Your app on the App Store and Google Play, submitted under your own developer accounts, which we set up in your name and on your own billing</td></tr>
-<tr><td>Website</td><td>£800 one-off</td><td>A full public website for your studio in your brand (home, about, team, hours and FAQs), not just the booking pages, with your live timetable and prices built in</td></tr>
-<tr><td>Care plan</td><td>£${CARE.base} a month, or £${CARE.apps} with your own apps, optional, from your second year</td><td>Updates, fixes, email help and the app updates Apple and Google require, after the 12 months included in setup</td></tr>
+${buying}
+<tr><td>Care plan</td><td>£${CA.base} a month, or £${CA.apps} with your own app${solo ? '' : 's'}, optional, from your second year</td><td>Updates, fixes, email help and the app updates Apple and Google require, after the 12 months included in setup</td></tr>
 </tbody></table>
 <p>Prices include any VAT that applies, so they stay the same if we become VAT registered. Your choices are in the order form at the end of this section.</p>
 
 <h3>What setup includes</h3>
-<p>Setup includes setting up your hosting, email, payments and app store accounts in your name and on your own billing, and 12 months of updates, fixes and support from your go-live date. Our first three studios get 30% off setup, in return for a short case study. Setup also includes:</p>
+<p>Setup includes setting up your hosting, email, payments and app store accounts in your name and on your own billing, and 12 months of updates, fixes and support from your go-live date.${solo ? '' : ' Our first three studios get 30% off setup, in return for a short case study.'} Setup also includes:</p>
 <ul>
-<li>One import of members, memberships and credits from a standard export of your current system.</li>
+<li>${solo ? 'One import of your clients and the sessions or treatments they have left, from a standard export or a spreadsheet.' : 'One import of members, memberships and credits from a standard export of your current system.'}</li>
 <li>One round of changes to your brand, wording and layout after you see the demo.</li>
-<li>One training session for your team, online or at your studio.</li>
+<li>${solo ? 'One training session, online or in person.' : 'One training session for your team, online or at your studio.'}</li>
 <li>A handover document for your system: what runs where, how to redeploy it and how to update the apps, so another developer could take it over. We keep it up to date while you have the care plan.</li>
 </ul>
 <p>Anything beyond this, such as a second import, data that needs cleaning by hand or further design rounds, is charged at ${esc(dayRate)} a day. We quote before starting, and you only pay if you agree.</p>
 
 <h3>Paying</h3>
 <ul>
-<li>We invoice the setup fee in two parts: half when you sign and half when you go live. Or, if the order form says so, you pay over 12 or 24 months. Over 12 months: £400 when you sign then £150 a month for the booking system (£2,200 in total). Your own apps add £200 when you sign then £85 a month (£1,220), and the website adds £200 then £65 a month (£980), so all three together are £800 then £300 a month (£4,400 in total). Over 24 months: £300 when you sign then £90 a month for the booking system (£2,460 in total); your own apps add £100 then £50 a month (£1,300), and the website adds £200 then £35 a month (£1,040), so all three together are £600 then £175 a month (£4,800 in total). Monthly payments start on your go-live date and are collected by Direct Debit or card.</li>
-<li>If you choose the care plan, it starts 12 months after your go-live date and is billed monthly by Direct Debit: £${CARE.base} a month, or £${CARE.apps} a month if you have your own apps. A website makes no difference to the price.</li>
+<li>We invoice the setup fee in two parts: half when you sign and half when you go live. Or, if the order form says so, you pay over 12 or 24 months. ${solo ? `${spread(12)} ${spread(24)}` : 'Over 12 months: £400 when you sign then £150 a month for the booking system (£2,200 in total). Your own apps add £200 when you sign then £85 a month (£1,220), and the website adds £200 then £65 a month (£980), so all three together are £800 then £300 a month (£4,400 in total). Over 24 months: £300 when you sign then £90 a month for the booking system (£2,460 in total); your own apps add £100 then £50 a month (£1,300), and the website adds £200 then £35 a month (£1,040), so all three together are £600 then £175 a month (£4,800 in total).'} Monthly payments start on your go-live date and are collected by Direct Debit or card.${extras.length ? ' Quoted extras in the order form are paid once: with the setup fee when paying once, or in full with the first payment when paying monthly.' : ''}</li>
+<li>If you choose the care plan, it starts 12 months after your go-live date and is billed monthly by Direct Debit: £${CA.base} a month, or £${CA.apps} a month if you have your own app${solo ? '' : 's'}.${solo ? '' : ' A website makes no difference to the price.'}</li>
 <li>Invoices are due within 14 days.</li>
 </ul>
 
@@ -79,13 +94,13 @@ export function agreementHtml(client, env, party = client.party || {}) {
 <p>Bigger changes, such as new features, design changes, extra integrations or work on your own accounts beyond the above, get a fixed quote before we start, and you only pay if you agree. If we ever can't look after it, you get the source code so any developer can (see The software).</p>
 
 <h3>Your accounts and running costs</h3>
-<p>We set up your system on accounts in your name and on your own billing: Cloudflare (hosting), Resend or, for large studios, Amazon SES (email), Stripe (payments) and, for store apps, Apple and Google developer accounts. You pay these companies directly, not us, and there is no monthly fee to us. These running costs are usually about £30 a month, about £1 a day, plus Stripe's card fees, all paid to those companies. With store apps, Apple also charges about £79 a year and Google $25 once. This covers studios with up to about 2,000 active clients. Hosting rarely costs more as you grow; email does, because every booking sends confirmations and reminders. Above 2,000 active clients, we move your email from Resend to Amazon SES, a bulk email service in your name, which adds about 60p a month per extra 100 active clients (about £36 a month at 3,000, about £48 at 5,000). We will tell you before costs change. You give us access to these accounts so we can set up and look after the service, and you can remove that access at any time.</p>
+${solo ? `<p>We set up your system on accounts in your name and on your own billing: Cloudflare (hosting), Resend (email), Stripe (payments) and, for store apps, Apple and Google developer accounts. You pay these companies directly, not us, and there is no monthly fee to us. What they cost depends on how many clients you have and how many bookings and emails go through: for one person working on their own, hosting and email are often within their free plans, and some setups need a paid plan of about £5 to £20 a month. Your web address costs about £1 a month, and Stripe charges its card fees. With store apps, Apple also charges about £79 a year and Google $25 once. We will tell you what to expect before you sign, and before costs change. You give us access to these accounts so we can set up and look after the service, and you can remove that access at any time.</p>` : `<p>We set up your system on accounts in your name and on your own billing: Cloudflare (hosting), Resend or, for large studios, Amazon SES (email), Stripe (payments) and, for store apps, Apple and Google developer accounts. You pay these companies directly, not us, and there is no monthly fee to us. These running costs are usually about £30 a month, about £1 a day, plus Stripe's card fees, all paid to those companies. With store apps, Apple also charges about £79 a year and Google $25 once. This covers studios with up to about 2,000 active clients. Hosting rarely costs more as you grow; email does, because every booking sends confirmations and reminders. Above 2,000 active clients, we move your email from Resend to Amazon SES, a bulk email service in your name, which adds about 60p a month per extra 100 active clients (about £36 a month at 3,000, about £48 at 5,000). We will tell you before costs change. You give us access to these accounts so we can set up and look after the service, and you can remove that access at any time.</p>`}
 
 <h3>Your data</h3>
 <p>You own your data, your brand and your content. Member data is handled under the data processing agreement in section 2. You confirm you own, or have permission to use, the logos, photos, fonts, words and other material you send us for your system, and that people shown in your photos are happy to appear. If someone complains that material in your app or site uses their work without permission, you deal with the complaint and we help you take the material down promptly; the app includes a page for reporting copyright problems. You can export your data at any time. A small "Powered by taal" line appears at the foot of your About page and public web page; you can turn it off at any time in Settings.</p>
 
 <h3>The software</h3>
-<p>We own the taal software. Once the setup fee is paid in full, you have a permanent licence to use it for your own studio (while you are paying over 12 or 24 months, you are licensed to use it as long as payments are up to date), at the locations in the order form. You may not sell, share or copy it for anyone else, and each extra location needs its own licence (currently £900). The software runs in your own accounts. If a setup payment or monthly instalment is more than 30 days overdue, we may give 30 days' notice, shown in the system, after which it switches to read-only until the payment is made: bookings and payments stop, but you can still sign in and export all your data. Your data, brand and content stay yours. If we ever stop offering updates, we will give you at least 90 days' notice, and you can keep using the version you have.</p>
+<p>We own the taal software. Once the setup fee is paid in full, you have a permanent licence to use it for your own ${solo ? 'business' : 'studio'} (while you are paying over 12 or 24 months, you are licensed to use it as long as payments are up to date), at the locations in the order form. You may not sell, share or copy it for anyone else, and each extra location needs its own licence (currently £900). The software runs in your own accounts. If a setup payment or monthly instalment is more than 30 days overdue, we may give 30 days' notice, shown in the system, after which it switches to read-only until the payment is made: bookings and payments stop, but you can still sign in and export all your data. Your data, brand and content stay yours. If we ever stop offering updates, we will give you at least 90 days' notice, and you can keep using the version you have.</p>
 <p><b>If we can't look after it.</b> We keep an up-to-date copy of your system's source code. If we stop trading, become insolvent or are unable to provide updates and support for 90 days in a row, we will give you the full source code of your system within 14 days of your request, at no charge. You may then have any developer you choose maintain and change it, for your own studio only; the limits above on selling, sharing and extra locations still apply. Nothing in the system checks in with us in a way that could switch it off if we close.</p>
 
 <h3>Ending the agreement</h3>
