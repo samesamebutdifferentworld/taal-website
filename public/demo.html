@@ -348,6 +348,7 @@ input[type=file]::file-selector-button:hover { background:var(--hair); }
 }
 </style>
 <link rel="stylesheet" href="/app-mock.css">
+<link rel="stylesheet" href="/app-styles.css">
 <link rel="stylesheet" href="/rhythm.css">
 <!--seo-->
 <link rel="canonical" href="https://taal.solutions/demo">
@@ -601,6 +602,10 @@ input[type=file]::file-selector-button:hover { background:var(--hair); }
   const fit = (tag) => tag === 'a' || (tag === 'g' ? $('gift').checked : state.books === 'both' || (tag === 'c') === (state.books === 'classes'));
 
   const app = $('app'), form = $('build'), msg = $('msg');
+  // Each kind's look in the app, and the lettering that suits it until they choose their own.
+  const STYLE = { fitness: 'strong', wellness: 'flow', yoga: 'still', dance: 'stage', martial: 'ring', climbing: 'crux', trainer: 'strong', therapist: 'flow' };
+  const LETTERING = { fitness: 'bold', martial: 'bold', trainer: 'bold', climbing: 'modern', dance: 'modern', wellness: 'elegant', yoga: 'elegant', therapist: 'elegant' };
+  let fontChosen = false;
   const state = { kind: 'fitness', books: 'both', colour: '#155E5A', accent: '#D8BF8C', logoUrl: '' };
   const h = new Date().getHours();
 
@@ -645,10 +650,13 @@ input[type=file]::file-selector-button:hover { background:var(--hair); }
         : `<div class="app-line"><span><b>${esc(label)}</b><small>See what's on</small></span>${AR}</div>`).join('');
       const when = $('opOpen').value + ' to ' + $('opClose').value;
       app.classList.toggle('solo', !!k.solo);
+      app.dataset.style = STYLE[state.kind] || 'flow';
       $('appCard').innerHTML = (k.solo ? `<h4>${esc(k.card[0])} <span>${esc(k.card[1])}</span></h4>` : op ? `<h4>Off-peak membership <span>${esc(when)}</span></h4>` : '<h4>Included in your membership <span>Renews 3 Dec</span></h4>') +
         k.rows.filter(r => fit(r[4])).slice(0, 3).map(([label, w, val, ok]) => `<div class="app-row"><span>${esc(label)}</span><i style="--w:${w}%"></i><b${ok ? ' class="ok"' : ''}>${esc(val)}</b></div>`).join('');
       app.classList.remove('swap');
     };
+    // Until they pick lettering themselves, it follows the kind of studio.
+    if (!fontChosen && LETTERING[state.kind]) { const r = form.querySelector(`input[name=font][value=${LETTERING[state.kind]}]`); if (r && !r.checked) { r.checked = true; app.dataset.font = r.value; } }
     if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) { app.classList.add('swap'); setTimeout(paint, 180); } else paint();
   }
 
@@ -690,7 +698,7 @@ input[type=file]::file-selector-button:hover { background:var(--hair); }
   }
   const setMain = swatches('mainSw', 'ownMain', 'colour');
   swatches('accSw', 'ownAcc', 'accent');
-  form.addEventListener('change', e => { if (e.target.name === 'font') app.dataset.font = e.target.value; });
+  form.addEventListener('change', e => { if (e.target.name === 'font') { app.dataset.font = e.target.value; if (e.isTrusted) fontChosen = true; } });
   form.studio.addEventListener('input', paintName);
   $('logo').addEventListener('change', () => {
     const f = $('logo').files[0], prev = $('logoPrev');

@@ -1,0 +1,31 @@
+/* The sample app in each kind of studio's style, as the real app draws it (theme.style):
+   corners, the shape of the beats, a motif in the solid block and the hero picture. flow is the default. */
+.app .app-path { position:relative; isolation:isolate; overflow:hidden; }
+.app .app-path::before { content:''; position:absolute; inset:0; z-index:-1; background:var(--motif) right 48px center / auto 84% no-repeat; opacity:.18; pointer-events:none; }
+.app { --motif:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M10 30c20-12 40-12 60 0s40 12 60 0 M10 50c20-12 40-12 60 0s40 12 60 0 M10 70c20-12 40-12 60 0s40 12 60 0'/%3E%3C/svg%3E"); }
+.app[data-style=still] { --motif:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='110' cy='50' r='16'/%3E%3Ccircle cx='110' cy='50' r='30'/%3E%3Ccircle cx='110' cy='50' r='44'/%3E%3C/svg%3E"); }
+.app[data-style=still] .app-photo::before { background-image:url('/img/app/hero-still.svg'); }
+.app[data-style=strong] { --motif:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M60 100L120 0M80 100L140 0M100 100L160 0M120 100L180 0M140 100L200 0'/%3E%3C/svg%3E"); }
+.app[data-style=strong] .app-photo::before { background-image:url('/img/app/hero-strong.svg'); }
+.app[data-style=ring] { --motif:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M30 34H160M30 52H160M30 70H160' stroke-width='3'/%3E%3Cpath d='M30 20V84' stroke-width='5'/%3E%3C/svg%3E"); }
+.app[data-style=ring] .app-photo::before { background-image:url('/img/app/hero-ring.svg'); }
+.app[data-style=crux] { --motif:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='70' cy='76' r='6' fill='white' stroke='none'/%3E%3Ccircle cx='98' cy='54' r='5' fill='white' stroke='none'/%3E%3Ccircle cx='122' cy='34' r='6' fill='white' stroke='none'/%3E%3Ccircle cx='146' cy='16' r='5' fill='white' stroke='none'/%3E%3Cpath d='M70 76L98 54 122 34 146 16' stroke-dasharray='1 7'/%3E%3C/svg%3E"); }
+.app[data-style=crux] .app-photo::before { background-image:url('/img/app/hero-crux.svg'); }
+.app[data-style=stage] { --motif:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M50 96a60 60 0 0 1 120 0M70 96a40 40 0 0 1 80 0M90 96a20 20 0 0 1 40 0'/%3E%3C/svg%3E"); }
+.app[data-style=stage] .app-photo::before { background-image:url('/img/app/hero-stage.svg'); }
+.app[data-style=still] .app-photo { border-radius:30px; }
+.app[data-style=still] .app-path { border-radius:24px; }
+.app[data-style=strong] .app-photo { border-radius:22px; }
+.app[data-style=strong] .app-path { border-radius:14px; }
+.app[data-style=ring] .app-photo { border-radius:12px; }
+.app[data-style=ring] .app-path { border-radius:6px; }
+.app[data-style=crux] .app-photo { border-radius:18px; }
+.app[data-style=crux] .app-path { border-radius:12px; }
+.app[data-style=stage] .app-photo { border-radius:40px; }
+.app[data-style=stage] .app-path { border-radius:30px; }
+/* beats: plates for strength, rounds for the ring, holds for climbing */
+.app[data-style=strong] .app-week i { width:7px; height:12px; border-radius:2px; }
+.app[data-style=ring] .app-week i { border-radius:2px; }
+.app[data-style=crux] .app-week i { width:9px; height:9px; border-radius:2px; transform:rotate(45deg); }
+.app[data-style=still] .app-week i.ring { box-shadow:inset 0 0 0 1.5px var(--brand); }
+.app[data-style=stage] .app-week i.done { box-shadow:0 0 0 2.5px color-mix(in srgb, var(--brand) 22%, transparent); }

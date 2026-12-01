@@ -1118,6 +1118,7 @@ a.step-card:hover .step-go::after { transform:translateX(4px); }
   @keyframes miniIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
 }
 </style>
+<link rel="stylesheet" href="/app-styles.css">
 <link rel="stylesheet" href="/rhythm.css">
 <!--seo-->
 <link rel="canonical" href="https://taal.solutions/">
@@ -1163,7 +1164,7 @@ a.step-card:hover .step-go::after { transform:translateX(4px); }
   <div class="try">
     <p class="tap-hint" id="tapHint"><i></i><span>Tap the phone to try a basic version.</span></p>
     <div class="phone" aria-label="A sample members' app in the brand you choose. Tap around to try it.">
-      <div class="app at-home" id="app">
+      <div class="app at-home" id="app" data-style="strong">
         <div class="app-top">
           <button type="button" class="app-id" data-go="home"><img class="app-logo" id="appLogo" src="img/app/taal-mark.svg" alt=""><span class="app-mono" id="appMono" aria-hidden="true" hidden></span><span class="app-words"><span class="app-name" id="appName">taal</span><span class="app-sub" id="appSub">Fitness</span></span></button>
           <button type="button" class="app-chat" data-go="chat" aria-label="Messages"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg><i class="dot" id="chatDot"></i></button>
@@ -1928,6 +1929,8 @@ const CONTACT_EMAIL = 'hello@taal.solutions';
     btns.forEach(b => { const on = b.dataset.k === kind; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
     const paint = () => {
       $('appSub').textContent = k.sub;
+      // Each kind of studio in its own look: corners, beats, motif and picture (theme.style in the app).
+      app.dataset.style = ({ fitness: 'strong', wellness: 'flow', yoga: 'still', dance: 'stage', martial: 'ring', climbing: 'crux' })[kind] || 'strong';
       reset(T[kind] ? kind : 'fitness');
       app.classList.remove('swap');
     };

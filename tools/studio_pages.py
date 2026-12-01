@@ -105,13 +105,18 @@ def head(title, desc):
 <link rel="preload" href="fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="page.css">
 <link rel="stylesheet" href="/app-mock.css">
+<link rel="stylesheet" href="/app-styles.css">
 <link rel="stylesheet" href="/rhythm.css">
 </head>
 <body>
 '''
 
 
-def phone(k, brand, colour):
+# Each kind of studio's look in the app (theme.style in the booking app).
+STYLE = {'fitness': 'strong', 'wellness': 'flow', 'yoga': 'still', 'pilates': 'still', 'dance': 'stage', 'martial': 'ring', 'climbing': 'crux', 'trainer': 'strong', 'therapist': 'flow'}
+
+
+def phone(k, brand, colour, style='flow'):
     AR = '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
     def book_word(l):
         w = l.lower()
@@ -124,7 +129,7 @@ def phone(k, brand, colour):
     rows = ''.join(f'<div class="app-row"><span>{e(n)}</span><i style="--w:{w}%"></i><b>{e(v)}</b></div>' for n, w, v, *_ in k['rows'])
     nw, nn, nwith = k['next']
     return f'''<div class="phone" aria-label="Sample {e(k['sub'].lower())} studio app, home screen">
-      <div class="app rhythm-mock" style="--brand:{colour}">
+      <div class="app rhythm-mock" data-style="{style}" style="--brand:{colour}">
         <div class="app-top">
           <div class="app-id"><span class="app-mono" aria-hidden="true">{brand[0]}</span><span class="app-words"><span class="app-name">{brand}</span><span class="app-sub">{e(k['sub'])}</span></span></div>
           <span class="app-chat" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg></span>
@@ -186,7 +191,7 @@ def studio_page(file, key, label, studio, team, brand, plural=None):
     <div class="go"><a class="btn btn-seal" href="demo.html?type={key}">Try your free demo</a><span>Ready in about a minute, with just your email</span></div>
   </div>
   <div class="art phone-wrap">
-    {phone(k, *brand)}
+    {phone(k, *brand, STYLE.get(key, 'flow'))}
   </div>
 </div></header>
 
@@ -292,7 +297,7 @@ BRAND_PACK = [('Brand identity', 'Your logo, colours, lettering and a short guid
 
 def solo_phone(k):
     """The sample app for one person: no Entry tab, their name at the top."""
-    out = phone({'sub': k['sub'], 'next': k['next'], 'tiles': k['tiles'], 'card': k['card'], 'rows': k['rows']}, *k['brand'])
+    out = phone({'sub': k['sub'], 'next': k['next'], 'tiles': k['tiles'], 'card': k['card'], 'rows': k['rows']}, *k['brand'], STYLE[k['short']])
     out = re.sub(r'<span class="qr">.*?Sign in</span>\s*', '', out, flags=re.S)
     return out.replace('class="app-nav"', 'class="app-nav four"').replace(f'Sample {e(k["sub"].lower())} studio app', f'Sample app for {e(k["who"])}')
 
