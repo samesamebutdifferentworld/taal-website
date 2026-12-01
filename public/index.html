@@ -1011,7 +1011,84 @@ footer { padding:64px 0 72px; font-size:14px; color:var(--mute); border-top:1px 
   .demo-cta .btn { justify-self:stretch; }
   .demo-cta .haven-link { justify-self:center; text-align:center; }
 }
+
+/* ---------- Rhythm: the app's design, carried onto the page ---------- */
+/* the three promises: a swipe row on phones, with beats to show where you are */
+.r-dots { display:none; }
+@media (max-width: 720px) {
+  .promises { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; margin:56px -20px 0; padding:4px 20px 6px; scroll-padding-inline:20px; }
+  .promises::-webkit-scrollbar { display:none; }
+  .promises > div { flex:0 0 82%; scroll-snap-align:start; padding:24px 22px 26px; border-radius:var(--r-lg); background:rgb(242 243 238 / .07); box-shadow:inset 0 0 0 1px rgb(169 194 178 / .22); display:grid; align-content:start; gap:10px; }
+  .promises > div::after { display:none; }
+  .promises > div::before { left:22px; top:-1px; }
+  .promises .key { margin:6px 0 4px; font-size:clamp(38px, 11vw, 48px); }
+  .r-dots { display:flex; gap:4px; margin-top:16px; }
+  .r-dots button { all:unset; cursor:pointer; width:28px; height:28px; display:grid; place-items:center; }
+  .r-dots button::before { content:''; width:9px; height:9px; border-radius:50%; box-shadow:inset 0 0 0 1.6px #A9C2B2; transition:background .25s, box-shadow .25s; }
+  .r-dots button.on::before { background:#E59A8C; box-shadow:none; }
+  .r-dots button:focus-visible { outline:2px solid #F2F3EE; outline-offset:-2px; border-radius:50%; }
+  .rhythm { padding-bottom:72px !important; }
+}
+
+/* prices: the options read as lines, as in the app, not boxes */
+.opts { gap:0; }
+.opt { background:transparent; border-radius:0; padding:16px 2px 16px 22px; box-shadow:none !important; border-bottom:1px solid var(--rule); }
+.opts .seg + .opt { border-top:1.5px solid var(--ink); margin-top:14px; }
+.opt::before { content:''; position:absolute; left:0; top:50%; width:10px; height:10px; margin-top:-5px; border-radius:50%; box-shadow:inset 0 0 0 1.6px var(--green); transition:background .25s, box-shadow .25s; }
+.opt:has(input:checked)::before { background:var(--green); box-shadow:none; }
+.opt.fixed:has(input:checked)::before { background:var(--seal); }
+.opt.run { outline:0; border-bottom:1px dashed var(--hair); padding-right:58px; }
+.opt.run::before { box-shadow:inset 0 0 0 1.6px var(--mute); background:transparent; }
+.opt:has(input:focus-visible) { outline-offset:0; border-radius:8px; }
+.opt-foot { margin-top:12px; }
+.seg { background:var(--stone); }
+
+/* how it works: the first step is the way in, the next two follow on the line */
+.steps { gap:0 28px; grid-auto-rows:auto; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr); }
+.step-card { background:transparent; border-radius:0; padding:30px 0 0; gap:10px; }
+.step-card::before { content:''; position:absolute; left:0; right:-28px; top:0; height:1.5px; background:var(--ink); opacity:.85; }
+.steps li:last-child .step-card::before { right:0; }
+.step-card::after { content:''; position:absolute; left:0; top:-6px; width:13px; height:13px; border-radius:50%; background:var(--paper); box-shadow:inset 0 0 0 1.8px var(--ink); }
+.step-card .beat-mark { display:none; }
+a.step-card { background:var(--seal); color:#FBF3EF; padding:30px 28px 26px; border-radius:var(--r-lg); }
+a.step-card::before { left:28px; right:-28px; top:auto; bottom:auto; display:none; }
+a.step-card::after { display:none; }
+a.step-card:hover { background:#8E2E23; color:#FBF3EF; }
+a.step-card .step-text { color:#F7DCD5; }
+.step-go { display:inline-flex; align-items:center; gap:10px; text-decoration:none; }
+.step-go::after { content:''; width:34px; height:34px; border-radius:50%; background:#FBF3EF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A8382B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/16px no-repeat; transition:transform .3s var(--curve); }
+a.step-card:hover .step-go::after { transform:translateX(4px); }
+.steps li:nth-child(2) .step-card { margin-left:0; }
+@media (min-width: 761px) { .steps li:not(:first-child) .step-card { margin-top:30px; } }
+@media (max-width: 760px) {
+  .steps { grid-template-columns:minmax(0,1fr); gap:0; }
+  .steps li:not(:first-child) .step-card { padding:22px 0 18px 30px; }
+  .steps li:not(:first-child) .step-card::before { left:6px; right:auto; top:0; bottom:0; width:1.5px; height:auto; }
+  .steps li:not(:first-child) .step-card::after { top:26px; left:0; }
+  .steps li:nth-child(2) .step-card { margin-top:18px; }
+  .steps .when { font-size:40px; }
+}
+
+/* the quote: framed in the photo, words on it, as on the app's home screen */
+.founder { padding:0; margin:0 clamp(10px, 1.6vw, 24px); border-radius:var(--r-xl); }
+.founder-bg, .founder-bg { background:linear-gradient(180deg, rgb(10 40 37 / .18) 0%, rgb(10 40 37 / .42) 34%, rgb(10 40 37 / .86) 62%, rgb(10 40 37 / .94) 100%), image-set(url('img/yue-float.webp') type('image/webp'), url('img/yue-float.jpg') type('image/jpeg')) center 35%/cover no-repeat; }
+.founder .wrap { padding-top:clamp(260px, 30vw, 380px); padding-bottom:64px; }
+.founder blockquote, .founder figcaption, .founder figcaption .mute { color:#F2F3EE; }
+.founder figcaption .mute { color:#C9D6D0; }
+.founder blockquote::before { background:#E59A8C !important; height:2px; width:44px; }
+.founder .photo-note { filter:brightness(0) invert(1); opacity:.85; }
+.aim { border-top-color:rgb(242 243 238 / .25); }
+.aim::before { background:rgb(242 243 238 / .3) !important; }
+.aim h2 { color:#F2F3EE; }
+.aim p { color:#D3E3DA; }
+@media (max-width: 960px) {
+  .founder-bg { background:linear-gradient(180deg, rgb(10 40 37 / .1) 0%, rgb(10 40 37 / .5) 26%, rgb(10 40 37 / .9) 46%, rgb(10 40 37 / .95) 100%), image-set(url('img/yue-float-sm.webp') type('image/webp'), url('img/yue-float-sm.jpg') type('image/jpeg')) 30% 0%/auto 46% no-repeat, #0D2A27; }
+  .founder .wrap { padding-top:210px; padding-bottom:40px; }
+  .founder blockquote { font-size:clamp(25px, 7vw, 32px); }
+}
+@media (max-width: 960px) { .founder { border-radius:var(--r-lg); } }
 </style>
+<link rel="stylesheet" href="/rhythm.css">
 <!--seo-->
 <link rel="canonical" href="https://taal.solutions/">
 <meta property="og:url" content="https://taal.solutions/">
@@ -1039,17 +1116,17 @@ footer { padding:64px 0 72px; font-size:14px; color:var(--mute); border-top:1px 
 </div></nav>
 
 <div class="cycle away" role="navigation" aria-label="Page sections, set out as one cycle of teentaal">
-  <button type="button" class="b-sam" data-go="0" aria-label="Sam: your own app"><i></i><b>X<span>sam, your app</span></b></button>
-  <button type="button" class="b-clap" data-go="1" aria-label="Clap: inside the app"><i></i><b>2<span>clap, inside</span></b></button>
-  <button type="button" class="b-wave" data-go="2" aria-label="Wave: one place for it all"><i></i><b>0<span>wave, all in one</span></b></button>
-  <button type="button" class="b-clap" data-go="3" aria-label="Clap: price and how it works"><i></i><b>3<span>clap, one price</span></b></button>
+  <button type="button" class="b-sam" data-go="0" aria-label="X sam, your app: your own app"><i></i><b>X<span>sam, your app</span></b></button>
+  <button type="button" class="b-clap" data-go="1" aria-label="2 clap, inside the app"><i></i><b>2<span>clap, inside</span></b></button>
+  <button type="button" class="b-wave" data-go="2" aria-label="0 wave, all in one: one place for it all"><i></i><b>0<span>wave, all in one</span></b></button>
+  <button type="button" class="b-clap" data-go="3" aria-label="3 clap, one price: price and how it works"><i></i><b>3<span>clap, one price</span></b></button>
 </div>
 
 <header class="hero" id="top" data-beat="0"><div class="wrap">
   <div>
     <h1><span>Your own<br class="m-br"> booking app.</span><span>In your brand.</span><span class="h1-tag">That you own.</span></h1>
     <p class="lede">Bookings, memberships, payments and the back office for independent gyms, studios and clubs, under your own name. We build it, move your members across and train your&nbsp;team.</p>
-    <div class="hero-top"><a class="btn btn-seal to-demo" href="/demo">Try your free demo</a><p>Pay once from £1,900, or spread it over 12 or 24&nbsp;months. <a class="to-price" href="#pricing">See&nbsp;pricing</a></p></div>
+    <div class="hero-top" data-float-start><a class="btn btn-seal to-demo" href="/demo">Try your free demo</a><p>Pay once from £1,900, or spread it over 12 or 24&nbsp;months. <a class="to-price" href="#pricing">See&nbsp;pricing</a></p></div>
     <p class="swap">Replaces the likes of Mindbody, Glofox and&nbsp;TeamUp.</p>
   </div>
 
@@ -1094,7 +1171,7 @@ footer { padding:64px 0 72px; font-size:14px; color:var(--mute); border-top:1px 
       </div>
     </div>
 
-    <div class="switch">
+    <div class="switch" data-float-stop>
       <div class="kinds" role="radiogroup" aria-label="Your kind of studio">
         <button type="button" role="radio" aria-checked="true" data-k="fitness">Fitness</button>
         <button type="button" role="radio" aria-checked="false" data-k="wellness" tabindex="-1">Wellness</button>
@@ -1123,7 +1200,7 @@ footer { padding:64px 0 72px; font-size:14px; color:var(--mute); border-top:1px 
 <section class="rhythm" data-beat="0"><div class="wrap">
   <div class="tala-note"><svg class="tala-loop" width="132" height="132" viewBox="0 0 24 24" aria-hidden="true"><rect class="ts" x="2.5" y="4" width="3" height="16" rx="1.5" fill="#E59A8C"/><rect class="t2" x="8.5" y="7" width="3" height="10" rx="1.5" fill="#A9C2B2"/><circle class="tk" cx="15.5" cy="12" r="2.1" fill="none" stroke="#A9C2B2" stroke-width="1.6"/><rect class="t3" x="19.5" y="7" width="3" height="10" rx="1.5" fill="#A9C2B2"/></svg><p><b>Teentaal:</b> clap, clap, wave, clap. The red beat is sam, where every cycle comes back&nbsp;to.</p></div>
   <h2>taal means rhythm. <span>Keep your studio in sync.</span></h2>
-  <div class="promises">
+  <div class="promises" data-swipe="promBeats" tabindex="0" role="region" aria-label="Three promises">
     <div><h3>Your brand</h3><p class="key"><span>Your app.</span></p>
       <p class="sub">Your name and colours on their phones, built around how you run things. When your studio changes, it changes with you, with no waiting on a supplier's roadmap.</p>
     </div>
@@ -1134,6 +1211,7 @@ footer { padding:64px 0 72px; font-size:14px; color:var(--mute); border-top:1px 
       <p class="sub">Once setup is paid, it's yours for good. Pay at the start or spread it over 12 or 24 months. Hosting and email are paid straight to those companies, and the care plan after year one is optional.</p>
     </div>
   </div>
+  <div class="r-dots" id="promBeats" aria-label="Choose a promise"><button type="button" aria-label="Your brand"></button><button type="button" aria-label="Your data"></button><button type="button" aria-label="No subscription"></button></div>
   <div class="ping solo" aria-hidden="true"><span class="ic">H</span><div><b>Haven</b><span>A space opened in Reformer at 18:30. Tap to book.</span></div><i>now</i></div>
 </div>
 </section>
@@ -1241,7 +1319,7 @@ footer { padding:64px 0 72px; font-size:14px; color:var(--mute); border-top:1px 
         <span><b id="tY1">£3,780</b><span id="tY1Label">year one, all in: £3,420 to us and £360 for hosting and email. Updates and support included.</span></span>
         <span><b id="tLater">£360</b><span id="tLaterLabel">each year after, all in: hosting and email only, nothing to us</span></span>
       </div>
-      <div class="t-go"><button type="button" class="btn btn-seal" id="callOpen" aria-haspopup="dialog">Arrange a call</button><a class="t-demo to-demo" href="/demo">Or build your demo first</a></div>
+      <div class="t-go" data-float-stop><button type="button" class="btn btn-seal" id="callOpen" aria-haspopup="dialog">Arrange a call</button><a class="t-demo to-demo" href="/demo">Or build your demo first</a></div>
     </div>
   </div>
   <p class="allin">Updates and support for year one are included in setup. The care plan is optional from year two. Prices include VAT.</p>
@@ -1269,7 +1347,7 @@ footer { padding:64px 0 72px; font-size:14px; color:var(--mute); border-top:1px 
   </details>
 </div></section>
 
-<section class="founder" data-beat="3"><div class="founder-bg" aria-hidden="true"></div><div class="wrap">
+<section class="founder r-frame" data-beat="3"><div class="founder-bg" aria-hidden="true"></div><div class="wrap">
   <figure style="margin:0">
     <blockquote>“I ran a wellness studio in London for seven years. The software was built for chains, cost more every year and put its name in front of mine. taal is the one I wanted.”</blockquote>
     <figcaption><span class="avatar"><img src="img/tim.jpg" alt="Tim Allan" width="112" height="112" onerror="this.remove()"><span aria-hidden="true">TA</span></span><span><b>Tim Allan</b><span class="mute">Founder, taal</span></span><img class="photo-note" src="img/yue-float.png" alt="yue float" width="44" height="56"></figcaption>
@@ -1307,6 +1385,8 @@ footer { padding:64px 0 72px; font-size:14px; color:var(--mute); border-top:1px 
     <a class="haven-link" href="https://app.taal.solutions/?s=haven" target="_blank" rel="noopener">Or look around Haven, our sample studio</a>
   </div>
 </div></section>
+
+<a class="float-go to-demo" href="/demo"><span class="fg-t"><b>Your own app</b><small>Free demo, ready in a minute</small></span><span class="fg-b">Build your demo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
 
 <footer><div class="wrap foot">
   <div class="foot-brand"><a class="logo" href="#top" aria-label="taal, back to top"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect class="ts" x="2.5" y="4" width="3" height="16" rx="1.5" fill="#A8382B"/><rect class="t2" x="8.5" y="7" width="3" height="10" rx="1.5" fill="#0F5C57"/><circle class="tk" cx="15.5" cy="12" r="2.1" fill="none" stroke="#13201E" stroke-width="1.6"/><rect class="t3" x="19.5" y="7" width="3" height="10" rx="1.5" fill="#0F5C57"/></svg>taal</a><p>Studio software made in London for independent gyms, studios and clubs.</p></div>
@@ -2111,5 +2191,6 @@ const CONTACT_EMAIL = 'hello@taal.solutions';
   box.addEventListener('click', e => { if (e.target === box) close(); });
 })();
 </script>
+<script src="/js/rhythm.js" defer></script>
 </body>
 </html>

@@ -103,7 +103,32 @@
   .money-row { grid-template-columns:1fr; }
   .totals b { font-size:24px; }
 }
+
+/* Rhythm: fees fold away, the money sits two to a row, and on phones the answer travels with you */
+.pay { padding-top:0; }
+.pay > summary { padding:16px 0; --tg:22px; display:flex; align-items:center; gap:16px; cursor:pointer; list-style:none; }
+.pay > summary::-webkit-details-marker { display:none; }
+.pay > summary span { display:grid; }
+.pay > summary b { font-weight:600; font-size:16px; }
+.pay > summary small { color:var(--mute); font-size:13.5px; }
+.pay[open] > summary { padding-bottom:10px; }
+.pay > p { margin:0 0 12px !important; }
+.pay[open] { padding-bottom:20px; }
+.money { border:0; background:var(--stone); border-radius:14px; box-shadow:inset 0 0 0 1.5px transparent; transition:box-shadow .2s; }
+.money:focus-within { box-shadow:inset 0 0 0 1.5px var(--green); }
+.chips button[aria-pressed="true"] { position:relative; padding-left:28px; }
+.chips button[aria-pressed="true"]::before { content:''; position:absolute; left:12px; top:50%; width:8px; height:8px; margin-top:-4px; border-radius:50%; background:#E59A8C; }
+.float-go.live .fg-t b { font-size:19px; }
+.ctl > .pay + .toggles { margin-top:-26px; }
+.ctl > .pay { border-bottom:0; }
+@media (max-width: 720px) {
+  .money-row { grid-template-columns:1fr 1fr; gap:14px 12px; }
+  #calc { padding-top:36px; }
+  .cmp { margin-top:0; }
+  .src { min-height:0; }
+}
 </style>
+<link rel="stylesheet" href="/rhythm.css">
 <!--seo-->
 <link rel="canonical" href="https://taal.solutions/compare">
 <meta property="og:url" content="https://taal.solutions/compare">
@@ -135,7 +160,7 @@
   <div class="cmp">
     <div class="ctl">
       <div>
-        <h3 id="useLbl">What do you use now?</h3>
+        <h3 id="useLbl" data-float-start>What do you use now?</h3>
         <div class="chips" role="group" aria-labelledby="useLbl" id="chips">
           <button type="button" data-p="teamup1" aria-pressed="true">TeamUp</button>
           <button type="button" data-p="teamup2" aria-pressed="false">TeamUp, 101 to 200</button>
@@ -154,9 +179,9 @@
         <label>Other tools taal replaces<span class="money"><span>£</span><input type="number" id="otherFee" inputmode="decimal" min="0" step="1" value="0"></span><small>A marketing or email system, a rota app, staff messaging</small></label>
         <label id="siteLbl">Website builder and hosting<span class="money"><span>£</span><input type="number" id="siteFee" inputmode="decimal" min="0" step="1" value="0"></span><small>Squarespace, Wix or similar, each month</small></label>
       </div>
-      <div class="pay">
-        <h3>Card and Direct Debit fees</h3>
-        <p>Optional. Add what goes through your system in a year and your rate now, from your last payments statement.</p>
+      <details class="pay r-fold">
+        <summary><span><b>Card and Direct Debit fees</b><small>Optional: what you take a year and your rate now</small></span></summary>
+        <p>Add what goes through your system in a year and your rate now, from your last payments statement.</p>
         <div class="money-row">
           <label>Taken each year<span class="money"><span>£</span><input type="number" id="turn" inputmode="decimal" min="0" step="1000" placeholder="e.g. 120000"></span><small>Memberships, classes, packs and treatments paid by card or Direct Debit</small></label>
           <label>Average payment<span class="money"><span>£</span><input type="number" id="avg" inputmode="decimal" min="1" step="1" value="40"></span><small>Roughly: your takings divided by the number of payments</small></label>
@@ -164,7 +189,7 @@
           <label>Plus, per payment<span class="money"><input type="number" id="per" inputmode="decimal" min="0" step="1" value="20"><span class="suf">p</span></span></label>
         </div>
         <p class="note">With taal you pay Stripe's standard UK rate, 1.5% plus 20p a card payment, straight to Stripe: <b>taal takes nothing on top</b>. Memberships on Direct Debit cost less (1%, capped at £4), so this side is the most it would be. Happy with your current payment provider, or want your members' Direct Debits to carry on without a break? Where your provider allows it, we can connect it to taal instead of Stripe.</p>
-      </div>
+      </details>
       <div class="toggles">
         <label class="tg"><span><b>Your own apps</b><small>On both sides: their branded app, or taal's apps</small></span><input type="checkbox" id="apps" checked></label>
         <label class="tg"><span><b>Your studio website</b><small>On both sides: your site now, or taal's at £800 once</small></span><input type="checkbox" id="site"></label>
@@ -174,7 +199,7 @@
       </div>
     </div>
 
-    <div class="res" aria-live="polite">
+    <div class="res" id="res" aria-live="polite" data-float-stop>
       <div class="verdict" id="verdict"></div>
       <p class="why" id="why"></p>
       <div class="totals">
@@ -250,6 +275,7 @@
   </div>
 </section>
 
+<a class="float-go live" href="#res"><span class="fg-t"><b id="liveNum"></b><small id="liveSub"></small></span><span class="fg-b">See it<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a>
 <!--foot--><footer><div class="wrap foot">
   <div class="foot-brand"><a class="logo" href="/" aria-label="taal home"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect class="ts" x="2.5" y="4" width="3" height="16" rx="1.5" fill="#A8382B"/><rect class="t2" x="8.5" y="7" width="3" height="10" rx="1.5" fill="#0F5C57"/><circle class="tk" cx="15.5" cy="12" r="2.1" fill="none" stroke="#13201E" stroke-width="1.6"/><rect class="t3" x="19.5" y="7" width="3" height="10" rx="1.5" fill="#0F5C57"/></svg>taal</a><p>Studio software made in London for independent gyms, studios and clubs.</p></div>
   <div class="foot-col foot-two"><span class="foot-h">For your studio</span><a href="/gyms">Gyms</a><a href="/wellness">Wellness</a><a href="/yoga-pilates">Yoga and Pilates</a><a href="/dance">Dance</a><a href="/martial-arts">Martial arts</a><a href="/climbing">Climbing</a></div>
@@ -259,7 +285,8 @@
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }), { threshold: .35 });
   document.querySelectorAll('.coda, .line-in').forEach(el => io.observe(el));
   if (location.hash) { const d = document.querySelector(location.hash); if (d && d.tagName === 'DETAILS') d.open = true; }
-})();</script><!--/foot-->
+})();</script>
+<script src='/js/rhythm.js' defer></script><!--/foot-->
 
 <script>
 (function () {
@@ -356,9 +383,11 @@
     $('fees').innerHTML = `Card and Direct Debit fees over three years: <b>${gbp(fn)}</b> now, <b>${gbp(ft)}</b> through Stripe with taal${fn > ft ? `, ${gbp(fn - ft)} less` : fn < ft ? `, ${gbp(ft - fn)} more` : ''}. Both are in the totals.`;
     if (d >= 0) {
       v.textContent = gbp(d) + ' less over three years with taal.'; v.className = 'verdict';
+      $('liveNum').textContent = gbp(d) + ' less'; $('liveSub').textContent = 'over three years with taal';
       why.textContent = `taal costs more at the start, because of setup. It's cheaper from month ${c}, and after that you save about ${gbp((nowAt(36) - nowAt(24)) - (taalAt(36) - taalAt(24)))} a year.`;
     } else {
       v.textContent = gbp(-d) + ' more over three years with taal.'; v.className = 'verdict more';
+      $('liveNum').textContent = gbp(-d) + ' more'; $('liveSub').textContent = 'over three years with taal';
       why.textContent = c ? `At this price taal only catches up in month ${c}. If you pay under about ${gbp(perMonth)} a month now, staying is cheaper over three years.`
         : `At this price staying is cheaper. taal saves money once you pay over about ${gbp(perMonth)} a month now.`;
     }

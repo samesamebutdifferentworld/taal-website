@@ -1,0 +1,88 @@
+/* taal Rhythm, carried from the app onto the website.
+   Loaded last on every page. The same pieces the app uses: a floating bar, beats that fill in
+   when something is open or done, lines rather than boxes, framed photos with the words on them,
+   and on phones one clear way on, kept in reach. */
+:root { --r-sm:14px; --r:22px; --r-lg:30px; --r-xl:38px; }
+
+/* ---------- the header floats, like the app's tab bar ---------- */
+nav { top:calc(env(safe-area-inset-top) + 10px); left:12px; right:12px; margin:0 auto; max-width:calc(var(--max) - 24px);
+  padding-top:0; border:1px solid rgb(19 32 30 / .09); border-radius:999px;
+  background:rgb(242 243 238 / .86); -webkit-backdrop-filter:saturate(1.5) blur(16px); backdrop-filter:saturate(1.5) blur(16px);
+  box-shadow:0 14px 34px -22px rgb(19 32 30 / .45); transition:box-shadow .3s, background .3s; }
+nav::before { display:none; }
+nav .wrap { height:56px; padding:0 7px 0 20px; max-width:none; }
+nav .btn { padding:10px 18px; }
+nav.lifted { box-shadow:0 18px 40px -20px rgb(19 32 30 / .5); background:rgb(242 243 238 / .93); }
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) { nav { background:var(--paper); } }
+@media (max-width: 720px) {
+  nav { left:10px; right:10px; }
+  nav .wrap { height:54px; padding:0 6px 0 16px; }
+  nav .btn { padding:9px 16px; font-size:14.5px; transition:opacity .3s, visibility 0s; }
+  /* while the pill below is showing, the header steps back to just the mark */
+  body.float-on nav { right:auto; }
+  body.float-on nav .wrap { padding-right:16px; }
+  body.float-on nav .btn { opacity:0; visibility:hidden; position:absolute; transition:opacity .2s, visibility 0s .2s; }
+}
+
+/* ---------- folds open on a beat: a ring with a plus, filled in when open ---------- */
+:is(.fold, .faq-all, .faq-list details, .incl, .yrs, .calc-box, .r-fold) > summary::after {
+  content:'' !important; flex:none; align-self:center; width:var(--tg, 26px); height:var(--tg, 26px); border-radius:50%;
+  font-size:0 !important; margin-left:auto;
+  background:
+    linear-gradient(var(--seal), var(--seal)) center / calc(var(--tg, 26px) * .4) 1.8px no-repeat,
+    linear-gradient(var(--seal), var(--seal)) center / 1.8px calc(var(--tg, 26px) * .4) no-repeat;
+  box-shadow:inset 0 0 0 1.6px var(--seal);
+  transition:transform .35s var(--curve), background-color .25s, box-shadow .25s; }
+:is(.fold, .faq-all, .faq-list details, .incl, .yrs, .calc-box, .r-fold)[open] > summary::after {
+  background:
+    linear-gradient(#FBF3EF, #FBF3EF) center / calc(var(--tg, 26px) * .4) 1.8px no-repeat,
+    var(--seal);
+  box-shadow:none; transform:none !important; }
+:is(.fold, .faq-all) > summary { --tg:40px; }
+.faq-list details > summary { --tg:24px; }
+:is(.incl, .yrs) > summary { --tg:18px; }
+:is(.incl, .yrs) > summary::after { margin-left:0 !important; }
+@media (hover:hover) {
+  :is(.fold, .faq-all, .faq-list details, .incl, .yrs, .calc-box, .r-fold):not([open]) > summary:hover::after { transform:rotate(90deg) scale(1.08) !important; }
+}
+@media (max-width: 720px) { :is(.fold, .faq-all) > summary { --tg:32px; } }
+
+/* ---------- on phones, one clear way on: a floating pill, like the app's tab bar ---------- */
+.float-go { display:none; }
+@media (max-width: 720px) {
+  .float-go { position:fixed; z-index:20; left:10px; right:10px; bottom:calc(env(safe-area-inset-bottom) + 10px);
+    display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 8px 8px 18px; min-height:60px;
+    border-radius:999px; background:rgb(19 32 30 / .94); color:#F2F3EE; text-decoration:none;
+    -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); box-shadow:0 18px 40px -16px rgb(19 32 30 / .6);
+    transform:translateY(calc(100% + 24px)); visibility:hidden; transition:transform .45s var(--curve), visibility 0s .45s; }
+  .float-go.on { transform:none; visibility:visible; transition:transform .45s var(--curve), visibility 0s; }
+  .float-go:hover, .float-go:focus-visible { color:#F2F3EE; }
+  .float-go .fg-t { display:grid; line-height:1.2; min-width:0; }
+  .float-go .fg-t b { font-family:'Funnel Display', sans-serif; font-weight:650; font-size:16px; letter-spacing:-0.01em; }
+  .float-go .fg-t small { font-size:12.5px; color:#C9D6D0; }
+  .float-go .fg-b { flex:none; display:inline-flex; align-items:center; gap:8px; background:var(--seal); color:#FBF3EF; border-radius:999px; padding:12px 16px 12px 18px; font-weight:600; font-size:15px; }
+  .float-go .fg-b svg { width:16px; height:16px; }
+  .float-go .beats { display:flex; gap:4px; margin-top:4px; }
+  .float-go .beats i { width:6px; height:6px; border-radius:50%; box-shadow:inset 0 0 0 1.2px #C9D6D0; }
+  .float-go .beats i:first-child { background:#E59A8C; box-shadow:none; }
+}
+
+/* ---------- beats: the app's week dots, used as small markers ---------- */
+.r-beats { display:inline-flex; gap:6px; align-items:center; }
+.r-beats i { width:9px; height:9px; border-radius:50%; box-shadow:inset 0 0 0 1.6px currentColor; opacity:.55; }
+.r-beats i.on { background:currentColor; box-shadow:none; opacity:1; }
+.r-beats i.sam { background:var(--seal); box-shadow:none; opacity:1; }
+
+/* ---------- framed photo with the words on it, as on the app's home ---------- */
+.r-frame { position:relative; isolation:isolate; overflow:hidden; border-radius:var(--r-xl); margin:0 clamp(10px, 1.6vw, 24px); color:#F2F3EE; }
+@media (max-width: 720px) { .r-frame { border-radius:var(--r-lg); } }
+
+@media (prefers-reduced-motion: reduce) { .float-go { transition:none !important; } }
+
+/* ---------- guides: the short answer on a red sam line, bullets as beats ---------- */
+body .article .answer { background:transparent; border-radius:0; padding:4px 0 4px 24px; position:relative; font-size:19px; line-height:1.5; }
+body .article .answer::before { content:''; position:absolute; left:0; top:6px; bottom:6px; width:4px; border-radius:2px; background:var(--seal); }
+.article ul:not([class]) { list-style:none; padding-left:22px; }
+.article ul:not([class]) > li { position:relative; }
+.article ul:not([class]) > li::before { content:''; position:absolute; left:-20px; top:.6em; width:8px; height:8px; border-radius:50%; box-shadow:inset 0 0 0 1.6px var(--green); }
+.article ul:not([class]) > li:first-child::before { background:var(--green); box-shadow:none; }

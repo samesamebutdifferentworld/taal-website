@@ -64,12 +64,16 @@ def nav(current=''):
             f'  <ul>{lis}</ul>\n  <a class="btn btn-seal" href="demo.html">Build your demo</a>\n</div></nav>')
 
 
-def footer(current=''):
+PILL = ('<a class="float-go" href="{href}"><span class="fg-t"><b>Your own app</b><small>Free demo, ready in a minute</small></span>'
+        '<span class="fg-b">Build your demo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>\n')
+
+
+def footer(current='', demo='demo.html', pill=True):
     def a(h, t, extra=''):
         return f'<a href="{h}"{extra}{" aria-current=\"page\"" if h == current else ""}>{t}</a>'
     studios = ''.join(a(f, label) for f, _, label, *_ in KINDS)
     before = a('compare.html', 'Compare costs') + a('/guides/', 'Guides') + a('leaving.html', 'Leaving taal') + a('privacy.html', 'Privacy') + '<a class="mail" href="mailto:hello@taal.solutions">Contact</a>'
-    return (f'<footer><div class="wrap foot">\n'
+    return ((PILL.format(href=demo) if pill else '') + f'<footer><div class="wrap foot">\n'
             f'  <div class="foot-brand"><a class="logo" href="index.html" aria-label="taal home">{MARK.format(s=20, cls='')}taal</a><p>Studio software made in London for independent gyms, studios and clubs.</p></div>\n'
             f'  <div class="foot-col foot-two"><span class="foot-h">For your studio</span>{studios}</div>\n'
             f'  <div class="foot-col"><span class="foot-h">Before you sign</span>{before}</div>\n'
@@ -78,7 +82,7 @@ def footer(current=''):
             "  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }), { threshold: .35 });\n"
             "  document.querySelectorAll('.coda, .line-in').forEach(el => io.observe(el));\n"
             "  if (location.hash) { const d = document.querySelector(location.hash); if (d && d.tagName === 'DETAILS') d.open = true; }\n"
-            "})();</script>")
+            "})();</script>\n<script src='/js/rhythm.js' defer></script>")
 
 
 def head(title, desc):
@@ -101,6 +105,7 @@ def head(title, desc):
 <link rel="preload" href="fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="page.css">
 <link rel="stylesheet" href="/app-mock.css">
+<link rel="stylesheet" href="/rhythm.css">
 </head>
 <body>
 '''
@@ -200,7 +205,7 @@ def studio_page(file, key, label, studio, team, brand, plural=None):
   <div class="links-row"><a href="compare.html">Compare three years</a><a href="index.html#pricing">Build your price</a><a href="leaving.html">What you keep if you leave</a></div>
 </div></section>
 
-''' + coda(f'See {studio} in it first.', 'A working version of your app, with your name and colours. Ready in about a minute.', f'demo.html?type={key}', f'<div class="others" aria-label="Other kinds of studio">{others}</div>') + '\n\n' + footer(file) + '\n</body>\n</html>\n'
+''' + coda(f'See {studio} in it first.', 'A working version of your app, with your name and colours. Ready in about a minute.', f'demo.html?type={key}', f'<div class="others" aria-label="Other kinds of studio">{others}</div>') + '\n\n' + footer(file, f'demo.html?type={key}') + '\n</body>\n</html>\n'
     (PUB / file).write_text(out)
 
 
@@ -248,7 +253,7 @@ def stamp(file):
     """Puts the shared nav and footer into a hand-written inner page."""
     p = PUB / file; s = p.read_text()
     s = re.sub(r'<!--nav-->.*?<!--/nav-->', lambda m: '<!--nav-->' + nav(file) + '<!--/nav-->', s, flags=re.S)
-    s = re.sub(r'<!--foot-->.*?<!--/foot-->', lambda m: '<!--foot-->' + footer(file) + '<!--/foot-->', s, flags=re.S)
+    s = re.sub(r'<!--foot-->.*?<!--/foot-->', lambda m: '<!--foot-->' + footer(file, pill=file not in ('privacy.html', 'compare.html')) + '<!--/foot-->', s, flags=re.S)
     p.write_text(s)
 
 

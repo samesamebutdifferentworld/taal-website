@@ -16,7 +16,7 @@
 <style>
 @font-face { font-family:'Funnel Display'; src:url('fonts/funnel-display.woff2') format('woff2'); font-weight:300 800; font-display:swap; }
 @font-face { font-family:'Funnel Sans'; src:url('fonts/funnel-sans.woff2') format('woff2'); font-weight:300 800; font-display:swap; }
-:root { --paper:#F2F3EE; --ink:#13201E; --mute:#55625F; --rule:#D3DAD3; --green:#0F5C57; --deep:#0A3F3B; --sage:#A9C2B2; --tint:#E3E9E3; --err:#9B2C1F; --brand:#155E5A; --on-brand:#F4F1EA; }
+:root { --paper:#F2F3EE; --ink:#13201E; --mute:#55625F; --rule:#D3DAD3; --green:#0F5C57; --deep:#0A3F3B; --sage:#A9C2B2; --tint:#E3E9E3; --err:#9B2C1F; --brand:#155E5A; --on-brand:#F4F1EA; --max:1160px; --seal:#A8382B; --stone:#E7E5DC; --hair:#C9CFC6; --curve:cubic-bezier(.2,.7,.2,1); }
 * { box-sizing:border-box; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition:none !important; animation:none !important; } }
 body { margin:0; background:var(--paper); color:var(--ink); font-family:'Funnel Sans', system-ui, sans-serif; font-size:17px; line-height:1.55; -webkit-font-smoothing:antialiased; }
@@ -280,8 +280,67 @@ footer a { color:var(--mute); }
 .btn { transition:transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .3s, background-color .25s, color .25s; }
 .btn:active { transform:scale(.96); box-shadow:none; }
 @media (hover: hover) { .btn:hover { transform:translateY(-2px); box-shadow:0 10px 22px -12px rgb(19 32 30 / .45); } .btn:active { transform:scale(.96); } }
+
+/* ---------- Rhythm: steps as lines on a beat, and on phones one step at a time ---------- */
+.step { background:transparent; border-radius:0; padding:30px 0 34px; border-top:1.5px solid var(--ink); gap:20px; }
+.step + .step, .preview + .step { margin-top:6px; }
+legend .n { width:30px; height:30px; background:transparent; color:var(--ink); box-shadow:inset 0 0 0 1.8px var(--ink); font-size:14px; transition:background .3s, color .3s, box-shadow .3s; }
+.step.done legend .n { background:var(--green); color:var(--paper); box-shadow:none; }
+.step:focus-within legend .n { background:var(--seal); color:#FBF3EF; box-shadow:none; }
+.kinds, .seg { background:var(--stone); box-shadow:none; }
+input[type=text], input[type=email] { background:var(--stone); border-color:transparent; }
+input[type=text]:focus, input[type=email]:focus { border-color:var(--green); background:#fff; }
+.op { background:var(--stone); }
+.fonts label { background:transparent; }
+.switch-row { padding-top:18px; }
+.swatches button, .swatches button[aria-pressed=true], .swatches .own.on { --gap:var(--paper); }
+.swatches button { box-shadow:0 0 0 2px var(--paper), 0 0 0 3px rgb(0 0 0 / .08); }
+.swatches button[aria-pressed=true], .swatches .own.on { box-shadow:0 0 0 2px var(--paper), 0 0 0 4px var(--ink); }
+.go .btn { background:var(--seal); color:#FBF3EF; }
+.go .btn:hover { background:#8E2E23; color:#FBF3EF; }
+.dsteps, .step-nav { display:none; }
+input[type=file]::file-selector-button { font:inherit; font-size:14.5px; font-weight:600; color:var(--ink); border:0; border-radius:999px; background:var(--stone); padding:9px 16px; margin-right:12px; cursor:pointer; transition:background .2s; }
+input[type=file]::file-selector-button:hover { background:var(--hair); }
+.ready-card { border-radius:var(--r-xl, 38px); }
+.call { background:transparent; border-radius:0; padding:28px 0 0; border-top:1.5px solid var(--ink); }
+
+@media (max-width: 720px) {
+  .intro { padding:28px 0 14px; }
+  .intro h1 { font-size:44px; }
+  .intro .lede { font-size:17px; margin-top:12px; }
+  .intro .haven { font-size:15px; }
+  .builder { display:flex; flex-direction:column; align-items:stretch; gap:0; padding-bottom:64px; }
+  .dsteps { order:0; display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); list-style:none; margin:6px 0 14px; padding:0; position:relative; }
+  .dsteps::before { content:''; position:absolute; left:12.5%; right:12.5%; top:13px; height:1.5px; background:var(--hair); }
+  .dsteps button { all:unset; box-sizing:border-box; cursor:pointer; display:grid; justify-items:center; gap:6px; width:100%; font-size:13px; font-weight:600; color:var(--mute); position:relative; padding:0 2px 4px; text-align:center; }
+  .dsteps button i { width:28px; height:28px; border-radius:50%; background:var(--paper); box-shadow:inset 0 0 0 1.8px var(--hair); display:grid; place-items:center; font-style:normal; font-size:12.5px; font-weight:700; color:var(--mute); transition:background .3s, box-shadow .3s, color .3s; }
+  .dsteps li.done button i { background:var(--green); box-shadow:none; color:var(--paper); }
+  .dsteps li.cur button { color:var(--ink); }
+  .dsteps li.cur button i { background:var(--seal); box-shadow:none; color:#FBF3EF; }
+  .dsteps button:focus-visible { outline:2px solid var(--green); outline-offset:2px; border-radius:10px; }
+  /* the app as you choose: the top of it, framed, so you see your brand without scrolling */
+  .preview { order:1; position:relative; top:auto; margin:0 0 6px; height:236px; overflow:hidden; border-radius:var(--r-lg, 30px); background:var(--stone); display:block; padding-top:16px; }
+  .preview .phone { transform:scale(.74); transform-origin:top center; margin:0 auto; }
+  .preview::after { content:''; position:absolute; left:0; right:0; bottom:0; height:56px; background:linear-gradient(rgb(231 229 220 / 0), var(--stone)); pointer-events:none; }
+  .preview > p { display:none; }
+  .step { order:2; display:none; border-top:0; padding:18px 0 8px; }
+  .step.cur { display:grid; }
+  .step:focus { outline:none; }
+  .step legend { font-size:26px; }
+  .step legend .n { display:none; }
+  .step-nav { display:flex; gap:10px; margin-top:8px; }
+  .step-nav .btn { flex:1; padding:15px 18px; }
+  .step-nav .next { background:var(--ink); }
+  .step-nav .back { flex:0 0 auto; }
+  .go .btn { justify-self:stretch; }
+}
+@media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
+  .step.cur { animation:stepIn .35s var(--curve); }
+  @keyframes stepIn { from { opacity:0; transform:translateX(14px); } to { opacity:1; transform:none; } }
+}
 </style>
 <link rel="stylesheet" href="/app-mock.css">
+<link rel="stylesheet" href="/rhythm.css">
 <!--seo-->
 <link rel="canonical" href="https://taal.solutions/demo">
 <meta property="og:url" content="https://taal.solutions/demo">
@@ -309,6 +368,12 @@ footer a { color:var(--mute); }
   </header>
 
   <form class="builder" id="build" novalidate>
+    <ol class="dsteps" id="dsteps" aria-label="Steps">
+      <li><button type="button" data-to="0"><i>1</i>Studio</button></li>
+      <li><button type="button" data-to="1"><i>2</i>Offer</button></li>
+      <li><button type="button" data-to="2"><i>3</i>Look</button></li>
+      <li><button type="button" data-to="3"><i>4</i>Send</button></li>
+    </ol>
     <fieldset class="step">
       <legend><span class="n" aria-hidden="true">1</span>Your studio</legend>
       <div class="field">
@@ -387,7 +452,7 @@ footer a { color:var(--mute); }
       </div>
     </fieldset>
 
-    <div class="preview" aria-label="Preview of your app">
+    <div class="preview" role="group" aria-label="Preview of your app">
       <div class="phone" aria-hidden="true">
       <div class="app rhythm-mock" id="app">
         <div class="app-top">
@@ -679,6 +744,42 @@ footer a { color:var(--mute); }
   } catch (e) {}
 })();
 
+</script>
+<script>
+/* Rhythm: on phones the builder goes one step at a time, with beats to show where you are.
+   On bigger screens every step shows, and each step's beat fills in once you've been through it. */
+(function () {
+  const form = document.getElementById('build'), steps = [...form.querySelectorAll('fieldset.step')];
+  const beats = [...document.querySelectorAll('#dsteps li')], mq = matchMedia('(max-width: 720px)');
+  const names = steps.map(s => s.querySelector('legend').textContent.replace(/^\d/, '').trim());
+  let cur = 0;
+  steps.forEach((s, i) => {
+    const nav = document.createElement('div'); nav.className = 'step-nav';
+    if (i > 0) nav.innerHTML += '<button type="button" class="btn line back">Back</button>';
+    if (i < steps.length - 1) nav.innerHTML += '<button type="button" class="btn next">Next: ' + names[i + 1] + '</button>';
+    if (nav.innerHTML) s.append(nav);
+    s.addEventListener('change', () => s.classList.add('done'));
+    s.addEventListener('input', () => s.classList.add('done'));
+  });
+  function show(i, focus) {
+    cur = Math.max(0, Math.min(steps.length - 1, i));
+    steps.forEach((s, k) => { s.classList.toggle('cur', k === cur); if (k < cur) s.classList.add('done'); });
+    beats.forEach((b, k) => { b.classList.toggle('cur', k === cur); b.classList.toggle('done', k < cur || steps[k].classList.contains('done') && k !== cur);
+      b.querySelector('button').setAttribute('aria-current', k === cur ? 'step' : 'false'); });
+    if (focus && mq.matches) {
+      document.getElementById('dsteps').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      steps[cur].setAttribute('tabindex', '-1'); steps[cur].focus({ preventScroll: true });
+    }
+  }
+  form.addEventListener('click', e => {
+    if (e.target.closest('.step-nav .next')) show(cur + 1, true);
+    else if (e.target.closest('.step-nav .back')) show(cur - 1, true);
+  });
+  document.getElementById('dsteps').addEventListener('click', e => { const b = e.target.closest('button[data-to]'); if (b) show(+b.dataset.to, true); });
+  // Enter in an early step moves on rather than sending the form
+  form.addEventListener('submit', e => { if (mq.matches && cur < steps.length - 1) { e.preventDefault(); e.stopImmediatePropagation(); show(cur + 1, true); } }, true);
+  show(0, false);
+})();
 </script>
 </body>
 </html>
